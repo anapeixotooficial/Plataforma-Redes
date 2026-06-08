@@ -1,0 +1,28 @@
+# Node modules (se usar npm no futuro)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Resultados de testes (não commitamos)
+tests/lighthouse-results/*
+tests/axe-results/*
+!tests/lighthouse-results/.gitkeep
+!tests/axe-results/.gitkeep
+
+# Arquivos de IDE
+.vscode/settings.json
+.vscode/extensions.json
+*.swp
+*.swo
+
+# Arquivos temporários
+*.tmp
+.env.local
+.env.*.local
+
+#Questões de Boas Práticas
