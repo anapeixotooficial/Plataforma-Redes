@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Módulo 01: Como a Internet Funciona. Aprenda sobre camadas de rede, TCP/IP e roteamento.">
+    <title>M01 — Como a Internet Funciona</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+
+    <!-- Header -->
+    <header role="banner">
+        <div class="header-container">
+            <h1>M01 — Como a Internet Funciona</h1>
+            <p class="subtitle">Fundamentos de Redes: Camadas, Protocolos e Roteamento</p>
+        </div>
+    </header>
+
+    <!-- Navegação -->
+    <nav role="navigation" aria-label="Navegação do módulo">
+        <ul>
+            <li><a href="../../index.html">← Voltar</a></li>
+            <li><a href="#section-1">O que é Internet?</a></li>
+            <li><a href="#section-2">Modelo TCP/IP</a></li>
+            <li><a href="#section-3">Como os Dados Viajam</a></li>
+            <li><a href="#section-4">DNS e Roteamento</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main id="main-content">
+        <!-- Seção 1: O que é Internet -->
+        <section id="section-1">
+            <h2>1. O que é a Internet?</h2>
+            <p>A Internet é uma <strong>rede de computadores interconectados globalmente</strong>. Ela permite que dispositivos se comuniquem independentemente de onde estejam no mundo, usando protocolos padronizados.</p>
+            <p>Três elementos fundamentais:</p>
+            <ul>
+                <li><strong>Dispositivos</strong> — computadores, celulares, servidores</li>
+                <li><strong>Conexões</strong> — cabos, fibra ótica, sinais de rádio</li>
+                <li><strong>Protocolos</strong> — regras de comunicação (TCP, IP, HTTP, etc)</li>
+            </ul>
+        </section>
+
+        <!-- Seção 2: Modelo TCP/IP -->
+        <section id="section-2">
+            <h2>2. Modelo TCP/IP (As Camadas da Internet)</h2>
+            <p>A Internet funciona em <strong>4 camadas</strong>, cada uma com uma função específica:</p>
+            
+            <div class="layers-container">
+                <div class="layer layer-4">
+                    <h3>Camada 4: Aplicação</h3>
+                    <p>Protocolos que você usa: HTTP, HTTPS, DNS, FTP, SSH, Email</p>
+                </div>
+                <div class="layer layer-3">
+                    <h3>Camada 3: Transporte</h3>
+                    <p>TCP (confiável) e UDP (rápido). Garante entrega dos dados.</p>
+                </div>
+                <div class="layer layer-2">
+                    <h3>Camada 2: Internet</h3>
+                    <p>IP (IPv4, IPv6). Define como os pacotes são roteados pela rede.</p>
+                </div>
+                <div class="layer layer-1">
+                    <h3>Camada 1: Enlace de Dados + Física</h3>
+                    <p>Ethernet, WiFi. O cabo, o sinal físico que leva os dados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Como os Dados Viajam -->
+        <section id="section-3">
+            <h2>3. Como os Dados Viajam Pela Internet</h2>
+            <p>Quando você envia uma mensagem, ela é dividida em <strong>pacotes</strong> pequenos. Cada pacote viaja de forma independente até o destino.</p>
+            
+            <div class="diagram-container">
+                <h3>Fluxo de um Pacote</h3>
+                <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama do fluxo de dados pela internet">
+                    <!-- Remetente -->
+                    <rect x="20" y="100" width="100" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
+                    <text x="70" y="155" text-anchor="middle" fill="white" font-weight="bold">Seu PC</text>
+                    
+                    <!-- Seta 1 -->
+                    <path d="M 120 150 L 170 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                    <text x="145" y="140" text-anchor="middle" font-size="12" fill="#0066cc">HTTP</text>
+                    
+                    <!-- Roteador 1 -->
+                    <rect x="170" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
+                    <text x="220" y="155" text-anchor="middle" fill="white" font-weight="bold">Roteador 1</text>
+                    
+                    <!-- Seta 2 -->
+                    <path d="M 270 150 L 320 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                    <text x="295" y="140" text-anchor="middle" font-size="12" fill="#00aa66">IP</text>
+                    
+                    <!-- Internet -->
+                    <ellipse cx="420" cy="150" rx="80" ry="80" fill="#ffcc00" stroke="#000" stroke-width="2" opacity="0.7"/>
+                    <text x="420" y="150" text-anchor="middle" font-weight="bold" font-size="14">Internet</text>
+                    <text x="420" y="170" text-anchor="middle" font-size="12">(Múltiplos</text>
+                    <text x="420" y="185" text-anchor="middle" font-size="12">Roteadores)</text>
+                    
+                    <!-- Seta 3 -->
+                    <path d="M 500 150 L 550 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                    <text x="525" y="140" text-anchor="middle" font-size="12" fill="#00aa66">IP</text>
+                    
+                    <!-- Roteador 2 -->
+                    <rect x="550" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
+                    <text x="600" y="155" text-anchor="middle" fill="white" font-weight="bold">Roteador 2</text>
+                    
+                    <!-- Seta 4 -->
+                    <path d="M 650 150 L 700 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+                    <text x="675" y="140" text-anchor="middle" font-size="12" fill="#0066cc">HTTP</text>
+                    
+                    <!-- Servidor -->
+                    <rect x="700" y="100" width="80" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
+                    <text x="740" y="155" text-anchor="middle" fill="white" font-weight="bold">Servidor</text>
+                    
+                    <!-- Definição de seta -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#000"/>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+
+            <p><strong>O que acontece:</strong></p>
+            <ol>
+                <li>Seu PC envia dados (HTTP/HTTPS)</li>
+                <li>Os dados passam por roteadores (que usam IP para encontrar o caminho)</li>
+                <li>Viajam pela Internet (podem tomar rotas diferentes)</li>
+                <li>Chegam ao servidor de destino</li>
+                <li>O servidor responde pelo mesmo caminho (reverso)</li>
+            </ol>
+        </section>
+
+        <!-- Seção 4: DNS e Roteamento -->
+        <section id="section-4">
+            <h2>4. DNS e Roteamento</h2>
+            
+            <h3>O que é DNS?</h3>
+            <p>DNS (Domain Name System) é como um "telefone de contatos" da Internet. Quando você digita <code>google.com</code>, o DNS traduz para o número IP real do servidor (ex: <code>142.251.41.14</code>).</p>
+            <p><strong>Por quê?</strong> Computadores entendem números (IPs), mas humanos entendem nomes.</p>
+
+            <h3>Como Funciona o Roteamento?</h3>
+            <p>Roteadores são como "carteiros da Internet". Cada roteador:</p>
+            <ul>
+                <li>Recebe um pacote com um IP de destino</li>
+                <li>Procura em sua tabela de roteamento qual é o próximo roteador</li>
+                <li>Envia o pacote para frente</li>
+                <li>Esse processo se repete até chegar ao destino</li>
+            </ul>
+            <p><strong>Resultado:</strong> Um pacote pode viajar por 10, 20 ou até 30 roteadores diferentes até chegar ao destino — e tudo isso acontece em <strong>milissegundos</strong>.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Plataforma de Letramento em Redes. IFBA Campus Santo Antônio de Jesus.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
