@@ -1,0 +1,14 @@
+{
+  "name": "plataforma-redes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma acessível para letramento em redes de computadores (WCAG 2.2 Nível AA).",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test:wcag": "node scripts/audit-wcag.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.50.1"
+  }
+}
