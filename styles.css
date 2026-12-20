@@ -155,13 +155,18 @@ footer {
 }
 
 .module-card a {
-    color: var(--cor-secundaria);
-    text-decoration: none;
+    color: var(--cor-principal);
+    text-decoration: underline;
     font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 4px;
 }
 
 .module-card a:hover,
-.module-card a:focus {
-    color: var(--cor-destaque);
-    outline: 2px solid var(--cor-texto);
+.module-card a:focus,
+.module-card a:focus-visible {
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+    outline: 3px solid var(--cor-principal);
+    outline-offset: 2px;
 }

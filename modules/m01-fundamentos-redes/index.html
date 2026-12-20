@@ -28,6 +28,7 @@
             <li><a href="#section-2">Modelo TCP/IP</a></li>
             <li><a href="#section-3">Como os Dados Viajam</a></li>
             <li><a href="#section-4">DNS e Roteamento</a></li>
+            <li><a href="#glossary">Glossário</a></li>
             <li><a href="#quiz">Quiz</a></li>
             <li><a href="#references">Referências</a></li>
         </ul>
@@ -113,7 +114,9 @@
             <h3>Fluxo Visual dos Dados</h3>
             <div class="diagram-container">
                 <h3>Como um Pacote Viaja de um PC para um Servidor</h3>
-                <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama do fluxo de dados pela internet">
+                <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-fluxo-title svg-fluxo-desc">
+                    <title id="svg-fluxo-title">Fluxo de dados de um computador até um servidor pela Internet</title>
+                    <desc id="svg-fluxo-desc">Diagrama em cinco etapas da esquerda para a direita: Seu PC (192.168.1.5) envia dados HTTPS ao Roteador local, que encaminha pacotes IP através da nuvem da Internet (múltiplos roteadores) até o Roteador de destino e, por fim, ao Servidor (142.251.41.14) via HTTPS.</desc>
                     <!-- Remetente -->
                     <rect x="20" y="100" width="100" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
                     <text x="70" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Seu PC</text>
@@ -157,7 +160,7 @@
                     <text x="740" y="165" text-anchor="middle" fill="white" font-size="11">142.251.41.14</text>
                     
                     <!-- Legenda setas -->
-                    <text x="50" y="250" font-size="12"><tspan font-weight="bold">Legenda:</tspan> Cores indicam em qual camada do TCP/IP o protocolo está operando.</text>
+                    <text x="50" y="250" font-size="12"><tspan font-weight="bold">Legenda:</tspan> Cada seta exibe o rótulo do protocolo (HTTPS ou IP) além da cor, sem depender apenas de cor.</text>
                     
                     <!-- Definição de seta -->
                     <defs>
@@ -216,10 +219,41 @@
             <p><strong>Resultado:</strong> Um pacote pode passar por 10, 20 ou 30 roteadores diferentes até chegar. E o protocolo BGP (Border Gateway Protocol) encontra a melhor rota em tempo real.</p>
         </section>
 
+        <!-- Glossário -->
+        <section id="glossary" aria-labelledby="glossary-heading">
+            <h2 id="glossary-heading">Glossário do Módulo</h2>
+            <p>Termos técnicos usados neste módulo, explicados de forma simples:</p>
+            <dl class="glossary-list">
+                <dt>ARPANET</dt>
+                <dd>Rede pioneira criada em 1969 nos Estados Unidos que deu origem à Internet moderna.</dd>
+
+                <dt>Host (Dispositivo)</dt>
+                <dd>Qualquer aparelho conectado a uma rede com endereço IP, como computadores, celulares e servidores.</dd>
+
+                <dt>Protocolo</dt>
+                <dd>Conjunto de regras combinadas entre dispositivos para que consigam trocar dados corretamente.</dd>
+
+                <dt>Modelo TCP/IP</dt>
+                <dd>Organização da Internet em 4 camadas (Aplicação, Transporte, Internet e Enlace/Física).</dd>
+
+                <dt>Encapsulamento</dt>
+                <dd>Processo em que cada camada adiciona seu próprio cabeçalho aos dados antes do envio.</dd>
+
+                <dt>Pacote</dt>
+                <dd>Pequena parte de um arquivo ou mensagem enviada separadamente pela rede e remontada no destino.</dd>
+
+                <dt>DNS (Domain Name System)</dt>
+                <dd>Sistema que traduz nomes fáceis de lembrar (como <code>google.com</code>) em endereços IP numéricos.</dd>
+
+                <dt>Roteador e BGP</dt>
+                <dd>Equipamento que escolhe o caminho dos pacotes entre redes; o BGP ajuda grandes redes a escolherem rotas na Internet.</dd>
+            </dl>
+        </section>
+
         <!-- Quiz Acessível -->
         <section id="quiz" role="region" aria-label="Quiz interativo sobre o módulo">
             <h2>Quiz: Teste Seu Conhecimento</h2>
-            <p>Responda as perguntas abaixo usando Tab para navegar e Enter para selecionar.</p>
+            <p>Responda as perguntas abaixo usando Tab para navegar, setas para escolher uma opção e Enter para verificar.</p>
             
             <div class="quiz-container">
                 <!-- Pergunta 1 -->
@@ -227,7 +261,7 @@
                     <h3>Pergunta 1 de 5</h3>
                     <p><strong>Qual camada do TCP/IP usa o protocolo HTTP?</strong></p>
                     <fieldset>
-                        <legend>Opções:</legend>
+                        <legend>Opções da pergunta 1:</legend>
                         <div class="option">
                             <input type="radio" id="q1-opt1" name="quiz-1" value="incorrect">
                             <label for="q1-opt1">Camada Física/Enlace de Dados</label>
@@ -245,8 +279,8 @@
                             <label for="q1-opt4">Camada Aplicação</label>
                         </div>
                     </fieldset>
-                    <button class="btn-submit" onclick="checkAnswer('quiz-1', 'HTTP é um protocolo de Camada de Aplicação (Camada 4).')">Verificar Resposta</button>
-                    <div class="feedback" id="feedback-1"></div>
+                    <button type="button" class="btn-submit" data-quiz="quiz-1" data-feedback="HTTP é um protocolo de Camada de Aplicação (Camada 4).">Verificar Resposta</button>
+                    <div class="feedback" id="feedback-1" role="status" aria-live="polite" aria-atomic="true"></div>
                 </div>
 
                 <!-- Pergunta 2 -->
@@ -254,7 +288,7 @@
                     <h3>Pergunta 2 de 5</h3>
                     <p><strong>Qual é a principal função de um roteador?</strong></p>
                     <fieldset>
-                        <legend>Opções:</legend>
+                        <legend>Opções da pergunta 2:</legend>
                         <div class="option">
                             <input type="radio" id="q2-opt1" name="quiz-2" value="incorrect">
                             <label for="q2-opt1">Criar páginas web</label>
@@ -272,8 +306,8 @@
                             <label for="q2-opt4">Traduzir domínios em endereços IP</label>
                         </div>
                     </fieldset>
-                    <button class="btn-submit" onclick="checkAnswer('quiz-2', 'Roteadores usam tabelas de roteamento para decidir para onde enviar cada pacote.')">Verificar Resposta</button>
-                    <div class="feedback" id="feedback-2"></div>
+                    <button type="button" class="btn-submit" data-quiz="quiz-2" data-feedback="Roteadores usam tabelas de roteamento para decidir para onde enviar cada pacote.">Verificar Resposta</button>
+                    <div class="feedback" id="feedback-2" role="status" aria-live="polite" aria-atomic="true"></div>
                 </div>
 
                 <!-- Pergunta 3 -->
@@ -281,7 +315,7 @@
                     <h3>Pergunta 3 de 5</h3>
                     <p><strong>O que é DNS?</strong></p>
                     <fieldset>
-                        <legend>Opções:</legend>
+                        <legend>Opções da pergunta 3:</legend>
                         <div class="option">
                             <input type="radio" id="q3-opt1" name="quiz-3" value="incorrect">
                             <label for="q3-opt1">Um tipo de cabo de rede</label>
@@ -299,8 +333,8 @@
                             <label for="q3-opt4">Um tipo de servidor web</label>
                         </div>
                     </fieldset>
-                    <button class="btn-submit" onclick="checkAnswer('quiz-3', 'DNS (Domain Name System) traduz nomes como google.com em IPs como 142.251.41.14.')">Verificar Resposta</button>
-                    <div class="feedback" id="feedback-3"></div>
+                    <button type="button" class="btn-submit" data-quiz="quiz-3" data-feedback="DNS (Domain Name System) traduz nomes como google.com em IPs como 142.251.41.14.">Verificar Resposta</button>
+                    <div class="feedback" id="feedback-3" role="status" aria-live="polite" aria-atomic="true"></div>
                 </div>
 
                 <!-- Pergunta 4 -->
@@ -308,7 +342,7 @@
                     <h3>Pergunta 4 de 5</h3>
                     <p><strong>Qual protocolo de Camada Transporte é confiável mas mais lento?</strong></p>
                     <fieldset>
-                        <legend>Opções:</legend>
+                        <legend>Opções da pergunta 4:</legend>
                         <div class="option">
                             <input type="radio" id="q4-opt1" name="quiz-4" value="correct">
                             <label for="q4-opt1">TCP</label>
@@ -326,8 +360,8 @@
                             <label for="q4-opt4">IP</label>
                         </div>
                     </fieldset>
-                    <button class="btn-submit" onclick="checkAnswer('quiz-4', 'TCP garante entrega na ordem correta. UDP é mais rápido mas não garante entrega.')">Verificar Resposta</button>
-                    <div class="feedback" id="feedback-4"></div>
+                    <button type="button" class="btn-submit" data-quiz="quiz-4" data-feedback="TCP garante entrega na ordem correta. UDP é mais rápido mas não garante entrega.">Verificar Resposta</button>
+                    <div class="feedback" id="feedback-4" role="status" aria-live="polite" aria-atomic="true"></div>
                 </div>
 
                 <!-- Pergunta 5 -->
@@ -335,7 +369,7 @@
                     <h3>Pergunta 5 de 5</h3>
                     <p><strong>Quantas camadas tem o modelo TCP/IP?</strong></p>
                     <fieldset>
-                        <legend>Opções:</legend>
+                        <legend>Opções da pergunta 5:</legend>
                         <div class="option">
                             <input type="radio" id="q5-opt1" name="quiz-5" value="incorrect">
                             <label for="q5-opt1">2 camadas</label>
@@ -353,15 +387,15 @@
                             <label for="q5-opt4">7 camadas</label>
                         </div>
                     </fieldset>
-                    <button class="btn-submit" onclick="checkAnswer('quiz-5', 'O modelo TCP/IP tem 4 camadas: Aplicação, Transporte, Internet e Enlace de Dados/Física.')">Verificar Resposta</button>
-                    <div class="feedback" id="feedback-5"></div>
+                    <button type="button" class="btn-submit" data-quiz="quiz-5" data-feedback="O modelo TCP/IP tem 4 camadas: Aplicação, Transporte, Internet e Enlace de Dados/Física.">Verificar Resposta</button>
+                    <div class="feedback" id="feedback-5" role="status" aria-live="polite" aria-atomic="true"></div>
                 </div>
 
                 <!-- Resultado Final -->
-                <div id="quiz-result" class="quiz-result" style="display: none;">
+                <div id="quiz-result" class="quiz-result" style="display: none;" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
                     <h3>Seu Resultado</h3>
                     <p id="result-text"></p>
-                    <button onclick="resetQuiz()">Fazer Quiz Novamente</button>
+                    <button type="button" id="btn-reset-quiz">Fazer Quiz Novamente</button>
                 </div>
             </div>
         </section>
