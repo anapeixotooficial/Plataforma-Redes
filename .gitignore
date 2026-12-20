@@ -1,28 +1,25 @@
-# Node modules (se usar npm no futuro)
+# Dependências e build estático
 node_modules/
-package-lock.json
-yarn.lock
+_site/
+dist/
+coverage/
 
-# Arquivos de sistema
-.DS_Store
-Thumbs.db
-*.log
+# Pasta local de referências bibliográficas (NUNCA versionar livros/PDFs)
+referencias/
+referencias-locais/
+books/
+livros/
+*.pdf
+*.epub
 
-# Resultados de testes (não commitamos)
-tests/lighthouse-results/*
-tests/axe-results/*
-!tests/lighthouse-results/.gitkeep
-!tests/axe-results/.gitkeep
-
-# Arquivos de IDE
-.vscode/settings.json
-.vscode/extensions.json
-*.swp
-*.swo
-
-# Arquivos temporários
-*.tmp
+# Variáveis de ambiente e segredos
+.env
 .env.local
 .env.*.local
 
-#Questões de Boas Práticas
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

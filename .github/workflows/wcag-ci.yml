@@ -1,0 +1,23 @@
+name: WCAG 2.2 AA Accessibility CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  wcag-audit:
+    name: Automated WCAG 2.2 AA Audit (axe-core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci || npm install
+      - name: Run axe-core WCAG 2.2 AA audit
+        run: npm run test:wcag
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
