@@ -1,0 +1,140 @@
+{
+  "glossary": [
+    {
+      "term": "Tríade CIA",
+      "definition": "Modelo básico de segurança da informação formado por três pilares: Confidencialidade, Integridade e Disponibilidade."
+    },
+    {
+      "term": "Confidencialidade",
+      "definition": "Garantia de que apenas pessoas ou sistemas autorizados consigam ler uma informação."
+    },
+    {
+      "term": "Integridade",
+      "definition": "Garantia de que os dados permanecem corretos e não foram modificados ou corrompidos sem permissão."
+    },
+    {
+      "term": "Disponibilidade",
+      "definition": "Garantia de que sistemas, redes e informações estejam acessíveis quando os usuários autorizados precisarem."
+    },
+    {
+      "term": "Autenticação",
+      "definition": "Processo que verifica e confirma a identidade de um usuário ou dispositivo (por exemplo, com senha e MFA)."
+    },
+    {
+      "term": "Autorização",
+      "definition": "Processo que define quais recursos e ações um usuário autenticado tem permissão para acessar."
+    },
+    {
+      "term": "Vulnerabilidade",
+      "definition": "Falha técnica, configuração fraca ou descuido humano que pode ser explorado por uma ameaça."
+    },
+    {
+      "term": "Risco",
+      "definition": "Combinação da probabilidade de uma ameaça explorar uma vulnerabilidade com o impacto do dano causado."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual pilar da Tríade CIA é violado quando um ataque DDoS tira um site do ar?",
+      "options": [
+        { "label": "Confidencialidade", "correct": false },
+        { "label": "Integridade", "correct": false },
+        { "label": "Disponibilidade", "correct": true },
+        { "label": "Autorização", "correct": false }
+      ],
+      "feedback": "Um ataque DDoS sobrecarrega o servidor e impede o acesso dos usuários legítimos, afetando diretamente a Disponibilidade."
+    },
+    {
+      "question": "Qual é a diferença principal entre autenticação e autorização?",
+      "options": [
+        { "label": "Autenticação confirma quem você é; autorização define o que você pode fazer", "correct": true },
+        { "label": "Autenticação cria backups; autorização criptografa arquivos", "correct": false },
+        { "label": "Autenticação define permissões de pasta; autorização verifica a senha", "correct": false },
+        { "label": "Não há diferença, são dois nomes para o mesmo processo", "correct": false }
+      ],
+      "feedback": "Primeiro o sistema confirma sua identidade (autenticação) e depois verifica suas permissões de acesso (autorização)."
+    },
+    {
+      "question": "Um roteador doméstico mantido com a senha padrão de fábrica é um exemplo de:",
+      "options": [
+        { "label": "Integridade", "correct": false },
+        { "label": "Vulnerabilidade", "correct": true },
+        { "label": "Autenticação multifator", "correct": false },
+        { "label": "Disponibilidade", "correct": false }
+      ],
+      "feedback": "Manter a senha padrão de fábrica cria uma brecha de configuração, ou seja, uma vulnerabilidade."
+    },
+    {
+      "question": "O que significa o princípio do menor privilégio?",
+      "options": [
+        { "label": "Dar acesso de administrador para todos os funcionários", "correct": false },
+        { "label": "Desligar a Internet fora do horário comercial", "correct": false },
+        { "label": "Conceder a cada usuário apenas as permissões mínimas necessárias para sua função", "correct": true },
+        { "label": "Usar senhas curtas para facilitar o login", "correct": false }
+      ],
+      "feedback": "O princípio do menor privilégio reduz o estrago caso uma conta seja invadida, pois ela só acessa o estritamente necessário."
+    },
+    {
+      "question": "Se alguém altera secretamente o valor de um boleto bancário durante a transmissão na rede, qual pilar foi quebrado?",
+      "options": [
+        { "label": "Integridade", "correct": true },
+        { "label": "Apenas disponibilidade", "correct": false },
+        { "label": "Apenas autenticação", "correct": false },
+        { "label": "Nenhum pilar, pois o boleto chegou", "correct": false }
+      ],
+      "feedback": "Modificar dados sem autorização viola a Integridade, pois a informação deixou de ser fiel ao original."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "STALLINGS, W.; BROWN, L.",
+        "title": "Segurança de Computadores: Princípios e Práticas",
+        "details": "4ª edição. Pearson, 2018.",
+        "note": "Referência clássica sobre tríade CIA, controle de acesso, autenticação e análise de risco."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 8 apresenta os princípios de segurança em redes e tipos de ameaças."
+      }
+    ],
+    "standards": [
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+        "details": "2012.",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+        "urlLabel": "csrc.nist.gov/pubs/sp/800/30/r1",
+        "note": "Define formalmente vulnerabilidade, ameaça, impacto e avaliação de risco."
+      },
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management",
+        "details": "2017 (atualizações subsequentes).",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+        "urlLabel": "pages.nist.gov/800-63-3/sp800-63b",
+        "note": "Diretrizes abertas sobre autenticação, senhas e autenticação multifator (MFA)."
+      },
+      {
+        "author": "ABNT NBR ISO/IEC 27000:2018.",
+        "title": "Tecnologia da informação — Técnicas de segurança — Sistemas de gestão da segurança da informação — Visão geral e vocabulário",
+        "details": "ABNT, 2018.",
+        "note": "Vocabulário padronizado para confidencialidade, integridade, disponibilidade e gestão de riscos."
+      }
+    ],
+    "online": [
+      {
+        "label": "Cartilha de Segurança para Internet — CERT.br (NIC.br)",
+        "url": "https://cartilha.cert.br/",
+        "note": "Material gratuito em português do Brasil sobre golpes, senhas, malware e proteção de redes."
+      },
+      {
+        "label": "NIST Cybersecurity Framework (CSF) 2.0",
+        "url": "https://www.nist.gov/cyberframework",
+        "note": "Estrutura aberta de referência para gerenciamento de riscos de cibersegurança."
+      }
+    ]
+  }
+}

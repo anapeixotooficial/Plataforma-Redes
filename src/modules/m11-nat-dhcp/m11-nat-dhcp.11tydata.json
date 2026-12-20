@@ -1,0 +1,152 @@
+{
+  "glossary": [
+    {
+      "term": "DHCP (Dynamic Host Configuration Protocol)",
+      "definition": "Protocolo (RFC 2131) que entrega automaticamente IP, máscara, gateway padrão e DNS aos dispositivos de uma rede."
+    },
+    {
+      "term": "DORA",
+      "definition": "Sigla das quatro etapas do DHCP: Discover (descobrir), Offer (oferecer), Request (requisitar) e Acknowledge (confirmar)."
+    },
+    {
+      "term": "Lease (Concessão DHCP)",
+      "definition": "Prazo temporário durante o qual um dispositivo pode usar o endereço IP emprestado pelo servidor DHCP."
+    },
+    {
+      "term": "Gateway Padrão",
+      "definition": "Endereço IP do roteador local usado pelos dispositivos para enviar pacotes destinados a outras redes (como a Internet)."
+    },
+    {
+      "term": "NAT (Network Address Translation)",
+      "definition": "Técnica em que o roteador traduz endereços IP privados internos em endereços IP públicos ao sair para a Internet."
+    },
+    {
+      "term": "PAT / NAPT (Port Address Translation)",
+      "definition": "Tipo mais comum de NAT (RFC 3022) que usa números de porta para permitir que muitos aparelhos compartilhem um único IP público."
+    },
+    {
+      "term": "CGNAT (Carrier-Grade NAT)",
+      "definition": "NAT em grande escala feito pelo provedor de Internet (faixa <code>100.64.0.0/10</code>) para compartilhar um IPv4 público entre vários clientes."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quais configurações essenciais o servidor DHCP entrega automaticamente para um aparelho novo na rede?",
+      "options": [
+        { "label": "Apenas a senha do e-mail e o papel de parede", "correct": false },
+        { "label": "Endereço IP, máscara de sub-rede, gateway padrão e servidor DNS", "correct": true },
+        { "label": "Somente o endereço MAC físico da placa de rede", "correct": false },
+        { "label": "Apenas o código HTML dos sites visitados", "correct": false }
+      ],
+      "feedback": "O DHCP configura automaticamente IP, máscara, gateway padrão e DNS, permitindo acesso imediato à rede."
+    },
+    {
+      "question": "Qual é a ordem correta das quatro mensagens do processo DORA no DHCP?",
+      "options": [
+        { "label": "Discover → Offer → Request → Acknowledge", "correct": true },
+        { "label": "Offer → Discover → Acknowledge → Request", "correct": false },
+        { "label": "Request → Discover → Offer → Acknowledge", "correct": false },
+        { "label": "Acknowledge → Request → Offer → Discover", "correct": false }
+      ],
+      "feedback": "O cliente descobre (Discover), o servidor oferece (Offer), o cliente aceita (Request) e o servidor confirma (Acknowledge)."
+    },
+    {
+      "question": "Qual é a principal função do NAT/PAT em um roteador doméstico?",
+      "options": [
+        { "label": "Aumentar o sinal físico do Wi-Fi entre paredes", "correct": false },
+        { "label": "Permitir que vários aparelhos com IPs privados compartilhem um único IP público usando portas diferentes", "correct": true },
+        { "label": "Substituir o cabo de fibra ótica por cabo de cobre", "correct": false },
+        { "label": "Criar novos endereços IPv4 públicos ilimitados", "correct": false }
+      ],
+      "feedback": "O NAT/PAT traduz IPs privados para o único IP público da casa e registra portas distintas na Tabela NAT."
+    },
+    {
+      "question": "Como o roteador sabe para qual aparelho interno (celular ou notebook) devolver a resposta de um site quando usa PAT?",
+      "options": [
+        { "label": "Ele envia a resposta para todos os aparelhos da casa ao mesmo tempo", "correct": false },
+        { "label": "Ele consulta a Tabela NAT comparando o número de porta mapeado para cada sessão", "correct": true },
+        { "label": "Ele pergunta ao servidor DNS qual celular fez o pedido", "correct": false },
+        { "label": "Ele escolhe aleatoriamente o aparelho mais próximo", "correct": false }
+      ],
+      "feedback": "Cada conexão de saída recebe uma porta única na Tabela NAT, permitindo identificar exatamente o dono da resposta."
+    },
+    {
+      "question": "O que significa o tempo de Lease (concessão) no protocolo DHCP?",
+      "options": [
+        { "label": "A velocidade máxima da banda larga contratada", "correct": false },
+        { "label": "O prazo temporário em que o endereço IP fica reservado para aquele dispositivo antes de precisar renovar", "correct": true },
+        { "label": "O tempo máximo que um site pode ficar aberto no navegador", "correct": false },
+        { "label": "A quantidade de roteadores entre sua casa e o provedor", "correct": false }
+      ],
+      "feedback": "O Lease garante que IPs de aparelhos que saíram da rede voltem a ficar disponíveis para novos visitantes."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Cap. 4 — Seções sobre DHCP (DORA) e tradução de endereços de rede (NAT)."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Funcionamento de redes domésticas, DHCP, NAT e transição para IPv6."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Detalhamento das mensagens DHCP e tabelas de tradução NAT/NAPT."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 2131: Dynamic Host Configuration Protocol (DHCP)",
+        "details": "1997.",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131",
+        "urlLabel": "rfc-editor.org/rfc/rfc2131",
+        "note": "Especificação oficial do protocolo DHCP e das mensagens Discover, Offer, Request e ACK."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT / NAPT)",
+        "details": "2001.",
+        "url": "https://www.rfc-editor.org/rfc/rfc3022",
+        "urlLabel": "rfc-editor.org/rfc/rfc3022",
+        "note": "Documenta o NAT tradicional e o NAPT/PAT com tradução de portas."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 6598: IANA-Reserved IPv4 Prefix for Shared Address Space (CGNAT)",
+        "details": "2012.",
+        "url": "https://www.rfc-editor.org/rfc/rfc6598",
+        "urlLabel": "rfc-editor.org/rfc/rfc6598",
+        "note": "Define a faixa 100.64.0.0/10 usada em Carrier-Grade NAT por operadoras."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade seguidas no conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor — Especificações DHCP e NAT",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Especificações abertas da IETF para DHCP, NAT/PAT e CGNAT."
+      },
+      {
+        "label": "NIC.br / IPv6.br — CGNAT e Transição",
+        "url": "https://ipv6.br/",
+        "note": "Materiais em português explicando os impactos do CGNAT e a migração para IPv6."
+      }
+    ]
+  }
+}

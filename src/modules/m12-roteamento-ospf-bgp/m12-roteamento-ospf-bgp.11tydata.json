@@ -1,0 +1,130 @@
+{
+  "glossary": [
+    {
+      "term": "Tabela de Roteamento",
+      "definition": "Lista mantida pelo roteador que indica por qual interface e próximo salto enviar pacotes para cada rede de destino."
+    },
+    {
+      "term": "Rota Padrão (Default Route)",
+      "definition": "Rota coringa (<code>0.0.0.0/0</code> no IPv4) usada quando o destino não corresponde a nenhuma entrada específica da tabela."
+    },
+    {
+      "term": "Roteamento Estático",
+      "definition": "Configuração manual de rotas feita por um administrador, sem troca automática de atualizações entre roteadores."
+    },
+    {
+      "term": "Roteamento Dinâmico",
+      "definition": "Processo automático em que roteadores trocam informações de rede para descobrir caminhos e contornar falhas."
+    },
+    {
+      "term": "Sistema Autônomo (AS)",
+      "definition": "Conjunto de redes IP sob uma mesma administração técnica e política de roteamento, identificado por um número único (ASN)."
+    },
+    {
+      "term": "IGP e OSPF",
+      "definition": "Protocolo de roteamento interno (IGP). O OSPF (RFC 2328) usa estado de enlace e menor custo para rotear dentro de uma organização."
+    },
+    {
+      "term": "EGP e BGP",
+      "definition": "Protocolo de roteamento externo (EGP). O BGP (RFC 4271) troca rotas entre Sistemas Autônomos com base em políticas na Internet."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a principal desvantagem do roteamento estático em redes grandes?",
+      "options": [
+        { "label": "Ele consome muita banda trocando anúncios constantes", "correct": false },
+        { "label": "Não se adapta sozinho quando um cabo ou enlace cai", "correct": true },
+        { "label": "Não funciona com endereços IPv4", "correct": false },
+        { "label": "Exige um número de Sistema Autônomo global", "correct": false }
+      ],
+      "feedback": "Rotas estáticas são fixas e manuais. Se um enlace falha, o administrador precisa alterar a rota manualmente."
+    },
+    {
+      "question": "Para que serve a rota padrão (0.0.0.0/0) em um roteador?",
+      "options": [
+        { "label": "Bloquear todo tráfego externo por segurança", "correct": false },
+        { "label": "Encaminhar pacotes cujo destino não tem rota específica na tabela", "correct": true },
+        { "label": "Medir a velocidade dos cabos de fibra ótica", "correct": false },
+        { "label": "Substituir o protocolo DNS na rede local", "correct": false }
+      ],
+      "feedback": "A rota padrão funciona como caminho de saída geral quando não há uma entrada mais específica na tabela de roteamento."
+    },
+    {
+      "question": "Qual protocolo é usado para roteamento dinâmico DENTRO de uma mesma organização (IGP)?",
+      "options": [
+        { "label": "OSPF", "correct": true },
+        { "label": "BGP", "correct": false },
+        { "label": "HTTP", "correct": false },
+        { "label": "DNS", "correct": false }
+      ],
+      "feedback": "O OSPF (Open Shortest Path First) é um protocolo IGP amplamente usado dentro de empresas, universidades e provedores."
+    },
+    {
+      "question": "Qual é o papel principal do BGP na Internet?",
+      "options": [
+        { "label": "Distribuir endereços IP automáticos para celulares no Wi-Fi", "correct": false },
+        { "label": "Trocar rotas entre Sistemas Autônomos diferentes seguindo políticas", "correct": true },
+        { "label": "Criptografar páginas web no navegador", "correct": false },
+        { "label": "Reordenar pacotes perdidos dentro de um único computador", "correct": false }
+      ],
+      "feedback": "O BGP (Border Gateway Protocol) conecta Sistemas Autônomos independentes na Internet considerando políticas e contratos."
+    },
+    {
+      "question": "Como o OSPF escolhe o melhor caminho entre dois roteadores internos?",
+      "options": [
+        { "label": "Escolhendo sempre a porta de número menor", "correct": false },
+        { "label": "Por sorteio aleatório a cada pacote", "correct": false },
+        { "label": "Calculando o caminho de menor custo com base no estado dos enlaces", "correct": true },
+        { "label": "Perguntando ao navegador do usuário", "correct": false }
+      ],
+      "feedback": "O OSPF é um protocolo de estado de enlace que calcula o caminho de menor custo (enlaces mais rápidos têm custo menor)."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 5 sobre plano de controle, algoritmos de estado de enlace, OSPF e BGP."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 5 sobre camada de rede, roteamento estático, dinâmico e sistemas autônomos."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF — MOY, J.",
+        "title": "RFC 2328: OSPF Version 2",
+        "details": "1998.",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328",
+        "urlLabel": "RFC 2328",
+        "note": "Especificação oficial do protocolo OSPF v2 para roteamento interno (IGP)."
+      },
+      {
+        "author": "IETF — REKHTER, Y.; LI, T.; HARES, S.",
+        "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+        "details": "2006.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4271",
+        "urlLabel": "RFC 4271",
+        "note": "Especificação oficial do protocolo BGP-4 usado entre Sistemas Autônomos na Internet."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br — Curso e Materiais sobre BGP e Sistemas Autônomos",
+        "url": "https://registro.br/tecnologia/numeracao/",
+        "note": "Documentação em português sobre numeração de Sistemas Autônomos (ASN) e roteamento no Brasil."
+      },
+      {
+        "label": "RFC Editor",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Repositório público das especificações técnicas da Internet."
+      }
+    ]
+  }
+}

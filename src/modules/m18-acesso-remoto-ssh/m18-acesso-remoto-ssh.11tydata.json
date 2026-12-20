@@ -1,0 +1,142 @@
+{
+  "glossary": [
+    {
+      "term": "Telnet",
+      "definition": "Protocolo antigo de acesso remoto (porta 23) que envia comandos e senhas em texto puro, sem criptografia."
+    },
+    {
+      "term": "SSH (Secure Shell)",
+      "definition": "Protocolo padrão (porta 22, RFC 4251) que cria um túnel criptografado para acesso remoto seguro a terminais e arquivos."
+    },
+    {
+      "term": "Texto Puro (Cleartext)",
+      "definition": "Dados transmitidos pela rede sem criptografia, podendo ser lidos por qualquer pessoa que capture os pacotes."
+    },
+    {
+      "term": "Chave Pública",
+      "definition": "Parte do par criptográfico que pode ser compartilhada e copiada no servidor (em <code>authorized_keys</code>) para autorizar o acesso."
+    },
+    {
+      "term": "Chave Privada",
+      "definition": "Parte secreta do par criptográfico que fica guardada apenas no computador do usuário e nunca deve ser enviada pela rede."
+    },
+    {
+      "term": "Chave de Host (Host Key)",
+      "definition": "Identidade criptográfica do servidor SSH usada pelo cliente para confirmar que está se conectando ao servidor verdadeiro."
+    },
+    {
+      "term": "Ataque de Força Bruta",
+      "definition": "Tentativa automatizada de invadir uma conta testando milhares de combinações de usuário e senha rapidamente."
+    },
+    {
+      "term": "SFTP / SCP",
+      "definition": "Métodos seguros de transferência de arquivos que aproveitam o mesmo túnel criptografado do SSH."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é o principal motivo pelo qual o Telnet não deve ser usado para administrar servidores reais?",
+      "options": [
+        { "label": "Ele funciona apenas em celulares", "correct": false },
+        { "label": "Ele envia usuários, senhas e comandos em texto puro sem criptografia", "correct": true },
+        { "label": "Ele exige fibra ótica exclusiva", "correct": false },
+        { "label": "Ele só funciona na porta 443", "correct": false }
+      ],
+      "feedback": "O Telnet transmite todos os dados em texto puro (porta 23), permitindo que qualquer espião na rede leia senhas e comandos."
+    },
+    {
+      "question": "Qual é a porta TCP padrão usada pelo protocolo SSH?",
+      "options": [
+        { "label": "Porta 21", "correct": false },
+        { "label": "Porta 22", "correct": true },
+        { "label": "Porta 23", "correct": false },
+        { "label": "Porta 80", "correct": false }
+      ],
+      "feedback": "O SSH usa por padrão a porta TCP 22 (enquanto o Telnet usa a porta 23)."
+    },
+    {
+      "question": "Na autenticação SSH por par de chaves, qual arquivo deve ser copiado para o servidor remoto?",
+      "options": [
+        { "label": "A chave privada", "correct": false },
+        { "label": "A chave pública", "correct": true },
+        { "label": "O histórico do navegador", "correct": false },
+        { "label": "A senha do roteador Wi-Fi", "correct": false }
+      ],
+      "feedback": "Apenas a chave pública vai para o servidor (em ~/.ssh/authorized_keys). A chave privada nunca sai do seu dispositivo."
+    },
+    {
+      "question": "Para que serve a verificação da chave de host (host key) na primeira conexão SSH com um servidor?",
+      "options": [
+        { "label": "Aumentar a velocidade da placa de rede", "correct": false },
+        { "label": "Confirmar a identidade do servidor e ajudar a evitar ataques de interceptação", "correct": true },
+        { "label": "Instalar o sistema operacional automaticamente", "correct": false },
+        { "label": "Desativar o firewall do computador", "correct": false }
+      ],
+      "feedback": "A chave de host funciona como uma impressão digital do servidor para garantir que você não está falando com um impostor."
+    },
+    {
+      "question": "Por que a autenticação por chaves SSH é mais resistente do que apenas senha?",
+      "options": [
+        { "label": "Porque dispensa criptografia no túnel", "correct": false },
+        { "label": "Porque impede que robôs adivinhem senhas curtas por força bruta e não transmite a chave privada pela rede", "correct": true },
+        { "label": "Porque usa a porta 23 do Telnet", "correct": false },
+        { "label": "Porque permite acesso sem nenhuma identificação", "correct": false }
+      ],
+      "feedback": "Chaves criptográficas como Ed25519 são longas e impossíveis de adivinhar por força bruta comum, e a chave privada nunca trafega na rede."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 8 — Segurança em redes, criptografia de chave pública e autenticação."
+      },
+      {
+        "author": "STALLINGS, W.",
+        "title": "Criptografia e Segurança de Redes: Princípios e Práticas",
+        "details": "6ª edição. Pearson, 2015.",
+        "note": "Conceitos de criptografia assimétrica, integridade e protocolos de transporte seguro como SSH."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 4251 — The Secure Shell (SSH) Protocol Architecture",
+        "details": "2006.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4251",
+        "urlLabel": "rfc-editor.org/rfc/rfc4251",
+        "note": "Arquitetura oficial do protocolo SSH."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 4252 — The Secure Shell (SSH) Authentication Protocol",
+        "details": "2006.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4252",
+        "urlLabel": "rfc-editor.org/rfc/rfc4252",
+        "note": "Especificação dos métodos de autenticação por senha e chave pública."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 854 — Telnet Protocol Specification",
+        "details": "1983.",
+        "url": "https://www.rfc-editor.org/rfc/rfc854",
+        "urlLabel": "rfc-editor.org/rfc/rfc854",
+        "note": "Especificação histórica do protocolo Telnet."
+      }
+    ],
+    "online": [
+      {
+        "label": "OpenSSH Manual Pages",
+        "url": "https://www.openssh.com/manual.html",
+        "note": "Documentação oficial da implementação aberta mais usada do protocolo SSH."
+      },
+      {
+        "label": "IANA — Service Name and Transport Protocol Port Number Registry",
+        "url": "https://www.iana.org/assignments/service-names-port-numbers/",
+        "note": "Registro oficial das portas TCP 22 (SSH) e 23 (Telnet)."
+      }
+    ]
+  }
+}

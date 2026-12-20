@@ -1,0 +1,142 @@
+{
+  "glossary": [
+    {
+      "term": "WCAG (Web Content Accessibility Guidelines)",
+      "definition": "Diretrizes internacionais do W3C que definem critérios técnicos para tornar sites e aplicativos acessíveis."
+    },
+    {
+      "term": "Princípios POUR",
+      "definition": "Os quatro pilares da WCAG: Perceptível, Operável, Compreensível (Understandable) e Robusto."
+    },
+    {
+      "term": "Tecnologia Assistiva",
+      "definition": "Recursos e programas (como leitores de tela, teclados adaptados e ampliadores) que ampliam a autonomia de pessoas com deficiência."
+    },
+    {
+      "term": "LBI (Lei nº 13.146/2015)",
+      "definition": "Lei Brasileira de Inclusão da Pessoa com Deficiência, que assegura acessibilidade em sites governamentais e de empresas no Brasil."
+    },
+    {
+      "term": "LGPD (Lei nº 13.709/2018)",
+      "definition": "Lei Geral de Proteção de Dados Pessoais do Brasil, que regula a coleta, o armazenamento e o uso de dados pessoais."
+    },
+    {
+      "term": "Titular dos Dados",
+      "definition": "Pessoa natural (cidadão) a quem pertencem os dados pessoais tratados por uma empresa ou órgão público."
+    },
+    {
+      "term": "Dados Pessoais Sensíveis",
+      "definition": "Categoria de dados que exige proteção reforçada na LGPD, como dados de saúde, biometria, origem racial ou convicção religiosa."
+    },
+    {
+      "term": "Cidadania Digital",
+      "definition": "Uso consciente, ético, seguro e inclusivo das tecnologias de informação e comunicação na sociedade."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "O que significa a sigla POUR nas diretrizes de acessibilidade WCAG?",
+      "options": [
+        { "label": "Privado, Oculto, Único e Rápido", "correct": false },
+        { "label": "Perceptível, Operável, Compreensível (Understandable) e Robusto", "correct": true },
+        { "label": "Público, Organizado, Universal e Remoto", "correct": false },
+        { "label": "Protocolo, Origem, Usuário e Roteador", "correct": false }
+      ],
+      "feedback": "Os quatro princípios da WCAG são Perceptível, Operável, Compreensível (Understandable) e Robusto."
+    },
+    {
+      "question": "Permitir que um site seja navegado integralmente usando apenas o teclado (sem mouse) atende principalmente a qual princípio WCAG?",
+      "options": [
+        { "label": "Operável", "correct": true },
+        { "label": "Apenas criptográfico", "correct": false },
+        { "label": "Somente visual", "correct": false },
+        { "label": "Exclusivamente móvel", "correct": false }
+      ],
+      "feedback": "O princípio Operável garante que todos os controles e navegações funcionem via teclado e outras formas de entrada."
+    },
+    {
+      "question": "O que estabelece o artigo 63 da Lei Brasileira de Inclusão (LBI — Lei nº 13.146/2015)?",
+      "options": [
+        { "label": "Que apenas blogs pessoais precisam de texto alternativo", "correct": false },
+        { "label": "A obrigatoriedade de acessibilidade em sites mantidos por órgãos de governo e empresas com sede ou representação no Brasil", "correct": true },
+        { "label": "A proibição de usar leitores de tela em computadores públicos", "correct": false },
+        { "label": "A troca obrigatória de roteadores a cada mês", "correct": false }
+      ],
+      "feedback": "O art. 63 da LBI torna obrigatória a acessibilidade em sites governamentais e de empresas com sede ou representação no Brasil."
+    },
+    {
+      "question": "De acordo com a LGPD (Lei nº 13.709/2018), qual das opções abaixo é um direito básico do titular dos dados?",
+      "options": [
+        { "label": "Confirmar a existência de tratamento, acessar e pedir correção de seus dados pessoais", "correct": true },
+        { "label": "Acessar senhas privadas de outros usuários", "correct": false },
+        { "label": "Desligar servidores DNS de empresas", "correct": false },
+        { "label": "Impedir que qualquer site use HTTPS", "correct": false }
+      ],
+      "feedback": "O art. 18 da LGPD garante ao titular direitos como confirmação, acesso, correção e revogação de consentimento."
+    },
+    {
+      "question": "Por que a acessibilidade digital beneficia mais pessoas além das pessoas com deficiência?",
+      "options": [
+        { "label": "Porque remove todas as imagens da Internet", "correct": false },
+        { "label": "Porque recursos como legendas, bom contraste e linguagem clara ajudam qualquer pessoa em diferentes contextos", "correct": true },
+        { "label": "Porque elimina a necessidade de conexão com a Internet", "correct": false },
+        { "label": "Porque impede a atualização dos navegadores", "correct": false }
+      ],
+      "feedback": "Assim como rampas na calçada, recursos acessíveis melhoram a experiência para todos (como legendas em locais barulhentos ou alto contraste sob luz forte)."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "SALTON, B. P.; AGNOL, A. D.; TURCATTI, A.",
+        "title": "Manual de Acessibilidade em Documentos Digitais",
+        "details": "Instituto Federal do Rio Grande do Sul (IFRS), 2017.",
+        "note": "Material brasileiro aberto e didático sobre acessibilidade digital e inclusão."
+      }
+    ],
+    "standards": [
+      {
+        "author": "W3C (World Wide Web Consortium).",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Especificação oficial dos princípios POUR e critérios de sucesso de acessibilidade web."
+      },
+      {
+        "author": "Brasil.",
+        "title": "Lei nº 13.146, de 6 de julho de 2015 — Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI)",
+        "details": "Art. 63 (Acessibilidade em sítios da Internet).",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+        "urlLabel": "Planalto.gov.br",
+        "note": "Legislação federal brasileira sobre inclusão e acessibilidade digital."
+      },
+      {
+        "author": "Brasil.",
+        "title": "Lei nº 13.709, de 14 de agosto de 2018 — Lei Geral de Proteção de Dados Pessoais (LGPD)",
+        "details": "Art. 5º (Definições) e Art. 18 (Direitos do titular).",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+        "urlLabel": "Planalto.gov.br",
+        "note": "Legislação federal brasileira sobre proteção de dados pessoais."
+      },
+      {
+        "author": "ABNT.",
+        "title": "ABNT NBR 17060:2022 — Acessibilidade em aplicativos de dispositivos móveis e sites",
+        "details": "2022.",
+        "note": "Norma técnica brasileira alinhada às diretrizes WCAG."
+      }
+    ],
+    "online": [
+      {
+        "label": "ANPD — Autoridade Nacional de Proteção de Dados",
+        "url": "https://www.gov.br/anpd/pt-br",
+        "note": "Guias orientativos públicos sobre a LGPD e direitos dos titulares no Brasil."
+      },
+      {
+        "label": "eMAG — Modelo de Acessibilidade em Governo Eletrônico",
+        "url": "https://emag.governoeletronico.gov.br/",
+        "note": "Recomendações práticas de acessibilidade digital adotadas no Brasil."
+      }
+    ]
+  }
+}

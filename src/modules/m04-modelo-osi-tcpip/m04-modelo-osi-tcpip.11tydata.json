@@ -1,0 +1,148 @@
+{
+  "glossary": [
+    {
+      "term": "Modelo OSI",
+      "definition": "Modelo de referência criado pela ISO que divide a comunicação em redes em 7 camadas, da Física (1) até a Aplicação (7)."
+    },
+    {
+      "term": "Modelo TCP/IP",
+      "definition": "Modelo prático de 4 camadas (Acesso à Rede, Internet, Transporte e Aplicação) sobre o qual a Internet realmente funciona."
+    },
+    {
+      "term": "Camada Física (OSI 1)",
+      "definition": "Responsável pelos sinais elétricos, luminosos ou de rádio que transportam bits pelos cabos ou pelo ar."
+    },
+    {
+      "term": "Camada de Enlace (OSI 2)",
+      "definition": "Organiza os bits em quadros e cuida da entrega dentro da mesma rede local usando endereços MAC e switches."
+    },
+    {
+      "term": "Camada de Rede (OSI 3)",
+      "definition": "Equivalente à Camada Internet do TCP/IP; usa endereços IP e roteadores para levar pacotes entre redes diferentes."
+    },
+    {
+      "term": "Camada de Transporte (OSI 4)",
+      "definition": "Gerencia a entrega de dados entre programas específicos usando portas e protocolos como TCP e UDP."
+    },
+    {
+      "term": "Camadas de Sessão e Apresentação (OSI 5 e 6)",
+      "definition": "No OSI, cuidam do controle de diálogo, formato de dados e criptografia; no TCP/IP, ficam integradas na Camada de Aplicação."
+    },
+    {
+      "term": "Diagnóstico em Camadas",
+      "definition": "Método de solução de problemas que verifica a rede por etapas (ex.: do cabo na Camada 1 até o aplicativo na Camada 7)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quantas camadas possui o Modelo OSI?",
+      "options": [
+        { "label": "4 camadas", "correct": false },
+        { "label": "5 camadas", "correct": false },
+        { "label": "7 camadas", "correct": true },
+        { "label": "10 camadas", "correct": false }
+      ],
+      "feedback": "O Modelo OSI possui 7 camadas: Física, Enlace, Rede, Transporte, Sessão, Apresentação e Aplicação."
+    },
+    {
+      "question": "Quais camadas do Modelo OSI são agrupadas na Camada de Aplicação do Modelo TCP/IP?",
+      "options": [
+        { "label": "Física e Enlace", "correct": false },
+        { "label": "Rede e Transporte", "correct": false },
+        { "label": "Sessão, Apresentação e Aplicação", "correct": true },
+        { "label": "Enlace, Rede e Transporte", "correct": false }
+      ],
+      "feedback": "No modelo TCP/IP, as funções de Sessão (5), Apresentação (6) e Aplicação (7) do OSI ficam reunidas na Camada de Aplicação."
+    },
+    {
+      "question": "Se um cabo de rede está rompido ou desconectado da tomada, em qual camada do OSI está o problema?",
+      "options": [
+        { "label": "Camada 1 — Física", "correct": true },
+        { "label": "Camada 3 — Rede", "correct": false },
+        { "label": "Camada 4 — Transporte", "correct": false },
+        { "label": "Camada 7 — Aplicação", "correct": false }
+      ],
+      "feedback": "Cabos, conectores e sinais elétricos ou de luz pertencem à Camada 1 (Física)."
+    },
+    {
+      "question": "A Camada 3 (Rede) do Modelo OSI corresponde a qual camada no Modelo TCP/IP?",
+      "options": [
+        { "label": "Camada de Acesso à Rede", "correct": false },
+        { "label": "Camada Internet", "correct": true },
+        { "label": "Camada de Transporte", "correct": false },
+        { "label": "Camada de Aplicação", "correct": false }
+      ],
+      "feedback": "A Camada 3 (Rede) do OSI equivale à Camada Internet do TCP/IP, onde opera o protocolo IP."
+    },
+    {
+      "question": "Qual é a principal vantagem de dividir redes em camadas independentes?",
+      "options": [
+        { "label": "Permitir alterar uma tecnologia (como trocar cabo por Wi-Fi) sem reescrever todas as outras camadas", "correct": true },
+        { "label": "Eliminar a necessidade de endereços IP na Internet", "correct": false },
+        { "label": "Impedir que computadores de fabricantes diferentes se comuniquem", "correct": false },
+        { "label": "Substituir todos os roteadores por hubs", "correct": false }
+      ],
+      "feedback": "A modularidade em camadas permite evoluir cada parte da rede separadamente e facilita a interoperabilidade e o diagnóstico."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 1: comparação detalhada entre os modelos de referência OSI e TCP/IP."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Explica a pilha de protocolos em camadas e o papel de cada camada no tráfego da Internet."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Apresenta o mapeamento entre as 7 camadas do modelo OSI e a suíte TCP/IP."
+      }
+    ],
+    "standards": [
+      {
+        "author": "ISO/IEC.",
+        "title": "ISO/IEC 7498-1 — Information technology — Open Systems Interconnection — Basic Reference Model",
+        "details": "1994.",
+        "url": "https://www.iso.org/standard/20269.html",
+        "urlLabel": "iso.org/standard/20269",
+        "note": "Especificação oficial das 7 camadas do Modelo de Referência OSI."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 1122 — Requirements for Internet Hosts — Communication Layers",
+        "details": "1989.",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122",
+        "urlLabel": "rfc-editor.org/rfc/rfc1122",
+        "note": "Define a arquitetura de 4 camadas adotada pela suíte de protocolos TCP/IP."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade aplicadas ao módulo e ao diagrama comparativo."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor — IETF",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Repositório aberto das normas técnicas da arquitetura TCP/IP."
+      },
+      {
+        "label": "MDN Web Docs — Visão Geral de Redes e Protocolos",
+        "url": "https://developer.mozilla.org/pt-BR/",
+        "note": "Documentação aberta sobre protocolos de camada de aplicação e transporte na web."
+      }
+    ]
+  }
+}

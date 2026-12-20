@@ -1,0 +1,130 @@
+{
+  "glossary": [
+    {
+      "term": "Firmware",
+      "definition": "Programa interno gravado no roteador ou aparelho eletrônico que controla seu funcionamento e sua segurança."
+    },
+    {
+      "term": "WPA2 / WPA3",
+      "definition": "Padrões modernos de criptografia que protegem os dados transmitidos pelo Wi-Fi contra interceptação."
+    },
+    {
+      "term": "Rede de Convidados (Guest Network)",
+      "definition": "Rede Wi-Fi secundária criada no roteador para dar acesso à Internet a visitantes sem expor os dispositivos da casa."
+    },
+    {
+      "term": "2FA (Autenticação em Dois Fatores)",
+      "definition": "Verificação em duas etapas que exige, além da senha, uma segunda confirmação (como código de aplicativo ou biometria)."
+    },
+    {
+      "term": "SSID",
+      "definition": "Nome visível de uma rede Wi-Fi que aparece na lista de conexões do celular ou computador."
+    },
+    {
+      "term": "Evil Twin (Gêmeo Maligno)",
+      "definition": "Rede Wi-Fi falsa criada por um atacante com nome igual ou parecido ao de uma rede pública legítima para enganar usuários."
+    },
+    {
+      "term": "VPN (Virtual Private Network)",
+      "definition": "Serviço que cria um túnel criptografado para proteger o tráfego de dados, especialmente útil em redes públicas."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é uma das primeiras ações ao instalar um roteador doméstico novo?",
+      "options": [
+        { "label": "Manter a senha padrão de fábrica para não esquecer", "correct": false },
+        { "label": "Trocar a senha de administração, ativar WPA2/WPA3 e verificar atualizações de firmware", "correct": true },
+        { "label": "Deixar o Wi-Fi aberto para facilitar visitas", "correct": false },
+        { "label": "Desativar o firewall do roteador", "correct": false }
+      ],
+      "feedback": "Senhas padrão de roteadores são conhecidas publicamente. Trocar a senha, usar WPA2/WPA3 e atualizar o firmware fecha falhas críticas."
+    },
+    {
+      "question": "Qual é a principal vantagem de configurar uma Rede de Convidados?",
+      "options": [
+        { "label": "Dobrar a velocidade contratada do provedor", "correct": false },
+        { "label": "Permitir que visitantes usem a Internet de forma isolada, sem acessar seus dispositivos privados", "correct": true },
+        { "label": "Eliminar a necessidade de senha no Wi-Fi principal", "correct": false },
+        { "label": "Impedir que o roteador precise de energia elétrica", "correct": false }
+      ],
+      "feedback": "A rede de convidados isola visitantes e aparelhos IoT dos computadores e arquivos da sua rede principal."
+    },
+    {
+      "question": "Entre as opções abaixo, qual é o método de 2FA mais recomendado para o dia a dia?",
+      "options": [
+        { "label": "Anotar a senha em um papel colado no monitor", "correct": false },
+        { "label": "Usar um aplicativo autenticador ou chave física/passkey", "correct": true },
+        { "label": "Repetir a mesma senha duas vezes", "correct": false },
+        { "label": "Compartilhar a senha por e-mail", "correct": false }
+      ],
+      "feedback": "Aplicativos autenticadores e chaves físicas/passkeys são muito mais seguros que códigos por SMS."
+    },
+    {
+      "question": "Você precisa acessar o aplicativo do banco enquanto espera um voo no aeroporto. Qual é a opção mais segura?",
+      "options": [
+        { "label": "Usar qualquer Wi-Fi aberto sem senha disponível na sala", "correct": false },
+        { "label": "Usar os dados móveis (4G/5G) do seu celular", "correct": true },
+        { "label": "Desligar o antivírus para a página carregar mais rápido", "correct": false },
+        { "label": "Pedir a senha do Wi-Fi de um desconhecido", "correct": false }
+      ],
+      "feedback": "Para operações bancárias ou senhas sensíveis fora de casa, a rede móvel (4G/5G) é mais segura do que Wi-Fi público aberto."
+    },
+    {
+      "question": "O que é um ataque do tipo Evil Twin em Wi-Fi público?",
+      "options": [
+        { "label": "Dois roteadores iguais comprados na mesma loja", "correct": false },
+        { "label": "Uma rede Wi-Fi falsa com nome parecido ao da rede oficial para interceptar conexões", "correct": true },
+        { "label": "Um erro de digitação no endereço de e-mail", "correct": false },
+        { "label": "Uma atualização automática do celular", "correct": false }
+      ],
+      "feedback": "No golpe Evil Twin, o atacante cria um ponto de acesso falso imitando o nome do Wi-Fi local para capturar dados de quem se conectar."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "CERT.br (NIC.br).",
+        "title": "Cartilha de Segurança para Internet — Fascículo Redes e Segurança de Computadores",
+        "details": "NIC.br / CGI.br.",
+        "note": "Orientações práticas em português sobre segurança de roteadores domésticos, Wi-Fi e senhas."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Fundamentos de redes sem fio (IEEE 802.11), WPA2/WPA3 e segurança de enlace."
+      }
+    ],
+    "standards": [
+      {
+        "author": "Wi-Fi Alliance.",
+        "title": "WPA3 Security Specification",
+        "details": "2018–2024.",
+        "url": "https://www.wi-fi.org/discover-wi-fi/security",
+        "urlLabel": "wi-fi.org/security",
+        "note": "Padrão atual de segurança para redes Wi-Fi domésticas e corporativas."
+      },
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-63B — Digital Identity Guidelines: Authentication and Lifecycle Management",
+        "details": "2017 (atualizações subsequentes).",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+        "urlLabel": "pages.nist.gov/800-63-3",
+        "note": "Recomendações técnicas sobre autenticação multifator (2FA/MFA) e força de credenciais."
+      }
+    ],
+    "online": [
+      {
+        "label": "Cartilha CERT.br — Fascículo Redes Domésticas e Wi-Fi",
+        "url": "https://cartilha.cert.br/fasciculos/",
+        "note": "Guias gratuitos sobre configuração segura de roteadores, 2FA e uso de redes públicas."
+      },
+      {
+        "label": "CISA — Home Network Security",
+        "url": "https://www.cisa.gov/news-events/news/home-network-security",
+        "note": "Checklist internacional de boas práticas para redes residenciais."
+      }
+    ]
+  }
+}

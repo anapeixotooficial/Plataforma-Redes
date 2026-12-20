@@ -1,0 +1,125 @@
+{
+  "glossary": [
+    {
+      "term": "HTTP (Hypertext Transfer Protocol)",
+      "definition": "Protocolo da camada de aplicação (RFC 9110) usado por navegadores e servidores para trocar páginas e recursos na Web."
+    },
+    {
+      "term": "Requisição e Resposta",
+      "definition": "Ciclo básico da Web em que o cliente envia um pedido (request) e o servidor devolve um status e conteúdo (response)."
+    },
+    {
+      "term": "Método GET",
+      "definition": "Verbo HTTP usado para solicitar e ler um recurso do servidor, como carregar uma página ou imagem."
+    },
+    {
+      "term": "Método POST",
+      "definition": "Verbo HTTP usado para enviar dados novos ao servidor no corpo da mensagem, como formulários de cadastro e login."
+    },
+    {
+      "term": "Código de Status HTTP",
+      "definition": "Número de três dígitos na resposta do servidor que indica o resultado do pedido (ex.: 200 OK, 301, 404, 500)."
+    },
+    {
+      "term": "HTTPS",
+      "definition": "Versão segura do HTTP que usa criptografia TLS na porta 443 para proteger os dados em trânsito."
+    },
+    {
+      "term": "TLS (Transport Layer Security)",
+      "definition": "Protocolo de segurança que garante criptografia, autenticidade por certificado digital e integridade dos dados na Web."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual método HTTP é usado normalmente quando você envia um formulário de login ou cadastro?",
+      "options": [
+        { "label": "GET", "correct": false },
+        { "label": "POST", "correct": true },
+        { "label": "PING", "correct": false },
+        { "label": "DNS", "correct": false }
+      ],
+      "feedback": "O método POST envia os dados no corpo da requisição para criar ou processar informações no servidor."
+    },
+    {
+      "question": "O que significa receber o código de status HTTP 404?",
+      "options": [
+        { "label": "A página foi entregue com sucesso", "correct": false },
+        { "label": "O site mudou permanentemente de endereço", "correct": false },
+        { "label": "O recurso ou página solicitada não foi encontrada no servidor", "correct": true },
+        { "label": "A conexão está protegida com certificado TLS", "correct": false }
+      ],
+      "feedback": "404 Not Found indica que o endereço pedido pelo cliente não existe naquele servidor."
+    },
+    {
+      "question": "Qual código HTTP indica um erro interno no próprio servidor?",
+      "options": [
+        { "label": "200", "correct": false },
+        { "label": "301", "correct": false },
+        { "label": "404", "correct": false },
+        { "label": "500", "correct": true }
+      ],
+      "feedback": "Códigos da família 5xx (como 500 Internal Server Error) indicam falhas internas no servidor."
+    },
+    {
+      "question": "Qual é a principal diferença entre HTTP e HTTPS?",
+      "options": [
+        { "label": "HTTPS usa criptografia TLS para proteger a privacidade, integridade e autenticidade dos dados", "correct": true },
+        { "label": "HTTP só funciona em celulares e HTTPS só em computadores", "correct": false },
+        { "label": "HTTPS não usa endereços IP nem portas", "correct": false },
+        { "label": "HTTP sempre bloqueia imagens e vídeos", "correct": false }
+      ],
+      "feedback": "O HTTPS roda o HTTP dentro de um túnel criptografado TLS (porta 443), protegendo contra leitura e adulteração na rede."
+    },
+    {
+      "question": "Para que serve o código de status 301 (Moved Permanently)?",
+      "options": [
+        { "label": "Avisar que a senha digitada está incorreta", "correct": false },
+        { "label": "Redirecionar o navegador de forma definitiva para uma nova URL", "correct": true },
+        { "label": "Confirmar o envio de um e-mail", "correct": false },
+        { "label": "Reiniciar o roteador Wi-Fi", "correct": false }
+      ],
+      "feedback": "O código 301 informa que o conteúdo mudou permanentemente para outro endereço e orienta o navegador a ir até lá."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 2 sobre camada de aplicação, arquitetura cliente-servidor e protocolo HTTP."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 7 sobre a World Wide Web, HTTP, códigos de status e segurança com TLS."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF — FIELDING, R.; NOTTINGHAM, M.; RESCHKE, J.",
+        "title": "RFC 9110: HTTP Semantics",
+        "details": "2022.",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110",
+        "urlLabel": "RFC 9110",
+        "note": "Especificação oficial da semântica do HTTP, incluindo métodos GET/POST e códigos de status."
+      },
+      {
+        "author": "IETF — RESCORLA, E.",
+        "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+        "details": "2018.",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446",
+        "urlLabel": "RFC 8446 (TLS 1.3)",
+        "note": "Especificação do protocolo TLS 1.3 que protege conexões HTTPS."
+      }
+    ],
+    "online": [
+      {
+        "label": "MDN Web Docs — Visão geral do HTTP",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview",
+        "note": "Documentação aberta em português sobre requisições, respostas, métodos e códigos HTTP."
+      }
+    ]
+  }
+}

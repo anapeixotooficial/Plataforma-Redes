@@ -2,7 +2,14 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seguindo [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico (SemVer)](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-19
+
+### Added
+- **Expansão completa para 30 módulos (M01–M30)**: adicionados os módulos M02 a M30 em 6 trilhas pedagógicas (Fundamentos & Meios Físicos, IP/Sub-redes/Roteamento, Transporte & Web, Serviços/QoS/SDN, Segurança Aplicada, Cidadania/WCAG/LGPD), cada um com diagrama SVG próprio acessível, glossário JSON, quiz de 5 questões e ficha de proveniência (`docs/proveniencia/modulo-02.md` a `modulo-30.md`).
+- **Base bibliográfica completa** em `docs/referencias.md` (livros-texto para consulta conceitual, RFCs abertas do IETF, normas IEEE/W3C/ABNT e legislação brasileira).
+- **Deploy automatizado no GitHub Pages** (`.github/workflows/deploy-pages.yml`) com gate obrigatório de auditoria `axe-core` WCAG 2.2 AA nas 31 páginas.
+
+## [0.2.0] - 2026-12-19
 
 ### Changed
 - **Arquitetura B (Eleventy)**: migração para gerador estático `@11ty/eleventy` com layout único acessível (`base.njk`, `module.njk`), componente único de quiz e glossário (`quiz.njk`, `glossary.njk`, `quiz.js`), conteúdo do M01 separado em Markdown + JSON e remoção de arquivos vazios legados (`components/`, `utils/`).

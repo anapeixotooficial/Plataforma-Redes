@@ -1,0 +1,148 @@
+{
+  "glossary": [
+    {
+      "term": "Cabo Par Trançado",
+      "definition": "Cabo de cobre com 4 pares de fios enrolados entre si para reduzir interferência elétrica em redes locais."
+    },
+    {
+      "term": "UTP (Unshielded Twisted Pair)",
+      "definition": "Cabo par trançado sem blindagem metálica extra; é o mais comum em casas e escritórios pelo baixo custo."
+    },
+    {
+      "term": "STP (Shielded Twisted Pair)",
+      "definition": "Cabo par trançado com camada de blindagem metálica para proteger contra interferência eletromagnética intensa."
+    },
+    {
+      "term": "Fibra Monomodo (SMF)",
+      "definition": "Fibra óptica de núcleo muito fino que conduz um único feixe de luz laser por dezenas de quilômetros."
+    },
+    {
+      "term": "Fibra Multimodo (MMF)",
+      "definition": "Fibra óptica de núcleo mais largo que permite múltiplos feixes de luz; ideal para distâncias de centenas de metros dentro de prédios."
+    },
+    {
+      "term": "Atenuação",
+      "definition": "Enfraquecimento progressivo de um sinal elétrico, óptico ou de rádio conforme aumenta a distância percorrida."
+    },
+    {
+      "term": "Interferência Eletromagnética (EMI)",
+      "definition": "Ruído externo gerado por motores, cabos de energia ou aparelhos elétricos que pode distorcer sinais em cabos de cobre."
+    },
+    {
+      "term": "Diafonia (Crosstalk)",
+      "definition": "Interferência causada quando o sinal de um par de fios vaza para outro par próximo dentro do mesmo cabo."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Por que os fios dentro de um cabo de rede de cobre são trançados em pares?",
+      "options": [
+        { "label": "Apenas para deixar o cabo mais colorido", "correct": false },
+        { "label": "Para reduzir interferência eletromagnética e diafonia entre os fios", "correct": true },
+        { "label": "Para transmitir pulsos de luz laser", "correct": false },
+        { "label": "Para permitir distâncias maiores que 10 quilômetros", "correct": false }
+      ],
+      "feedback": "O trançamento dos pares cancela grande parte do ruído eletromagnético e da diafonia (crosstalk)."
+    },
+    {
+      "question": "Qual meio físico é imune a interferência eletromagnética (EMI) por transmitir dados com luz?",
+      "options": [
+        { "label": "Cabo par trançado UTP", "correct": false },
+        { "label": "Ondas de rádio Wi-Fi", "correct": false },
+        { "label": "Fibra óptica", "correct": true },
+        { "label": "Cabo telefônico comum", "correct": false }
+      ],
+      "feedback": "A fibra óptica usa pulsos de luz em vidro ou plástico, não sofrendo interferência de campos eletromagnéticos."
+    },
+    {
+      "question": "Qual é o limite prático padrão de comprimento de um trecho de cabo par trançado em redes Ethernet?",
+      "options": [
+        { "label": "10 metros", "correct": false },
+        { "label": "100 metros", "correct": true },
+        { "label": "1 quilômetro", "correct": false },
+        { "label": "10 quilômetros", "correct": false }
+      ],
+      "feedback": "Acima de 100 metros, a atenuação no cabo de par trançado compromete a confiabilidade do sinal Ethernet."
+    },
+    {
+      "question": "Qual tipo de fibra óptica é mais indicado para interligar cidades a dezenas de quilômetros de distância?",
+      "options": [
+        { "label": "Fibra monomodo (SMF)", "correct": true },
+        { "label": "Fibra multimodo (MMF)", "correct": false },
+        { "label": "Cabo UTP Cat5e", "correct": false },
+        { "label": "Cabo STP curto", "correct": false }
+      ],
+      "feedback": "A fibra monomodo tem núcleo muito fino e usa laser, permitindo longas distâncias com baixa atenuação."
+    },
+    {
+      "question": "O que significa atenuação em uma rede de computadores?",
+      "options": [
+        { "label": "Aumento automático da velocidade da Internet", "correct": false },
+        { "label": "Criptografia aplicada ao Wi-Fi", "correct": false },
+        { "label": "Perda gradual da força do sinal ao longo da distância", "correct": true },
+        { "label": "Troca de endereço IP pelo roteador", "correct": false }
+      ],
+      "feedback": "Atenuação é o enfraquecimento do sinal conforme ele percorre cabos longos ou atravessa obstáculos no ar."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 2 (Camada Física): meios de transmissão guiados (cobre, fibra) e sem fio."
+      },
+      {
+        "author": "FOROUZAN, B. A.",
+        "title": "Comunicação de Dados e Redes de Computadores",
+        "details": "4ª edição. McGraw-Hill, 2008.",
+        "note": "Detalha atenuação, distorção, ruído, cabos UTP/STP e fibra óptica."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Visão comparativa dos meios físicos na borda e no núcleo da Internet."
+      }
+    ],
+    "standards": [
+      {
+        "author": "ANSI/TIA.",
+        "title": "TIA-568 — Commercial Building Telecommunications Cabling Standard",
+        "details": "Padrão de cabeamento estruturado.",
+        "url": "https://tiaonline.org/",
+        "urlLabel": "tiaonline.org",
+        "note": "Define categorias de cabos par trançado (Cat5e, Cat6, Cat6a) e limite de canal de 100 metros."
+      },
+      {
+        "author": "ITU-T.",
+        "title": "Recomendação G.652 — Characteristics of a single-mode optical fibre and cable",
+        "details": "União Internacional de Telecomunicações.",
+        "url": "https://www.itu.int/rec/T-REC-G.652",
+        "urlLabel": "itu.int/rec/T-REC-G.652",
+        "note": "Especifica características técnicas de fibras ópticas monomodo."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade aplicadas ao conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "Anatel — Espectro de Radiofrequências no Brasil",
+        "url": "https://www.gov.br/anatel/",
+        "note": "Informações oficiais sobre uso de frequências de rádio e telecomunicações no Brasil."
+      },
+      {
+        "label": "IEEE 802 LAN/MAN Standards Committee",
+        "url": "https://www.ieee802.org/",
+        "note": "Padrões físicos para Ethernet em cobre, fibra óptica e redes sem fio."
+      }
+    ]
+  }
+}

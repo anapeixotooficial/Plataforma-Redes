@@ -1,0 +1,122 @@
+{
+  "glossary": [
+    {
+      "term": "VLAN (Virtual Local Area Network)",
+      "definition": "Rede local virtual que divide um mesmo switch físico em múltiplos grupos lógicos isolados na Camada 2."
+    },
+    {
+      "term": "IEEE 802.1Q",
+      "definition": "Padrão internacional que define o formato da etiqueta (tag) de 4 bytes usada para identificar VLANs nos quadros Ethernet."
+    },
+    {
+      "term": "VLAN ID (VID)",
+      "definition": "Número identificador de 12 bits dentro da tag 802.1Q que indica a qual VLAN o quadro pertence (faixa usual de 1 a 4094)."
+    },
+    {
+      "term": "Domínio de Broadcast",
+      "definition": "Conjunto de dispositivos que recebem o mesmo pacote de broadcast Ethernet; cada VLAN cria um domínio de broadcast separado."
+    },
+    {
+      "term": "Porta Access",
+      "definition": "Porta de switch configurada para apenas uma VLAN, usada para conectar equipamentos finais como PCs e impressoras."
+    },
+    {
+      "term": "Porta Trunk",
+      "definition": "Porta de switch que transporta quadros etiquetados (802.1Q) de várias VLANs ao mesmo tempo entre switches ou roteadores."
+    },
+    {
+      "term": "Roteamento Inter-VLAN",
+      "definition": "Processo realizado por um roteador, firewall ou switch Camada 3 para permitir comunicação controlada entre VLANs diferentes."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é o padrão IEEE mais usado para adicionar etiquetas (tags) de VLAN em quadros Ethernet?",
+      "options": [
+        { "label": "IEEE 802.11ax", "correct": false },
+        { "label": "IEEE 802.1Q", "correct": true },
+        { "label": "RFC 5321", "correct": false },
+        { "label": "IEEE 802.15", "correct": false }
+      ],
+      "feedback": "O padrão IEEE 802.1Q insere uma tag de 4 bytes contendo o VLAN ID no quadro Ethernet."
+    },
+    {
+      "question": "Qual é a diferença principal entre uma porta Access e uma porta Trunk em um switch?",
+      "options": [
+        { "label": "A porta Access é sem fio e a Trunk é de fibra", "correct": false },
+        { "label": "A porta Access atende apenas uma VLAN para dispositivos finais; a Trunk transporta várias VLANs etiquetadas entre switches ou roteadores", "correct": true },
+        { "label": "A porta Trunk bloqueia todo o tráfego IP", "correct": false },
+        { "label": "Não existe diferença técnica entre elas", "correct": false }
+      ],
+      "feedback": "Portas Access entregam quadros sem tag para um único grupo (1 VLAN), enquanto portas Trunk carregam múltiplas VLANs marcadas com 802.1Q."
+    },
+    {
+      "question": "Por que separar Visitantes, Financeiro e Servidores em VLANs diferentes aumenta a segurança?",
+      "options": [
+        { "label": "Porque desliga o cabo de rede dos visitantes", "correct": false },
+        { "label": "Porque isola os setores na Camada 2, impedindo acesso direto indevido e contendo ameaças dentro de cada VLAN", "correct": true },
+        { "label": "Porque transforma HTTP em SSH automaticamente", "correct": false },
+        { "label": "Porque dispensa o uso de endereços IP", "correct": false }
+      ],
+      "feedback": "Com VLANs, dispositivos de setores diferentes ficam isolados e qualquer comunicação entre eles precisa passar por regras em um roteador ou firewall."
+    },
+    {
+      "question": "O que acontece com o tráfego de broadcast (como pacotes ARP) quando criamos 3 VLANs em um switch?",
+      "options": [
+        { "label": "O broadcast fica restrito a cada VLAN, reduzindo o tráfego desnecessário nos outros setores", "correct": true },
+        { "label": "O broadcast passa a ser enviado para a Internet inteira", "correct": false },
+        { "label": "O broadcast deixa de existir dentro da própria VLAN", "correct": false },
+        { "label": "O switch para de funcionar até reiniciar", "correct": false }
+      ],
+      "feedback": "Cada VLAN forma seu próprio domínio de broadcast, evitando que anúncios de uma rede congestionem outra."
+    },
+    {
+      "question": "Qual equipamento é necessário para que um computador da VLAN 20 consiga acessar um servidor na VLAN 30?",
+      "options": [
+        { "label": "Apenas um cabo crossover", "correct": false },
+        { "label": "Um equipamento de Camada 3 (roteador, firewall ou switch L3) fazendo roteamento inter-VLAN", "correct": true },
+        { "label": "Um repetidor de sinal Wi-Fi", "correct": false },
+        { "label": "Um hub antigo de Camada 1", "correct": false }
+      ],
+      "feedback": "VLANs são redes lógicas distintas; a comunicação controlada entre elas exige roteamento na Camada 3."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 6 — Camada de enlace, switches Ethernet e redes locais virtuais (VLANs)."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 4 — Subcamada de controle de acesso ao meio, pontes e VLANs 802.1Q."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IEEE (Institute of Electrical and Electronics Engineers).",
+        "title": "IEEE Std 802.1Q — Bridges and Bridged Networks",
+        "details": "2022.",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
+        "urlLabel": "standards.ieee.org/ieee/802.1Q",
+        "note": "Norma oficial que define etiquetagem de VLANs (4 bytes, VID de 12 bits) em redes Ethernet."
+      }
+    ],
+    "online": [
+      {
+        "label": "IEEE 802.1 Working Group",
+        "url": "https://1.ieee802.org/",
+        "note": "Grupo oficial responsável pelos padrões de comutação, VLANs e pontes Ethernet."
+      },
+      {
+        "label": "NIC.br — Boas Práticas de Segurança em Redes Corporativas",
+        "url": "https://www.nic.br/",
+        "note": "Materiais educacionais em português sobre segmentação e arquitetura de redes."
+      }
+    ]
+  }
+}

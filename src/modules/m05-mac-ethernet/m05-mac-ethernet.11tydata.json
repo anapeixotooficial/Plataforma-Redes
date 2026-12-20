@@ -1,0 +1,148 @@
+{
+  "glossary": [
+    {
+      "term": "Endereço MAC",
+      "definition": "Identificador físico de 48 bits gravado na placa de rede, escrito em 12 dígitos hexadecimais (ex.: <code>00:1A:2B:3C:4D:5E</code>)."
+    },
+    {
+      "term": "OUI (Organizationally Unique Identifier)",
+      "definition": "Os primeiros 24 bits (3 primeiros pares) de um endereço MAC, que identificam o fabricante do hardware de rede."
+    },
+    {
+      "term": "Ethernet (IEEE 802.3)",
+      "definition": "Família de padrões internacionais que define como funcionam as redes locais cabeadas na Camada Física e na Camada de Enlace."
+    },
+    {
+      "term": "Quadro (Frame)",
+      "definition": "Unidade de dados da Camada 2 que contém endereços MAC de origem e destino, tipo de protocolo, dados e verificação de erros."
+    },
+    {
+      "term": "FCS (Frame Check Sequence)",
+      "definition": "Campo de 4 bytes no final do quadro Ethernet usado para detectar se houve erro de transmissão nos bits."
+    },
+    {
+      "term": "Tabela CAM / MAC",
+      "definition": "Tabela interna do switch que associa cada endereço MAC conhecido à porta física correspondente."
+    },
+    {
+      "term": "Unicast",
+      "definition": "Envio de um quadro destinado a um único dispositivo específico na rede local."
+    },
+    {
+      "term": "Broadcast",
+      "definition": "Envio de um quadro para todos os dispositivos da rede local usando o endereço especial <code>FF:FF:FF:FF:FF:FF</code>."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quantos bits possui um endereço MAC padrão em redes Ethernet?",
+      "options": [
+        { "label": "16 bits", "correct": false },
+        { "label": "32 bits", "correct": false },
+        { "label": "48 bits", "correct": true },
+        { "label": "128 bits", "correct": false }
+      ],
+      "feedback": "Um endereço MAC tem 48 bits (6 bytes), normalmente representados por 12 dígitos hexadecimais."
+    },
+    {
+      "question": "Qual campo do quadro Ethernet o switch lê para aprender em qual porta um dispositivo está conectado?",
+      "options": [
+        { "label": "O endereço MAC de Origem", "correct": true },
+        { "label": "O campo FCS", "correct": false },
+        { "label": "O Preâmbulo", "correct": false },
+        { "label": "O nome do navegador", "correct": false }
+      ],
+      "feedback": "O switch aprende a localização dos dispositivos inspecionando o endereço MAC de Origem de cada quadro que chega em uma porta."
+    },
+    {
+      "question": "Qual é o endereço MAC especial usado para enviar um quadro em Broadcast para toda a rede local?",
+      "options": [
+        { "label": "00:00:00:00:00:00", "correct": false },
+        { "label": "FF:FF:FF:FF:FF:FF", "correct": true },
+        { "label": "192.168.1.255", "correct": false },
+        { "label": "AA:BB:CC:11:22:33", "correct": false }
+      ],
+      "feedback": "O endereço FF:FF:FF:FF:FF:FF (todos os 48 bits iguais a 1) indica broadcast na Camada 2."
+    },
+    {
+      "question": "Para que serve o campo FCS (Frame Check Sequence) no final do quadro Ethernet?",
+      "options": [
+        { "label": "Criptografar a senha do Wi-Fi", "correct": false },
+        { "label": "Identificar o fabricante do roteador", "correct": false },
+        { "label": "Verificar se houve corrupção de bits durante a transmissão", "correct": true },
+        { "label": "Traduzir nomes de sites em IPs", "correct": false }
+      ],
+      "feedback": "O FCS permite ao receptor detectar erros de transmissão e descartar quadros corrompidos."
+    },
+    {
+      "question": "O que o switch faz quando recebe um quadro Unicast cujo MAC de destino ainda não está na sua Tabela CAM?",
+      "options": [
+        { "label": "Apaga o quadro imediatamente", "correct": false },
+        { "label": "Desliga a porta de origem", "correct": false },
+        { "label": "Envia o quadro para todas as portas, exceto a porta por onde ele chegou (flooding)", "correct": true },
+        { "label": "Envia o quadro diretamente para a Internet", "correct": false }
+      ],
+      "feedback": "Quando o MAC de destino é desconhecido, o switch faz flooding (inundação) nas demais portas para alcançar o destinatário e aprender sua porta na resposta."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 4: Ethernet clássico e comutado, formato de quadros IEEE 802.3 e pontes/switches com autoaprendizado."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 6: endereçamento de enlace (MAC), Ethernet, switches e tabelas de comutação."
+      },
+      {
+        "author": "FOROUZAN, B. A.",
+        "title": "Comunicação de Dados e Redes de Computadores",
+        "details": "4ª edição. McGraw-Hill, 2008.",
+        "note": "Explica notação hexadecimal de endereços MAC, unicast, multicast e broadcast."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IEEE (Institute of Electrical and Electronics Engineers).",
+        "title": "IEEE Std 802.3 — Standard for Ethernet",
+        "details": "Especificação oficial.",
+        "url": "https://standards.ieee.org/",
+        "urlLabel": "standards.ieee.org",
+        "note": "Define o formato do quadro Ethernet, tamanho de payload (46–1500 bytes) e FCS."
+      },
+      {
+        "author": "IEEE Registration Authority.",
+        "title": "OUI (MAC Address Block Large — MA-L) Registry",
+        "details": "Registro global de fabricantes.",
+        "url": "https://standards.ieee.org/products-programs/regauth/",
+        "urlLabel": "standards.ieee.org/regauth",
+        "note": "Administra os blocos de 24 bits (OUI) atribuídos aos fabricantes de placas de rede."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade aplicadas ao diagrama do quadro Ethernet e ao quiz."
+      }
+    ],
+    "online": [
+      {
+        "label": "IEEE 802.3 Ethernet Working Group",
+        "url": "https://www.ieee802.org/3/",
+        "note": "Grupo oficial responsável pela evolução do padrão Ethernet."
+      },
+      {
+        "label": "Wireshark — Documentação de Quadros Ethernet",
+        "url": "https://wiki.wireshark.org/Ethernet",
+        "note": "Referência prática sobre campos de quadros Ethernet capturados em redes reais."
+      }
+    ]
+  }
+}

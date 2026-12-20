@@ -1,0 +1,148 @@
+{
+  "glossary": [
+    {
+      "term": "IEEE 802.11",
+      "definition": "Família de padrões internacionais que define o funcionamento técnico das redes sem fio Wi-Fi."
+    },
+    {
+      "term": "SSID (Service Set Identifier)",
+      "definition": "Nome público que identifica uma rede Wi-Fi na lista de conexões disponíveis dos dispositivos."
+    },
+    {
+      "term": "Banda de 2,4 GHz",
+      "definition": "Faixa de frequência Wi-Fi com maior alcance através de paredes, porém menor velocidade e maior congestionamento."
+    },
+    {
+      "term": "Bandas de 5 GHz e 6 GHz",
+      "definition": "Faixas de frequência Wi-Fi com velocidades mais altas e menos interferência, porém alcance menor através de obstáculos."
+    },
+    {
+      "term": "Canais Não Sobrepostos",
+      "definition": "Canais de rádio que não se misturam entre si; na banda de 2,4 GHz, os principais são os canais 1, 6 e 11."
+    },
+    {
+      "term": "WPA2",
+      "definition": "Padrão de segurança Wi-Fi amplamente adotado que usa criptografia AES para proteger o tráfego sem fio."
+    },
+    {
+      "term": "WPA3",
+      "definition": "Padrão de segurança Wi-Fi mais recente, com proteção reforçada contra ataques de adivinhação de senha (SAE)."
+    },
+    {
+      "term": "Rede de Visitantes (Guest)",
+      "definition": "Rede Wi-Fi separada que oferece acesso à Internet para convidados sem permitir acesso aos dispositivos internos da casa ou empresa."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual banda de frequência Wi-Fi atravessa paredes com mais facilidade, oferecendo maior alcance?",
+      "options": [
+        { "label": "2,4 GHz", "correct": true },
+        { "label": "5 GHz", "correct": false },
+        { "label": "6 GHz", "correct": false },
+        { "label": "60 GHz", "correct": false }
+      ],
+      "feedback": "Frequências mais baixas, como 2,4 GHz, sofrem menos atenuação ao atravessar paredes, oferecendo maior alcance."
+    },
+    {
+      "question": "Na banda Wi-Fi de 2,4 GHz, quais são os três canais clássicos que não se sobrepõem entre si?",
+      "options": [
+        { "label": "Canais 1, 2 e 3", "correct": false },
+        { "label": "Canais 1, 6 e 11", "correct": true },
+        { "label": "Canais 2, 5 e 8", "correct": false },
+        { "label": "Canais 36, 40 e 44", "correct": false }
+      ],
+      "feedback": "Usar os canais 1, 6 e 11 em 2,4 GHz evita sobreposição parcial e reduz interferência entre pontos de acesso vizinhos."
+    },
+    {
+      "question": "Qual protocolo de segurança Wi-Fi é o padrão atual mais recomendado por resistir melhor a ataques de adivinhação de senha?",
+      "options": [
+        { "label": "WEP", "correct": false },
+        { "label": "WPA (TKIP)", "correct": false },
+        { "label": "WPA3", "correct": true },
+        { "label": "Rede aberta sem senha", "correct": false }
+      ],
+      "feedback": "O WPA3 utiliza autenticação SAE, tornando a rede muito mais resistente a ataques de dicionário offline."
+    },
+    {
+      "question": "Qual família de padrões do IEEE define a tecnologia Wi-Fi?",
+      "options": [
+        { "label": "IEEE 802.3", "correct": false },
+        { "label": "IEEE 802.11", "correct": true },
+        { "label": "IEEE 802.1Q", "correct": false },
+        { "label": "RFC 1035", "correct": false }
+      ],
+      "feedback": "IEEE 802.11 define as redes sem fio Wi-Fi, enquanto IEEE 802.3 define as redes cabeadas Ethernet."
+    },
+    {
+      "question": "Por que é uma boa prática criar uma rede Wi-Fi separada para visitantes (Guest)?",
+      "options": [
+        { "label": "Para dobrar a velocidade da fibra óptica da operadora", "correct": false },
+        { "label": "Para permitir Internet aos convidados sem expor os dispositivos internos da rede principal", "correct": true },
+        { "label": "Para eliminar a necessidade de usar senha no roteador", "correct": false },
+        { "label": "Para transformar o roteador em um hub", "correct": false }
+      ],
+      "feedback": "A rede de visitantes isola os aparelhos convidados, impedindo acesso indevido a computadores, impressoras e arquivos internos."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 4: arquitetura IEEE 802.11 (Wi-Fi), canais, acesso ao meio sem fio e segurança."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 7: redes sem fio e móveis, padrão 802.11, SSID e segurança em WLANs."
+      },
+      {
+        "author": "GAST, M. S.",
+        "title": "802.11 Wireless Networks: The Definitive Guide",
+        "details": "2ª edição. O'Reilly Media, 2005.",
+        "note": "Referência clássica sobre canais, radiofrequência e funcionamento de redes 802.11."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IEEE (Institute of Electrical and Electronics Engineers).",
+        "title": "IEEE Std 802.11 — Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications",
+        "details": "Padrão internacional.",
+        "url": "https://www.ieee802.org/11/",
+        "urlLabel": "ieee802.org/11",
+        "note": "Especificação técnica das gerações Wi-Fi (802.11n/ac/ax/be)."
+      },
+      {
+        "author": "Wi-Fi Alliance.",
+        "title": "WPA3 Specification",
+        "details": "Especificação de segurança Wi-Fi.",
+        "url": "https://www.wi-fi.org/discover-wi-fi/security",
+        "urlLabel": "wi-fi.org/discover-wi-fi/security",
+        "note": "Define os requisitos de segurança WPA2 e WPA3, incluindo autenticação SAE."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade aplicadas ao módulo e ao diagrama das bandas."
+      }
+    ],
+    "online": [
+      {
+        "label": "CERT.br — Cartilha de Segurança para Internet (Redes Sem Fio)",
+        "url": "https://cartilha.cert.br/",
+        "note": "Boas práticas oficiais em português sobre segurança de roteadores e redes Wi-Fi domésticas."
+      },
+      {
+        "label": "Wi-Fi Alliance — Gerações Wi-Fi e Banda de 6 GHz",
+        "url": "https://www.wi-fi.org/",
+        "note": "Informações oficiais sobre Wi-Fi 6, Wi-Fi 6E, Wi-Fi 7 e certificações de segurança."
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "glossary": [
+    {
+      "term": "IPv6",
+      "definition": "Sexta versão do Protocolo de Internet (RFC 8200), criada para substituir o IPv4 usando endereços de 128 bits."
+    },
+    {
+      "term": "Sistema Hexadecimal",
+      "definition": "Sistema numérico de base 16 que usa os dígitos de <code>0</code> a <code>9</code> e as letras de <code>a</code> a <code>f</code>."
+    },
+    {
+      "term": "Abreviação ::",
+      "definition": "Símbolo usado uma única vez em um endereço IPv6 para substituir uma sequência contínua de blocos zerados."
+    },
+    {
+      "term": "Loopback IPv6 (::1)",
+      "definition": "Equivalente em IPv6 ao <code>127.0.0.1</code>; aponta para o próprio dispositivo para testes locais."
+    },
+    {
+      "term": "SLAAC",
+      "definition": "Autoconfiguração sem estado (RFC 4862) que permite ao dispositivo montar seu próprio IPv6 a partir do prefixo anunciado pelo roteador."
+    },
+    {
+      "term": "Router Advertisement (RA)",
+      "definition": "Mensagem enviada pelo roteador IPv6 informando aos aparelhos locais qual é o prefixo da rede e o gateway."
+    },
+    {
+      "term": "Dual-Stack (Pilha Dupla)",
+      "definition": "Técnica de transição em que um dispositivo ou rede executa IPv4 e IPv6 simultaneamente."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quantos bits tem um endereço IPv6?",
+      "options": [
+        { "label": "32 bits", "correct": false },
+        { "label": "64 bits", "correct": false },
+        { "label": "128 bits", "correct": true },
+        { "label": "256 bits", "correct": false }
+      ],
+      "feedback": "O IPv6 utiliza 128 bits, oferecendo aproximadamente 340 undecilhões (2¹²⁸) de endereços possíveis."
+    },
+    {
+      "question": "Qual sistema numérico é usado para escrever endereços IPv6?",
+      "options": [
+        { "label": "Apenas decimal (0 a 9)", "correct": false },
+        { "label": "Hexadecimal (0 a 9 e letras a até f)", "correct": true },
+        { "label": "Romano (I, V, X, L)", "correct": false },
+        { "label": "Octal (0 a 7)", "correct": false }
+      ],
+      "feedback": "O IPv6 usa 8 grupos de 4 dígitos hexadecimais separados por dois-pontos."
+    },
+    {
+      "question": "Quantas vezes o símbolo :: pode aparecer em um mesmo endereço IPv6 abreviado?",
+      "options": [
+        { "label": "No máximo uma única vez", "correct": true },
+        { "label": "Até duas vezes", "correct": false },
+        { "label": "Quantas vezes houver blocos com zero", "correct": false },
+        { "label": "O símbolo :: é proibido no IPv6", "correct": false }
+      ],
+      "feedback": "Se :: aparecesse mais de uma vez, seria impossível saber quantos blocos de zeros foram omitidos em cada trecho."
+    },
+    {
+      "question": "O que o mecanismo SLAAC permite que um dispositivo faça na rede IPv6?",
+      "options": [
+        { "label": "Criar seu próprio endereço IPv6 automaticamente usando o prefixo anunciado pelo roteador", "correct": true },
+        { "label": "Converter pacotes de fibra ótica em ondas de rádio Wi-Fi", "correct": false },
+        { "label": "Aumentar o IPv4 de 32 bits para 128 bits", "correct": false },
+        { "label": "Desativar o protocolo DNS em toda a rede", "correct": false }
+      ],
+      "feedback": "No SLAAC (RFC 4862), o roteador anuncia o prefixo /64 e o dispositivo monta automaticamente seu endereço IPv6."
+    },
+    {
+      "question": "O que significa dizer que uma rede usa Dual-Stack?",
+      "options": [
+        { "label": "Ela tem dois cabos de rede ligados na mesma placa", "correct": false },
+        { "label": "Ela opera com IPv4 e IPv6 ao mesmo tempo para garantir compatibilidade", "correct": true },
+        { "label": "Ela usa duas senhas diferentes no Wi-Fi", "correct": false },
+        { "label": "Ela só aceita conexões IPv6 e bloqueia IPv4", "correct": false }
+      ],
+      "feedback": "Dual-Stack permite que o aparelho fale IPv6 com serviços modernos e IPv4 com sistemas antigos sem interrupções."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Seção sobre IPv6, formato de cabeçalho e transição a partir do IPv4."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Arquitetura do protocolo IPv6, notação hexadecimal e convivência com IPv4."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Fundamentos de endereçamento IPv6, abreviação e autoconfiguração."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+        "details": "2017.",
+        "url": "https://www.rfc-editor.org/rfc/rfc8200",
+        "urlLabel": "rfc-editor.org/rfc/rfc8200",
+        "note": "Especificação oficial atual (Internet Standard) do protocolo IPv6."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 5952: A Recommendation for IPv6 Address Text Representation",
+        "details": "2010.",
+        "url": "https://www.rfc-editor.org/rfc/rfc5952",
+        "urlLabel": "rfc-editor.org/rfc/rfc5952",
+        "note": "Regras recomendadas para abreviar endereços IPv6 com zeros e ::."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 4862: IPv6 Stateless Address Autoconfiguration (SLAAC)",
+        "details": "2007.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4862",
+        "urlLabel": "rfc-editor.org/rfc/rfc4862",
+        "note": "Define como dispositivos configuram endereços IPv6 automaticamente via SLAAC."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade seguidas no conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "IPv6.br — Portal do NIC.br",
+        "url": "https://ipv6.br/",
+        "note": "Cursos, estatísticas de adoção no Brasil e guias abertos em português sobre IPv6."
+      },
+      {
+        "label": "RFC Editor — Especificações IPv6",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Acesso gratuito às RFCs oficiais do IPv6 e técnicas de transição."
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "glossary": [
+    {
+      "term": "QoS (Quality of Service)",
+      "definition": "Conjunto de técnicas para classificar, marcar e priorizar tráfegos críticos em momentos de congestionamento de rede."
+    },
+    {
+      "term": "Latência e RTT",
+      "definition": "Latência é o tempo de viagem de um pacote em um sentido; RTT (Round-Trip Time) é o tempo total de ida e volta."
+    },
+    {
+      "term": "Jitter",
+      "definition": "Variação no tempo de chegada entre pacotes consecutivos; jitter alto causa áudio picotado em chamadas de voz e vídeo."
+    },
+    {
+      "term": "Perda de Pacotes (Packet Loss)",
+      "definition": "Descarte de pacotes quando a fila (buffer) de um roteador ou switch fica cheia ou há falhas no enlace."
+    },
+    {
+      "term": "Fila FIFO",
+      "definition": "Enfileiramento padrão (First In, First Out) sem prioridade, no qual pacotes urgentes esperam atrás de downloads pesados."
+    },
+    {
+      "term": "LLQ (Low Latency Queueing)",
+      "definition": "Fila de prioridade estrita com limite de banda usada para enviar tráfego sensível a atraso (como voz) antes das demais filas."
+    },
+    {
+      "term": "CBWFQ",
+      "definition": "Enfileiramento justo ponderado por classes que reserva porcentagens mínimas de banda para aplicações críticas em congestionamento."
+    },
+    {
+      "term": "DSCP (DiffServ)",
+      "definition": "Campo de 6 bits no cabeçalho IP (RFC 2474) usado para marcar a prioridade de cada pacote, como EF para voz."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "O que é jitter em uma rede de computadores?",
+      "options": [
+        { "label": "A velocidade máxima do cabo de fibra ótica", "correct": false },
+        { "label": "A variação no tempo de atraso entre a chegada de pacotes consecutivos", "correct": true },
+        { "label": "O número de portas físicas de um switch", "correct": false },
+        { "label": "O tamanho da senha do Wi-Fi", "correct": false }
+      ],
+      "feedback": "Jitter mede a irregularidade no tempo de entrega dos pacotes. Quanto maior o jitter, mais picotada fica uma ligação de voz ou vídeo."
+    },
+    {
+      "question": "Por que uma fila FIFO prejudica chamadas de voz e sistemas de PDV durante um congestionamento?",
+      "options": [
+        { "label": "Porque a FIFO criptografa demais os pacotes", "correct": false },
+        { "label": "Porque trata todo pacote igualmente, fazendo pacotes urgentes esperarem atrás de backups e downloads grandes", "correct": true },
+        { "label": "Porque a FIFO funciona apenas em redes sem fio", "correct": false },
+        { "label": "Porque ela apaga automaticamente o endereço IP de destino", "correct": false }
+      ],
+      "feedback": "Na fila FIFO (primeiro a entrar, primeiro a sair), pacotes sensíveis de voz e caixa ficam presos atrás de transferências pesadas."
+    },
+    {
+      "question": "Qual mecanismo de QoS oferece fila de prioridade estrita ideal para tráfego de voz (VoIP)?",
+      "options": [
+        { "label": "LLQ (Low Latency Queueing)", "correct": true },
+        { "label": "POP3", "correct": false },
+        { "label": "Telnet", "correct": false },
+        { "label": "ARP", "correct": false }
+      ],
+      "feedback": "A fila LLQ atende imediatamente pacotes de alta prioridade (como voz) antes das outras filas, reduzindo latência e jitter."
+    },
+    {
+      "question": "Para que serve o campo DSCP no cabeçalho IP dentro da arquitetura DiffServ (RFC 2474)?",
+      "options": [
+        { "label": "Substituir o protocolo DNS", "correct": false },
+        { "label": "Marcar a classe de prioridade do pacote para que os roteadores saibam como enfileirá-lo", "correct": true },
+        { "label": "Aumentar fisicamente a banda contratada do provedor", "correct": false },
+        { "label": "Escolher a porta TCP de origem", "correct": false }
+      ],
+      "feedback": "O DSCP marca o pacote (por exemplo, EF para voz) permitindo que cada roteador aplique rapidamente o tratamento de QoS adequado."
+    },
+    {
+      "question": "Qual afirmação sobre QoS está correta?",
+      "options": [
+        { "label": "QoS dobra a velocidade contratada da Internet", "correct": false },
+        { "label": "QoS só faz diferença quando a rede está completamente ociosa", "correct": false },
+        { "label": "QoS não cria banda nova, mas gerencia filas para proteger tráfego crítico durante congestionamentos", "correct": true },
+        { "label": "QoS impede fisicamente o rompimento de cabos", "correct": false }
+      ],
+      "feedback": "QoS atua no gerenciamento de filas e prioridade quando há disputa por banda, garantindo desempenho estável para aplicações essenciais."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Seções sobre redes multimídia, atraso, jitter, enfileiramento com prioridade e DiffServ."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 5 — Qualidade de Serviço, controle de congestionamento e serviços diferenciados."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 2474 — Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers",
+        "details": "1998.",
+        "url": "https://www.rfc-editor.org/rfc/rfc2474",
+        "urlLabel": "rfc-editor.org/rfc/rfc2474",
+        "note": "Define o campo DSCP de 6 bits para marcação de QoS."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 3246 — An Expedited Forwarding PHB (Per-Hop Behavior)",
+        "details": "2002.",
+        "url": "https://www.rfc-editor.org/rfc/rfc3246",
+        "urlLabel": "rfc-editor.org/rfc/rfc3246",
+        "note": "Especifica o comportamento EF (Expedited Forwarding) para tráfego de baixa latência e baixo jitter."
+      },
+      {
+        "author": "ITU-T.",
+        "title": "Recommendation G.114 — One-way transmission time",
+        "details": "2003.",
+        "url": "https://www.itu.int/rec/T-REC-G.114",
+        "urlLabel": "itu.int/rec/T-REC-G.114",
+        "note": "Referência internacional de limite recomendado de 150 ms de atraso unidirecional para voz."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br — SIMET (Sistema de Medição de Tráfego Internet)",
+        "url": "https://simet.nic.br/",
+        "note": "Ferramenta brasileira gratuita para medir latência, jitter e perda de pacotes na conexão."
+      }
+    ]
+  }
+}

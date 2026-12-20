@@ -1,0 +1,130 @@
+{
+  "glossary": [
+    {
+      "term": "Data Center",
+      "definition": "Instalação física equipada com servidores, sistemas de refrigeração, energia redundante e links de alta velocidade que sustentam a nuvem."
+    },
+    {
+      "term": "Computação em Nuvem (Cloud Computing)",
+      "definition": "Entrega de recursos de computação (armazenamento, processamento, aplicativos) pela Internet sob demanda."
+    },
+    {
+      "term": "CDN (Content Delivery Network)",
+      "definition": "Rede de servidores distribuídos geograficamente que guarda cópias de conteúdos para entregá-los mais perto do usuário."
+    },
+    {
+      "term": "Servidor de Borda (Edge Server)",
+      "definition": "Servidor de uma CDN localizado próximo aos usuários finais para reduzir a distância e o tempo de carregamento."
+    },
+    {
+      "term": "Latência",
+      "definition": "Tempo que um pacote de dados leva para ir do dispositivo até o servidor e voltar, geralmente medido em milissegundos (ms)."
+    },
+    {
+      "term": "Virtualização e VM (Máquina Virtual)",
+      "definition": "Técnica que divide um servidor físico em vários computadores virtuais independentes, cada um com seu próprio sistema operacional."
+    },
+    {
+      "term": "Container",
+      "definition": "Unidade leve e padronizada que empacota uma aplicação e suas dependências, compartilhando o kernel do sistema hospedeiro."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "O que é 'a nuvem' na prática?",
+      "options": [
+        { "label": "Dados armazenados diretamente nas nuvens da atmosfera", "correct": false },
+        { "label": "Grandes data centers físicos com servidores conectados pela Internet", "correct": true },
+        { "label": "Um tipo de cabo USB mais comprido", "correct": false },
+        { "label": "Apenas a memória interna do seu celular", "correct": false }
+      ],
+      "feedback": "A nuvem é formada por data centers físicos reais espalhados pelo mundo e acessados pela Internet."
+    },
+    {
+      "question": "Qual é o principal objetivo de uma CDN (Rede de Distribuição de Conteúdo)?",
+      "options": [
+        { "label": "Aumentar a distância que os dados precisam percorrer", "correct": false },
+        { "label": "Aproximar cópias de sites e vídeos do usuário para reduzir latência e melhorar a velocidade", "correct": true },
+        { "label": "Substituir completamente o roteador doméstico", "correct": false },
+        { "label": "Apagar arquivos antigos do computador pessoal", "correct": false }
+      ],
+      "feedback": "As CDNs mantêm cópias em cache em servidores de borda próximos ao usuário, diminuindo o tempo de resposta."
+    },
+    {
+      "question": "Na virtualização, qual é o papel do hipervisor?",
+      "options": [
+        { "label": "Permitir que um único servidor físico execute várias Máquinas Virtuais isoladas", "correct": true },
+        { "label": "Traduzir nomes de domínio em endereços IP", "correct": false },
+        { "label": "Criptografar redes Wi-Fi com WPA3", "correct": false },
+        { "label": "Imprimir documentos em rede local", "correct": false }
+      ],
+      "feedback": "O hipervisor gerencia os recursos do servidor físico para criar e isolar múltiplas Máquinas Virtuais."
+    },
+    {
+      "question": "Qual é a principal diferença entre um container e uma Máquina Virtual tradicional?",
+      "options": [
+        { "label": "Containers precisam de um computador físico exclusivo para cada programa", "correct": false },
+        { "label": "Containers compartilham o núcleo (kernel) do sistema hospedeiro, sendo mais leves e rápidos para iniciar", "correct": true },
+        { "label": "Containers não funcionam em redes TCP/IP", "correct": false },
+        { "label": "Máquinas Virtuais não possuem sistema operacional", "correct": false }
+      ],
+      "feedback": "Por compartilharem o kernel do hospedeiro, containers consomem menos recursos e iniciam em segundos."
+    },
+    {
+      "question": "Qual modelo de nuvem descreve aplicativos prontos usados direto pelo navegador, como e-mail web?",
+      "options": [
+        { "label": "SaaS (Software como Serviço)", "correct": true },
+        { "label": "DNS (Sistema de Nomes)", "correct": false },
+        { "label": "WPA (Acesso Wi-Fi Protegido)", "correct": false },
+        { "label": "DDoS (Negação de Serviço)", "correct": false }
+      ],
+      "feedback": "SaaS (Software as a Service) entrega aplicativos prontos ao usuário final pela Internet."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Seções sobre redes de distribuição de conteúdo (CDNs), streaming de vídeo e redes de data centers."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Arquitetura da Internet moderna, data centers, CDNs e virtualização de redes."
+      }
+    ],
+    "standards": [
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-145 — The NIST Definition of Cloud Computing",
+        "details": "2011.",
+        "url": "https://csrc.nist.gov/publications/detail/sp/800-145/final",
+        "urlLabel": "csrc.nist.gov/sp-800-145",
+        "note": "Definição técnica internacional de computação em nuvem e dos modelos SaaS, PaaS e IaaS."
+      },
+      {
+        "author": "Open Container Initiative (OCI).",
+        "title": "OCI Image and Runtime Specifications",
+        "details": "Linux Foundation.",
+        "url": "https://opencontainers.org/",
+        "urlLabel": "opencontainers.org",
+        "note": "Padrão aberto para empacotamento e execução de containers."
+      }
+    ],
+    "online": [
+      {
+        "label": "Cloudflare Learning Center — What is a CDN?",
+        "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+        "note": "Material didático aberto explicando o funcionamento de CDNs, cache e servidores de borda."
+      },
+      {
+        "label": "Kubernetes Documentation — Overview",
+        "url": "https://kubernetes.io/docs/concepts/overview/",
+        "note": "Documentação aberta sobre containers e orquestração em rede."
+      }
+    ]
+  }
+}

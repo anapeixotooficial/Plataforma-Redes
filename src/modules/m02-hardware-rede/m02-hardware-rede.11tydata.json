@@ -1,0 +1,148 @@
+{
+  "glossary": [
+    {
+      "term": "NIC (Placa de Rede)",
+      "definition": "Componente de hardware instalado no dispositivo para permitir a conexão à rede por cabo (Ethernet), fibra ou Wi-Fi."
+    },
+    {
+      "term": "Hub",
+      "definition": "Equipamento antigo que repete todos os sinais recebidos para todas as portas, gerando colisões e lentidão."
+    },
+    {
+      "term": "Switch (Comutador)",
+      "definition": "Equipamento de rede local que envia os dados apenas para a porta do dispositivo de destino, usando endereços MAC."
+    },
+    {
+      "term": "Roteador",
+      "definition": "Equipamento que interliga redes diferentes (como sua casa e a Internet) escolhendo caminhos com base em endereços IP."
+    },
+    {
+      "term": "Modem",
+      "definition": "Equipamento que converte o sinal da operadora (cabo coaxial ou linha telefônica) em sinal digital para a rede local."
+    },
+    {
+      "term": "ONT (Optical Network Terminal)",
+      "definition": "Equipamento usado em conexões de fibra óptica para converter sinais luminosos em sinais elétricos de rede."
+    },
+    {
+      "term": "Ponto de Acesso (AP)",
+      "definition": "Dispositivo que se liga à rede cabeada e transmite sinal Wi-Fi para conectar celulares e notebooks sem fio."
+    },
+    {
+      "term": "LAN e WAN",
+      "definition": "LAN é a rede local (casa, escola ou escritório); WAN é a rede de longa distância, como a conexão com a Internet."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual equipamento entrega os dados apenas para a porta do computador de destino dentro de uma rede local?",
+      "options": [
+        { "label": "Hub legado", "correct": false },
+        { "label": "Switch", "correct": true },
+        { "label": "Modem analógico", "correct": false },
+        { "label": "Cabo coaxial", "correct": false }
+      ],
+      "feedback": "O switch aprende os endereços MAC de cada porta e encaminha os quadros somente ao destino correto, evitando colisões."
+    },
+    {
+      "question": "Qual é a função principal da ONT em uma conexão de Internet por fibra óptica?",
+      "options": [
+        { "label": "Criar páginas da web", "correct": false },
+        { "label": "Converter os sinais de luz da fibra em sinais elétricos para a rede local", "correct": true },
+        { "label": "Substituir a placa de rede do celular", "correct": false },
+        { "label": "Bloquear apenas e-mails indesejados", "correct": false }
+      ],
+      "feedback": "A ONT (Optical Network Terminal) traduz os pulsos luminosos recebidos pela fibra óptica em sinais digitais Ethernet."
+    },
+    {
+      "question": "Por que os hubs foram substituídos por switches nas redes modernas?",
+      "options": [
+        { "label": "Porque hubs não funcionam com cabos de cobre", "correct": false },
+        { "label": "Porque hubs repetem o tráfego para todas as portas, causando colisões e desperdício de banda", "correct": true },
+        { "label": "Porque hubs só funcionam em redes Wi-Fi", "correct": false },
+        { "label": "Porque switches não precisam de energia elétrica", "correct": false }
+      ],
+      "feedback": "Ao repetir dados para todas as portas ao mesmo tempo, o hub gera colisões e reduz o desempenho da rede."
+    },
+    {
+      "question": "Qual equipamento é responsável por interligar redes diferentes usando endereços IP?",
+      "options": [
+        { "label": "Roteador", "correct": true },
+        { "label": "Hub", "correct": false },
+        { "label": "Placa de rede (NIC)", "correct": false },
+        { "label": "Conector RJ-45", "correct": false }
+      ],
+      "feedback": "O roteador lê os endereços IP de destino e encaminha pacotes entre redes distintas, como da LAN para a Internet."
+    },
+    {
+      "question": "Em uma escola grande, qual equipamento costuma ser instalado no teto dos corredores para levar Wi-Fi aos alunos?",
+      "options": [
+        { "label": "Modem discado", "correct": false },
+        { "label": "Placa de rede Ethernet", "correct": false },
+        { "label": "Ponto de Acesso (Access Point)", "correct": true },
+        { "label": "Hub de 4 portas", "correct": false }
+      ],
+      "feedback": "Pontos de Acesso (APs) recebem o sinal cabeado do switch e distribuem a cobertura Wi-Fi em áreas amplas."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Referência sobre dispositivos de interconexão: NICs, repetidores, hubs, switches e roteadores."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Detalha a arquitetura da borda da rede, switches de enlace e roteadores de camada de rede."
+      },
+      {
+        "author": "COMER, D. E.",
+        "title": "Redes de Computadores e Internet",
+        "details": "6ª edição. Bookman, 2016.",
+        "note": "Explica de forma prática o papel do hardware de acesso, comutação e roteamento."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IEEE (Institute of Electrical and Electronics Engineers).",
+        "title": "IEEE Std 802.3 — Ethernet",
+        "details": "Padrão internacional.",
+        "url": "https://standards.ieee.org/",
+        "urlLabel": "standards.ieee.org",
+        "note": "Define interfaces cabeadas, operação de NICs Ethernet e comutação local."
+      },
+      {
+        "author": "ITU-T.",
+        "title": "Recomendação G.984 (GPON) — Gigabit-capable Passive Optical Networks",
+        "details": "União Internacional de Telecomunicações.",
+        "url": "https://www.itu.int/rec/T-REC-G.984.1",
+        "urlLabel": "itu.int/rec/T-REC-G.984.1",
+        "note": "Especifica o funcionamento de redes ópticas passivas e terminais ONT."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade aplicadas aos diagramas e textos deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br — Cursos e Materiais Educacionais",
+        "url": "https://nic.br/",
+        "note": "Materiais em português sobre infraestrutura de redes e acesso à Internet no Brasil."
+      },
+      {
+        "label": "Cisco Networking Academy — Fundamentos de Hardware de Rede",
+        "url": "https://www.netacad.com/",
+        "note": "Referência educacional sobre switches, roteadores e pontos de acesso."
+      }
+    ]
+  }
+}
