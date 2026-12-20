@@ -386,3 +386,7 @@ legend {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 2px;
 }
+.module-pager { margin: 2rem 0; background: transparent; padding: 0; }
+.pager-link { display: inline-block; background: var(--cor-principal); color: #ffffff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+.pager-link:hover, .pager-link:focus { background: var(--cor-destaque); color: var(--cor-principal); outline: 3px solid var(--cor-principal); outline-offset: 2px; }
+

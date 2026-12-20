@@ -4,6 +4,10 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seg
 
 ## [Unreleased]
 
+### Changed
+- **Arquitetura B (Eleventy)**: migração para gerador estático `@11ty/eleventy` com layout único acessível (`base.njk`, `module.njk`), componente único de quiz e glossário (`quiz.njk`, `glossary.njk`, `quiz.js`), conteúdo do M01 separado em Markdown + JSON e remoção de arquivos vazios legados (`components/`, `utils/`).
+- Documentação arquitetural preenchida em `docs/ESTRUTURA.md` e `docs/GUIA-DESENVOLVIMENTO.md`; CI atualizado para compilar `_site/` antes da auditoria `axe-core`.
+
 ### Fixed
 - **M01 — Rigor factual**: substituída a estatística não verificada ("32% dos sites brasileiros") por dados verificáveis da Pesquisa de Acessibilidade de Sites Brasileiros (BigDataCorp & Movimento Web para Todos: menos de 3% sem barreiras nos testes automatizados).
 - **M01 — Acessibilidade do Quiz**: adicionado `aria-live="polite"` + `aria-atomic="true"` nos feedbacks e resultado, removidos `alert()` nativo e `event.target` implícito, com gestão de foco no resultado/reinício.

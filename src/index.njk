@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Plataforma de Letramento em Redes de Computadores
+headerTitle: Plataforma de Letramento em Redes de Computadores
+subtitle: Educação Acessível em Redes de Computadores e Segurança (WCAG 2.2 Nível AA)
+description: Plataforma acessível para letramento em redes de computadores e segurança da informação, conforme WCAG 2.2 Nível AA.
+---
+<section id="modules" aria-labelledby="modules-heading">
+  <h2 id="modules-heading">Módulos Disponíveis ({{ collections.modules.length }})</h2>
+  <div class="modules-grid">
+    {% for mod in collections.modules %}
+    <article class="module-card">
+      <h3><a href="{{ mod.url | url }}">{{ mod.data.title }}</a></h3>
+      <p>{{ mod.data.summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">Sobre a Plataforma</h2>
+  <p>Plataforma aberta e acessível para letramento em redes de computadores, projetada segundo as diretrizes WCAG 2.2 Nível AA com foco em linguagem clara, navegação completa por teclado, leitores de tela e conforto para pessoas com dislexia.</p>
+</section>
+
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contato e Direitos Autorais</h2>
+  <p>Sugestões pedagógicas, relatos de barreiras de acessibilidade ou solicitações de revisão podem ser enviados para <a href="mailto:anapeixoto.oficial@gmail.com">anapeixoto.oficial@gmail.com</a>.</p>
+</section>

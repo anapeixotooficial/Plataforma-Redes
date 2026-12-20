@@ -1,13 +1,17 @@
 {
   "name": "plataforma-redes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "description": "Plataforma acessível para letramento em redes de computadores (WCAG 2.2 Nível AA).",
   "license": "Apache-2.0",
   "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --port=4173",
     "test:wcag": "node scripts/audit-wcag.mjs"
   },
   "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
     "axe-core": "^4.10.2",
     "playwright-core": "^1.50.1"
   }
