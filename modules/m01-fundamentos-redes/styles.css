@@ -308,6 +308,42 @@ legend {
     color: #721c24;
 }
 
+.feedback.aviso {
+    background-color: #ffffff;
+    color: #664d00;
+    border: 3px solid #996600;
+    display: block;
+}
+
+.feedback.aviso::before {
+    content: "! ";
+    color: #664d00;
+}
+
+/* ============================================
+   GLOSSÁRIO ACESSÍVEL (DISLEXIA)
+   ============================================ */
+
+.glossary-list {
+    margin: 1.5rem 0 0 0;
+}
+
+.glossary-list dt {
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin-top: 1.25rem;
+    font-size: 17px;
+}
+
+.glossary-list dd {
+    margin-left: 0;
+    margin-top: 0.35rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--cor-border);
+    max-width: 80ch;
+    line-height: 1.8;
+}
+
 /* Resultado Final */
 .quiz-result {
     background-color: #ffffff;

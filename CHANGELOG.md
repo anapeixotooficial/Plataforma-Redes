@@ -4,7 +4,13 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seg
 
 ## [Unreleased]
 
+### Fixed
+- **M01 — Acessibilidade do Quiz**: adicionado `aria-live="polite"` + `aria-atomic="true"` nos feedbacks e resultado, removidos `alert()` nativo e `event.target` implícito, com gestão de foco no resultado/reinício.
+- **M01 — Diagrama SVG**: adicionados `role="img"`, `<title>`, `<desc>` e legenda independente de cor.
+- **Página inicial (`styles.css`)**: corrigido contraste de `:hover`/`:focus` nos links de `.module-card` para alto contraste (`#003366` sobre `#ffcc00`) com foco visível.
+
 ### Added
+- **M01 — Glossário**: adicionada seção `#glossary` com definições simples dos 8 termos centrais do módulo e link no menu de navegação.
 - Arquivos legais e de governança: `LICENSE` (Apache-2.0), `LICENSE-CONTENT.md` (CC BY 4.0), `CREDITS.md`, `AI-DISCLOSURE.md` e `GEMINI.md`.
 - Esqueleto bibliográfico em `docs/referencias.md` e política de conformidade em `docs/WCAG-COMPLIANCE.md` (WCAG 2.2 Nível AA + checklist manual).
 - Verificação automatizada de acessibilidade com `axe-core` (`scripts/audit-wcag.mjs`) e workflow de GitHub Actions (`.github/workflows/wcag-ci.yml`).
