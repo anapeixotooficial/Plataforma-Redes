@@ -5,6 +5,7 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seg
 ## [Unreleased]
 
 ### Fixed
+- **M01 — Rigor factual**: substituída a estatística não verificada ("32% dos sites brasileiros") por dados verificáveis da Pesquisa de Acessibilidade de Sites Brasileiros (BigDataCorp & Movimento Web para Todos: menos de 3% sem barreiras nos testes automatizados).
 - **M01 — Acessibilidade do Quiz**: adicionado `aria-live="polite"` + `aria-atomic="true"` nos feedbacks e resultado, removidos `alert()` nativo e `event.target` implícito, com gestão de foco no resultado/reinício.
 - **M01 — Diagrama SVG**: adicionados `role="img"`, `<title>`, `<desc>` e legenda independente de cor.
 - **Página inicial (`styles.css`)**: corrigido contraste de `:hover`/`:focus` nos links de `.module-card` para alto contraste (`#003366` sobre `#ffcc00`) com foco visível.
