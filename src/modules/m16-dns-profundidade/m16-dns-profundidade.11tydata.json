@@ -1,0 +1,137 @@
+{
+  "glossary": [
+    {
+      "term": "Registro A e AAAA",
+      "definition": "Registros DNS que associam um nome de domínio a um endereço IPv4 (<code>A</code>) ou IPv6 (<code>AAAA</code>)."
+    },
+    {
+      "term": "Registro CNAME",
+      "definition": "Registro de apelido (Canonical Name) que aponta um nome de domínio para outro domínio principal."
+    },
+    {
+      "term": "Registro MX",
+      "definition": "Registro Mail Exchange que define quais servidores recebem os e-mails enviados para um domínio."
+    },
+    {
+      "term": "Registro TXT",
+      "definition": "Registro de texto usado para provar propriedade de domínio e configurar proteções anti-spam como SPF e DKIM."
+    },
+    {
+      "term": "TTL (Time To Live)",
+      "definition": "Tempo em segundos durante o qual uma resposta DNS pode ficar guardada em cache antes de ser consultada novamente."
+    },
+    {
+      "term": "Cache DNS",
+      "definition": "Memória temporária no navegador, sistema operacional ou provedor que guarda traduções recentes de domínios em IPs."
+    },
+    {
+      "term": "DoH (DNS over HTTPS)",
+      "definition": "Padrão (RFC 8484) que criptografa consultas DNS dentro de requisições HTTPS na porta 443."
+    },
+    {
+      "term": "DoT (DNS over TLS)",
+      "definition": "Padrão (RFC 7858) que criptografa consultas DNS em um canal TLS dedicado na porta 853."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual registro DNS liga um nome de domínio a um endereço IPv6?",
+      "options": [
+        { "label": "Registro A", "correct": false },
+        { "label": "Registro AAAA", "correct": true },
+        { "label": "Registro MX", "correct": false },
+        { "label": "Registro CNAME", "correct": false }
+      ],
+      "feedback": "O registro A aponta para IPv4, enquanto o registro AAAA (Quad-A) aponta para um endereço IPv6."
+    },
+    {
+      "question": "Para que serve o registro MX em um domínio?",
+      "options": [
+        { "label": "Indicar os servidores responsáveis por receber os e-mails do domínio", "correct": true },
+        { "label": "Aumentar a velocidade da conexão Wi-Fi", "correct": false },
+        { "label": "Criar um apelido entre dois sites diferentes", "correct": false },
+        { "label": "Definir a senha do certificado HTTPS", "correct": false }
+      ],
+      "feedback": "MX significa Mail Exchange e orienta outros servidores sobre onde entregar mensagens de e-mail daquele domínio."
+    },
+    {
+      "question": "O que determina o campo TTL em uma resposta DNS?",
+      "options": [
+        { "label": "O preço anual do registro do domínio", "correct": false },
+        { "label": "Quantos segundos a resposta pode ficar armazenada em cache antes de expirar", "correct": true },
+        { "label": "O número máximo de pessoas que podem visitar o site", "correct": false },
+        { "label": "A porta TCP usada pelo servidor web", "correct": false }
+      ],
+      "feedback": "O TTL (Time To Live) controla por quanto tempo a resposta fica válida no cache local e dos provedores."
+    },
+    {
+      "question": "Qual problema os padrões DoH (DNS over HTTPS) e DoT (DNS over TLS) resolvem?",
+      "options": [
+        { "label": "Substituem a necessidade de usar endereços IP", "correct": false },
+        { "label": "Criptografam consultas DNS para evitar espionagem e adulteração na rede", "correct": true },
+        { "label": "Eliminam o uso de registros A e MX", "correct": false },
+        { "label": "Fazem o computador funcionar sem cabo nem Wi-Fi", "correct": false }
+      ],
+      "feedback": "O DNS clássico viaja em texto aberto na porta 53; DoH e DoT criptografam as consultas para proteger a privacidade."
+    },
+    {
+      "question": "O que acontece quando o servidor DNS do provedor cai, mas o link de Internet continua ativo?",
+      "options": [
+        { "label": "Os sites param de abrir pelo nome, embora conexões diretas por IP ainda possam funcionar", "correct": true },
+        { "label": "Todos os arquivos salvos no computador são apagados", "correct": false },
+        { "label": "O navegador cria endereços IP aleatórios sozinho", "correct": false },
+        { "label": "Apenas imagens param de carregar, mas todos os nomes abrem normalmente", "correct": false }
+      ],
+      "feedback": "Sem DNS, o dispositivo não traduz nomes em IPs, dando a impressão de que a Internet caiu mesmo com a conexão física ativa."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 2 sobre registros DNS (A, NS, CNAME, MX), caching e TTL."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 7 sobre o Sistema de Nomes de Domínio, registros de recursos e resolução."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF — MOCKAPETRIS, P.",
+        "title": "RFC 1035: Domain Names — Implementation and Specification",
+        "details": "1987.",
+        "url": "https://www.rfc-editor.org/rfc/rfc1035",
+        "urlLabel": "RFC 1035",
+        "note": "Especificação fundamental do DNS, registros de recursos (A, CNAME, MX, TXT) e TTL."
+      },
+      {
+        "author": "IETF — HU, Z. et al.",
+        "title": "RFC 7858: Specification for DNS over Transport Layer Security (TLS)",
+        "details": "2016.",
+        "url": "https://www.rfc-editor.org/rfc/rfc7858",
+        "urlLabel": "RFC 7858 (DoT)",
+        "note": "Especificação do DNS sobre TLS (porta 853)."
+      },
+      {
+        "author": "IETF — HOFFMAN, P.; MCMANUS, P.",
+        "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+        "details": "2018.",
+        "url": "https://www.rfc-editor.org/rfc/rfc8484",
+        "urlLabel": "RFC 8484 (DoH)",
+        "note": "Especificação do DNS sobre HTTPS (porta 443)."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br — Registro.br (Documentação DNS)",
+        "url": "https://registro.br/tecnologia/",
+        "note": "Materiais técnicos em português sobre DNS, registros e boas práticas."
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "glossary": [
+    {
+      "term": "SMTP (Simple Mail Transfer Protocol)",
+      "definition": "Protocolo padrão da Internet responsável por enviar e transferir mensagens de e-mail do cliente ao servidor e entre servidores."
+    },
+    {
+      "term": "Registro MX (Mail Exchange)",
+      "definition": "Entrada no DNS que indica qual servidor de e-mail está responsável por receber mensagens de um determinado domínio."
+    },
+    {
+      "term": "IMAP (Internet Message Access Protocol)",
+      "definition": "Protocolo de leitura que mantém os e-mails no servidor e sincroniza pastas e status entre vários dispositivos."
+    },
+    {
+      "term": "POP3 (Post Office Protocol v3)",
+      "definition": "Protocolo de leitura mais antigo que baixa as mensagens para o dispositivo local, geralmente sem sincronizar vários aparelhos."
+    },
+    {
+      "term": "SPF (Sender Policy Framework)",
+      "definition": "Registro DNS que lista quais endereços IP e servidores estão autorizados a enviar e-mails em nome de um domínio."
+    },
+    {
+      "term": "DKIM (DomainKeys Identified Mail)",
+      "definition": "Assinatura digital adicionada ao cabeçalho do e-mail para comprovar autenticidade e garantir que a mensagem não foi alterada."
+    },
+    {
+      "term": "DMARC",
+      "definition": "Política publicada no DNS que orienta o servidor de destino a aceitar, colocar em quarentena (spam) ou rejeitar e-mails que falhem no SPF/DKIM."
+    },
+    {
+      "term": "Spoofing de E-mail",
+      "definition": "Técnica de fraude em que um invasor falsifica o endereço de remetente para se passar por uma pessoa ou empresa legítima."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual protocolo é usado para enviar um e-mail do seu aplicativo até o servidor e entre servidores na Internet?",
+      "options": [
+        { "label": "SMTP", "correct": true },
+        { "label": "IMAP", "correct": false },
+        { "label": "POP3", "correct": false },
+        { "label": "ARP", "correct": false }
+      ],
+      "feedback": "O SMTP (RFC 5321) cuida do envio e da transferência de mensagens entre servidores. IMAP e POP3 servem para leitura."
+    },
+    {
+      "question": "Você quer ler o mesmo e-mail no celular e no computador mantendo pastas e mensagens lidas sempre sincronizadas. Qual protocolo deve escolher?",
+      "options": [
+        { "label": "POP3 sem cópia no servidor", "correct": false },
+        { "label": "IMAP", "correct": true },
+        { "label": "Telnet", "correct": false },
+        { "label": "UDP", "correct": false }
+      ],
+      "feedback": "O IMAP (RFC 9051) mantém os e-mails no servidor e sincroniza todas as ações entre celular, notebook e webmail."
+    },
+    {
+      "question": "Qual registro de DNS o servidor SMTP consulta para descobrir qual servidor recebe os e-mails de um domínio?",
+      "options": [
+        { "label": "Registro MX", "correct": true },
+        { "label": "Registro PTR", "correct": false },
+        { "label": "Registro DHCP", "correct": false },
+        { "label": "Registro MAC", "correct": false }
+      ],
+      "feedback": "O registro MX (Mail Exchange) no DNS aponta para o servidor de correio responsável pelo domínio de destino."
+    },
+    {
+      "question": "Qual é a função principal do DKIM na segurança de e-mails?",
+      "options": [
+        { "label": "Baixar anexos pesados mais rápido", "correct": false },
+        { "label": "Assinar digitalmente a mensagem para provar origem e integridade", "correct": true },
+        { "label": "Substituir o protocolo TCP pelo UDP", "correct": false },
+        { "label": "Criar novas pastas automáticas no webmail", "correct": false }
+      ],
+      "feedback": "O DKIM usa criptografia de chave pública e privada para assinar o e-mail e detectar alterações no caminho."
+    },
+    {
+      "question": "O que a política DMARC faz quando um e-mail falha nas verificações de SPF e DKIM?",
+      "options": [
+        { "label": "Apaga a conta do remetente no provedor", "correct": false },
+        { "label": "Define se o servidor de destino deve monitorar, mover para spam ou rejeitar a mensagem", "correct": true },
+        { "label": "Troca automaticamente a porta 587 pela porta 80", "correct": false },
+        { "label": "Converte o e-mail de IMAP para POP3", "correct": false }
+      ],
+      "feedback": "O DMARC permite ao dono do domínio instruir receptores com políticas como none, quarantine (spam) ou reject (bloqueio)."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 2 — Correio eletrônico na Internet (SMTP, IMAP e POP3)."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 7 — Camada de aplicação e arquitetura de correio eletrônico."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 5321 — Simple Mail Transfer Protocol (SMTP)",
+        "details": "2008.",
+        "url": "https://www.rfc-editor.org/rfc/rfc5321",
+        "urlLabel": "rfc-editor.org/rfc/rfc5321",
+        "note": "Especificação oficial do protocolo de envio de e-mails."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 9051 — Internet Message Access Protocol (IMAP) Version 4rev2",
+        "details": "2021.",
+        "url": "https://www.rfc-editor.org/rfc/rfc9051",
+        "urlLabel": "rfc-editor.org/rfc/rfc9051",
+        "note": "Especificação atualizada do protocolo IMAP."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 1939 — Post Office Protocol - Version 3 (POP3)",
+        "details": "1996.",
+        "url": "https://www.rfc-editor.org/rfc/rfc1939",
+        "urlLabel": "rfc-editor.org/rfc/rfc1939",
+        "note": "Especificação oficial do protocolo POP3."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 7208 (SPF), RFC 6376 (DKIM) e RFC 7489 (DMARC)",
+        "details": "2011–2015.",
+        "url": "https://www.rfc-editor.org/rfc/rfc7489",
+        "urlLabel": "rfc-editor.org/rfc/rfc7489",
+        "note": "Padrões abertos para autenticação de remetentes e combate a spoofing."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br / CERT.br — Cartilha de Segurança para Internet",
+        "url": "https://cartilha.cert.br/",
+        "note": "Orientações em português sobre proteção contra spam, phishing e falsificação de e-mails."
+      },
+      {
+        "label": "IANA — Service Name and Transport Protocol Port Number Registry",
+        "url": "https://www.iana.org/assignments/service-names-port-numbers/",
+        "note": "Registro oficial de portas TCP para SMTP (25, 465, 587), IMAP (993) e POP3 (995)."
+      }
+    ]
+  }
+}

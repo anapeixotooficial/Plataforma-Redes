@@ -1,0 +1,152 @@
+{
+  "glossary": [
+    {
+      "term": "IPv4",
+      "definition": "Quarta versão do Protocolo de Internet, que identifica dispositivos usando endereços de 32 bits."
+    },
+    {
+      "term": "Octeto",
+      "definition": "Cada um dos quatro blocos de 8 bits que formam um endereço IPv4, com valor decimal entre 0 e 255."
+    },
+    {
+      "term": "IP Público",
+      "definition": "Endereço único na Internet global, atribuído por provedores e roteável entre redes no mundo todo."
+    },
+    {
+      "term": "IP Privado (RFC 1918)",
+      "definition": "Endereço reservado para uso em redes internas (como <code>192.168.x.x</code>, <code>10.x.x.x</code> e <code>172.16.x.x</code>–<code>172.31.x.x</code>)."
+    },
+    {
+      "term": "Loopback (127.0.0.1)",
+      "definition": "Endereço especial que aponta para o próprio computador, usado para testes locais e desenvolvimento."
+    },
+    {
+      "term": "APIPA / Link-Local (169.254.x.x)",
+      "definition": "Endereço autoconfigurado pelo sistema quando o aparelho não consegue obter um IP do servidor DHCP."
+    },
+    {
+      "term": "IANA e LACNIC",
+      "definition": "Organizações responsáveis pela coordenação e distribuição global (IANA) e regional na América Latina e Caribe (LACNIC) de endereços IP."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quantos bits formam um endereço IPv4 completo?",
+      "options": [
+        { "label": "16 bits", "correct": false },
+        { "label": "32 bits", "correct": true },
+        { "label": "64 bits", "correct": false },
+        { "label": "128 bits", "correct": false }
+      ],
+      "feedback": "O IPv4 possui 32 bits divididos em 4 octetos de 8 bits cada."
+    },
+    {
+      "question": "Qual dos endereços abaixo NÃO é um endereço IPv4 válido?",
+      "options": [
+        { "label": "10.0.0.1", "correct": false },
+        { "label": "192.168.1.254", "correct": false },
+        { "label": "172.16.300.5", "correct": true },
+        { "label": "127.0.0.1", "correct": false }
+      ],
+      "feedback": "Cada octeto de 8 bits vai apenas de 0 a 255. O valor 300 torna o endereço inválido."
+    },
+    {
+      "question": "Qual faixa de endereços é reservada para redes privadas segundo a RFC 1918?",
+      "options": [
+        { "label": "192.168.0.0 até 192.168.255.255", "correct": true },
+        { "label": "8.8.8.0 até 8.8.8.255", "correct": false },
+        { "label": "127.0.0.0 até 127.255.255.255", "correct": false },
+        { "label": "200.160.0.0 até 200.160.255.255", "correct": false }
+      ],
+      "feedback": "A RFC 1918 define como privadas as faixas 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
+    },
+    {
+      "question": "Para que serve o endereço de loopback 127.0.0.1?",
+      "options": [
+        { "label": "Acessar o roteador do provedor de Internet", "correct": false },
+        { "label": "Permitir que o dispositivo envie pacotes para si mesmo em testes locais", "correct": true },
+        { "label": "Enviar uma mensagem para todos os aparelhos da rede Wi-Fi", "correct": false },
+        { "label": "Substituir o protocolo DNS na tradução de nomes", "correct": false }
+      ],
+      "feedback": "O endereço 127.0.0.1 (localhost) testa a pilha TCP/IP da própria máquina sem sair para a rede."
+    },
+    {
+      "question": "Por que os endereços IPv4 livres se esgotaram?",
+      "options": [
+        { "label": "Porque o IPv4 só funciona em cabos de cobre e não em fibra ótica", "correct": false },
+        { "label": "Porque 32 bits limitam o total a cerca de 4,3 bilhões de endereços, insuficiente para bilhões de pessoas e dispositivos", "correct": true },
+        { "label": "Porque o IPv4 foi proibido por lei em 2011", "correct": false },
+        { "label": "Porque cada site precisa de no mínimo um milhão de endereços IPv4", "correct": false }
+      ],
+      "feedback": "Com 2³² (~4,3 bilhões) de combinações, o IPv4 não comporta todos os celulares, computadores e dispositivos IoT do mundo."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo sobre Camada de Rede e estrutura do protocolo IPv4."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Fundamentos de endereçamento IPv4, espaços privados e esgotamento."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Explicação detalhada sobre notação decimal com pontos e endereços especiais."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 791: Internet Protocol (IPv4)",
+        "details": "1981.",
+        "url": "https://www.rfc-editor.org/rfc/rfc791",
+        "urlLabel": "rfc-editor.org/rfc/rfc791",
+        "note": "Especificação original do protocolo IPv4 e seu formato de 32 bits."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 1918: Address Allocation for Private Internets",
+        "details": "1996.",
+        "url": "https://www.rfc-editor.org/rfc/rfc1918",
+        "urlLabel": "rfc-editor.org/rfc/rfc1918",
+        "note": "Define os três blocos de endereços IPv4 privados para redes internas."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses",
+        "details": "2005.",
+        "url": "https://www.rfc-editor.org/rfc/rfc3927",
+        "urlLabel": "rfc-editor.org/rfc/rfc3927",
+        "note": "Define o uso da faixa link-local 169.254.0.0/16 (APIPA)."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade seguidas no conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "NIC.br / Registro.br — IPv4 e Transição",
+        "url": "https://ipv6.br/",
+        "note": "Portal educacional brasileiro mantido pelo NIC.br sobre endereçamento IP e esgotamento do IPv4."
+      },
+      {
+        "label": "IANA IPv4 Special-Purpose Address Registry",
+        "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/",
+        "note": "Tabela oficial de blocos reservados no espaço IPv4 (loopback, privado, link-local)."
+      }
+    ]
+  }
+}

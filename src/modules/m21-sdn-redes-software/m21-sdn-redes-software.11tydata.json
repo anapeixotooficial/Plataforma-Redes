@@ -1,0 +1,134 @@
+{
+  "glossary": [
+    {
+      "term": "SDN (Software-Defined Networking)",
+      "definition": "Arquitetura de rede que separa o plano de controle (decisões) do plano de dados (encaminhamento), centralizando a inteligência em software."
+    },
+    {
+      "term": "Plano de Controle",
+      "definition": "Parte lógica responsável por calcular rotas, aplicar políticas e decidir como os pacotes devem circular pela rede."
+    },
+    {
+      "term": "Plano de Dados",
+      "definition": "Parte de hardware nos switches e roteadores que encaminha os pacotes em alta velocidade seguindo as regras recebidas."
+    },
+    {
+      "term": "Controlador SDN",
+      "definition": "Software centralizado que mantém a visão global da rede e envia regras para todos os switches."
+    },
+    {
+      "term": "OpenFlow",
+      "definition": "Protocolo aberto de interface Southbound usado pelo controlador SDN para programar tabelas de fluxo nos switches."
+    },
+    {
+      "term": "API Northbound e Southbound",
+      "definition": "Northbound conecta aplicativos de gestão ao controlador; Southbound conecta o controlador aos switches do plano de dados."
+    },
+    {
+      "term": "Tabela de Fluxo (Match-Action)",
+      "definition": "Lista de regras dentro de um switch SDN que combina características do pacote (Match) com uma ação imediata (Action), como encaminhar ou descartar."
+    },
+    {
+      "term": "Failover",
+      "definition": "Desvio automático do tráfego para uma rota ou equipamento reserva quando ocorre queda ou degradação no link principal."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a mudança fundamental trazida pela arquitetura SDN em comparação às redes tradicionais?",
+      "options": [
+        { "label": "Eliminar todos os cabos físicos e usar apenas Bluetooth", "correct": false },
+        { "label": "Separar o plano de controle (centralizado em software) do plano de dados (encaminhamento nos switches)", "correct": true },
+        { "label": "Substituir o endereço IP pelo protocolo SMTP", "correct": false },
+        { "label": "Desativar toda criptografia na rede", "correct": false }
+      ],
+      "feedback": "O princípio central do SDN é desacoplar o plano de controle (cérebro) do plano de dados (músculos), centralizando o controle em software."
+    },
+    {
+      "question": "Qual é o papel do protocolo OpenFlow na arquitetura SDN?",
+      "options": [
+        { "label": "Enviar e-mails entre servidores na porta 25", "correct": false },
+        { "label": "Atuar como interface Southbound para o controlador programar tabelas de fluxo nos switches", "correct": true },
+        { "label": "Criar senhas de Wi-Fi automaticamente", "correct": false },
+        { "label": "Substituir o navegador web do usuário", "correct": false }
+      ],
+      "feedback": "O OpenFlow é um protocolo Southbound que permite ao controlador SDN instalar regras Match-Action nas tabelas de fluxo dos switches."
+    },
+    {
+      "question": "Em uma regra Match-Action do OpenFlow, o que significa a parte 'Action'?",
+      "options": [
+        { "label": "A ação que o switch executa sobre o pacote correspondente, como encaminhar, descartar ou alterar prioridade", "correct": true },
+        { "label": "O modelo físico da placa-mãe do computador", "correct": false },
+        { "label": "O nome do provedor de Internet", "correct": false },
+        { "label": "A velocidade de digitação do administrador", "correct": false }
+      ],
+      "feedback": "Match identifica quais pacotes correspondem à regra; Action define o que fazer com eles (encaminhar, bloquear, modificar campos, etc.)."
+    },
+    {
+      "question": "Como a visão global do controlador SDN ajuda no failover da rede?",
+      "options": [
+        { "label": "Exige que o técnico vá fisicamente trocar cabos em cada filial", "correct": false },
+        { "label": "Detecta falhas em links rapidamente e reprograma as rotas de vários switches para um caminho reserva", "correct": true },
+        { "label": "Desliga todos os servidores até o dia seguinte", "correct": false },
+        { "label": "Converte automaticamente todos os pacotes em broadcast", "correct": false }
+      ],
+      "feedback": "Com visão global em tempo real, o controlador percebe quedas ou congestionamentos e ajusta as tabelas de fluxo em frações de segundo."
+    },
+    {
+      "question": "Por que ambientes SDN em produção utilizam um cluster de controladores em vez de apenas um servidor controlador?",
+      "options": [
+        { "label": "Para evitar que o controlador seja um ponto único de falha na rede", "correct": true },
+        { "label": "Porque o OpenFlow só funciona com exatamente 100 servidores", "correct": false },
+        { "label": "Para aumentar a latência propositalmente", "correct": false },
+        { "label": "Porque switches SDN não têm portas Ethernet", "correct": false }
+      ],
+      "feedback": "Redundância em cluster garante alta disponibilidade: se um nó do controlador falhar, os demais mantêm o controle da rede sem interrupção."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulos 4 e 5 — Plano de dados, encaminhamento generalizado (OpenFlow) e plano de controle SDN."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 5 — Redes Definidas por Software (SDN), separação de planos e OpenFlow."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 7426 — Software-Defined Networking (SDN): Layers and Architecture Terminology",
+        "details": "2015.",
+        "url": "https://www.rfc-editor.org/rfc/rfc7426",
+        "urlLabel": "rfc-editor.org/rfc/rfc7426",
+        "note": "Terminologia oficial de camadas, planos e interfaces em arquiteturas SDN."
+      },
+      {
+        "author": "ONF (Open Networking Foundation).",
+        "title": "OpenFlow Switch Specification",
+        "details": "Versão 1.5.",
+        "url": "https://opennetworking.org/",
+        "urlLabel": "opennetworking.org",
+        "note": "Especificação aberta das tabelas de fluxo Match-Action do protocolo OpenFlow."
+      }
+    ],
+    "online": [
+      {
+        "label": "Open Networking Foundation (ONF)",
+        "url": "https://opennetworking.org/",
+        "note": "Consórcio aberto dedicado a SDN, OpenFlow e redes programáveis."
+      },
+      {
+        "label": "RFC Editor — IETF",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Documentos técnicos abertos sobre SDN, NETCONF e automação de redes."
+      }
+    ]
+  }
+}

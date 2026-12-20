@@ -1,0 +1,130 @@
+{
+  "glossary": [
+    {
+      "term": "VPN (Virtual Private Network)",
+      "definition": "Tecnologia que cria um túnel criptografado sobre uma rede pública para proteger dados em trânsito ou conectar redes remotas."
+    },
+    {
+      "term": "Tunelamento (Encapsulamento)",
+      "definition": "Técnica de colocar pacotes de rede criptografados dentro de outros pacotes para atravessar a Internet com segurança."
+    },
+    {
+      "term": "WireGuard",
+      "definition": "Protocolo moderno de VPN de código aberto conhecido por ser leve, rápido e usar criptografia atualizada."
+    },
+    {
+      "term": "IPsec",
+      "definition": "Conjunto padronizado de protocolos do IETF que autentica e criptografa pacotes IP em túneis VPN."
+    },
+    {
+      "term": "ISP (Provedor de Internet)",
+      "definition": "Empresa que fornece o acesso à Internet na sua casa ou celular."
+    },
+    {
+      "term": "VPN Corporativa",
+      "definition": "VPN operada por uma organização para permitir que usuários autorizados acessem sistemas internos à distância."
+    },
+    {
+      "term": "Transferência de Confiança",
+      "definition": "Efeito de usar uma VPN comercial: seu provedor local deixa de ver os sites acessados, mas o provedor da VPN passa a vê-los."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "O que uma VPN faz com os dados que saem do seu dispositivo?",
+      "options": [
+        { "label": "Envia os dados em texto aberto para ficarem mais rápidos", "correct": false },
+        { "label": "Cria um túnel criptografado entre o dispositivo e o servidor VPN", "correct": true },
+        { "label": "Remove o protocolo HTTPS de todos os sites", "correct": false },
+        { "label": "Apaga todos os cookies do navegador automaticamente", "correct": false }
+      ],
+      "feedback": "A VPN encapsula e criptografa o tráfego em um túnel seguro até o servidor VPN."
+    },
+    {
+      "question": "Em qual situação a VPN oferece proteção prática clara?",
+      "options": [
+        { "label": "Ao usar redes Wi-Fi públicas em aeroportos, cafés ou hotéis", "correct": true },
+        { "label": "Para impedir que um vírus já instalado no computador funcione", "correct": false },
+        { "label": "Para evitar que você caia em um golpe de phishing ao digitar sua senha em site falso", "correct": false },
+        { "label": "Para dobrar a velocidade contratada do seu plano de banda larga", "correct": false }
+      ],
+      "feedback": "Em Wi-Fi público, o túnel da VPN impede que pessoas na mesma rede local espiem seus metadados e tráfego não criptografado."
+    },
+    {
+      "question": "Qual afirmação sobre privacidade com VPN é VERDADEIRA?",
+      "options": [
+        { "label": "A VPN torna você totalmente anônimo mesmo quando faz login em redes sociais", "correct": false },
+        { "label": "A VPN transfere a confiança do seu provedor local (ISP) para o provedor da VPN", "correct": true },
+        { "label": "VPNs gratuitas desconhecidas são sempre mais seguras que HTTPS", "correct": false },
+        { "label": "A VPN dispensa o uso de senhas fortes e MFA", "correct": false }
+      ],
+      "feedback": "Com uma VPN, o ISP local não vê os domínios acessados, mas o servidor VPN passa a enxergar seus destinos — por isso a escolha do provedor importa."
+    },
+    {
+      "question": "Qual é o objetivo principal de uma VPN corporativa?",
+      "options": [
+        { "label": "Permitir acesso remoto seguro a sistemas e arquivos internos da organização", "correct": true },
+        { "label": "Substituir o antivírus e o backup da empresa", "correct": false },
+        { "label": "Remover a autenticação de usuários da rede", "correct": false },
+        { "label": "Ocultar o nome da empresa na Internet pública", "correct": false }
+      ],
+      "feedback": "A VPN corporativa conecta trabalhadores ou estudantes remotos à rede privada interna da organização de forma autenticada e criptografada."
+    },
+    {
+      "question": "O que uma VPN NÃO consegue impedir?",
+      "options": [
+        { "label": "Espionagem passiva de tráfego em um Wi-Fi aberto sem senha", "correct": false },
+        { "label": "Que o site visitado veja o IP residencial real do usuário", "correct": false },
+        { "label": "Infecção por malware baixado pelo usuário ou entrega de senha em página de phishing", "correct": true },
+        { "label": "Leitura dos domínios acessados pelo roteador público do café", "correct": false }
+      ],
+      "feedback": "Uma VPN protege o transporte na rede, mas não impede malware baixado no dispositivo nem engenharia social (phishing)."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 8 explica IPsec, tunelamento e redes privadas virtuais (VPNs)."
+      },
+      {
+        "author": "STALLINGS, W.; BROWN, L.",
+        "title": "Segurança de Computadores: Princípios e Práticas",
+        "details": "4ª edição. Pearson, 2018.",
+        "note": "Detalha arquiteturas de VPN e segurança na camada de rede."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF (Internet Engineering Task Force).",
+        "title": "RFC 4301: Security Architecture for the Internet Protocol (IPsec)",
+        "details": "2005.",
+        "url": "https://datatracker.ietf.org/doc/html/rfc4301",
+        "urlLabel": "datatracker.ietf.org/doc/html/rfc4301",
+        "note": "Especificação aberta da arquitetura IPsec amplamente usada em VPNs corporativas."
+      },
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-77 Rev. 1: Guide to IPsec VPNs",
+        "details": "2020.",
+        "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+        "urlLabel": "csrc.nist.gov/pubs/sp/800/77/r1",
+        "note": "Guia técnico de referência para planejamento e operação segura de VPNs."
+      }
+    ],
+    "online": [
+      {
+        "label": "WireGuard — Documentação Oficial",
+        "url": "https://www.wireguard.com/",
+        "note": "Visão técnica aberta do protocolo moderno de VPN WireGuard."
+      },
+      {
+        "label": "EFF (Electronic Frontier Foundation) — Choosing the VPN That's Right for You",
+        "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+        "note": "Guia claro e independente sobre o que uma VPN protege e o que ela não protege."
+      }
+    ]
+  }
+}

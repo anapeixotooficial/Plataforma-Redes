@@ -1,0 +1,125 @@
+{
+  "glossary": [
+    {
+      "term": "Porta Lógica",
+      "definition": "Número de 0 a 65535 usado na camada de transporte para identificar qual programa ou serviço deve receber os dados."
+    },
+    {
+      "term": "Portas Bem Conhecidas",
+      "definition": "Faixa de 0 a 1023 reservada a serviços padrão, como HTTP (80), HTTPS (443), SSH (22) e DNS (53)."
+    },
+    {
+      "term": "Socket",
+      "definition": "Combinação de um endereço IP com um número de porta (ex.: <code>192.168.1.10:51420</code>) que identifica um ponto final de comunicação."
+    },
+    {
+      "term": "TCP (Transmission Control Protocol)",
+      "definition": "Protocolo de transporte orientado à conexão (RFC 9293) que garante entrega ordenada e sem perdas."
+    },
+    {
+      "term": "Three-Way Handshake",
+      "definition": "Processo de abertura de conexão TCP em três etapas: SYN, SYN-ACK e ACK."
+    },
+    {
+      "term": "Retransmissão",
+      "definition": "Reenvio automático de segmentos TCP quando o remetente não recebe a confirmação (ACK) dentro do tempo esperado."
+    },
+    {
+      "term": "Controle de Fluxo",
+      "definition": "Mecanismo em que o receptor informa sua capacidade disponível (janela) para evitar sobrecarga de dados."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual porta bem conhecida é usada por padrão para sites seguros com HTTPS?",
+      "options": [
+        { "label": "Porta 22", "correct": false },
+        { "label": "Porta 53", "correct": false },
+        { "label": "Porta 80", "correct": false },
+        { "label": "Porta 443", "correct": true }
+      ],
+      "feedback": "A porta 443 é o padrão para HTTPS (HTTP com TLS). A porta 80 é HTTP sem criptografia, 22 é SSH e 53 é DNS."
+    },
+    {
+      "question": "O que forma um socket em uma rede TCP/IP?",
+      "options": [
+        { "label": "Apenas o nome do site e o navegador", "correct": false },
+        { "label": "A combinação de endereço IP e número da porta", "correct": true },
+        { "label": "O endereço MAC e a senha do Wi-Fi", "correct": false },
+        { "label": "Dois cabos de rede ligados ao mesmo switch", "correct": false }
+      ],
+      "feedback": "Um socket combina IP + porta, permitindo diferenciar múltiplas conversas e abas no mesmo dispositivo."
+    },
+    {
+      "question": "Qual é a ordem correta das mensagens no Three-Way Handshake do TCP?",
+      "options": [
+        { "label": "ACK → SYN → SYN-ACK", "correct": false },
+        { "label": "SYN → ACK → FIN", "correct": false },
+        { "label": "SYN → SYN-ACK → ACK", "correct": true },
+        { "label": "GET → POST → OK", "correct": false }
+      ],
+      "feedback": "O cliente envia SYN, o servidor responde com SYN-ACK e o cliente confirma com ACK para abrir a conexão."
+    },
+    {
+      "question": "O que o TCP faz quando um pacote se perde no caminho e não chega confirmação (ACK)?",
+      "options": [
+        { "label": "Ignora o erro e entrega o arquivo corrompido", "correct": false },
+        { "label": "Retransmite automaticamente o segmento perdido", "correct": true },
+        { "label": "Troca automaticamente para o protocolo DNS", "correct": false },
+        { "label": "Desliga a placa de rede do computador", "correct": false }
+      ],
+      "feedback": "Quando o temporizador estoura sem receber ACK, o TCP reenvia o segmento para garantir entrega completa."
+    },
+    {
+      "question": "Para que serve o controle de fluxo no TCP?",
+      "options": [
+        { "label": "Evitar que um remetente rápido sobrecarregue a memória de um receptor mais lento", "correct": true },
+        { "label": "Traduzir endereços IP em nomes de domínio", "correct": false },
+        { "label": "Escolher a senha do roteador Wi-Fi", "correct": false },
+        { "label": "Aumentar o tamanho físico do cabo de rede", "correct": false }
+      ],
+      "feedback": "O controle de fluxo usa a janela de recepção para ajustar o ritmo de envio conforme a capacidade do destino."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 3 sobre camada de transporte, multiplexação por portas, sockets e TCP."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 6 sobre camada de transporte, estabelecimento de conexão e controle de fluxo."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF — EDDY, W.",
+        "title": "RFC 9293: Transmission Control Protocol (TCP)",
+        "details": "2022.",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293",
+        "urlLabel": "RFC 9293",
+        "note": "Especificação atualizada do protocolo TCP, incluindo Three-Way Handshake, retransmissão e janela."
+      },
+      {
+        "author": "IANA (Internet Assigned Numbers Authority).",
+        "title": "Service Name and Transport Protocol Port Number Registry",
+        "details": "",
+        "url": "https://www.iana.org/assignments/service-names-port-numbers/",
+        "urlLabel": "Registro de Portas IANA",
+        "note": "Lista oficial de portas bem conhecidas (0–1023), registradas e dinâmicas."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Especificações abertas dos protocolos da pilha TCP/IP."
+      }
+    ]
+  }
+}

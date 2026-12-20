@@ -1,0 +1,140 @@
+{
+  "glossary": [
+    {
+      "term": "Engenharia Social",
+      "definition": "Técnica de manipulação psicológica usada para enganar pessoas e fazê-las entregar senhas, dados ou acesso."
+    },
+    {
+      "term": "Phishing",
+      "definition": "Golpe que usa mensagens ou sites falsos imitando instituições reais para roubar credenciais ou dados financeiros."
+    },
+    {
+      "term": "Smishing e Vishing",
+      "definition": "Variações de phishing aplicadas por mensagens de texto/SMS (smishing) ou ligações telefônicas (vishing)."
+    },
+    {
+      "term": "Malware",
+      "definition": "Abreviação de malicious software; qualquer programa criado para invadir, espionar ou prejudicar um dispositivo."
+    },
+    {
+      "term": "Ransomware",
+      "definition": "Tipo de malware que criptografa os arquivos da vítima e exige pagamento de resgate para tentar liberá-los."
+    },
+    {
+      "term": "DoS (Denial of Service)",
+      "definition": "Ataque de negação de serviço que sobrecarrega um sistema para deixá-lo lento ou fora do ar."
+    },
+    {
+      "term": "DDoS (Distributed Denial of Service)",
+      "definition": "Ataque de negação de serviço disparado simultaneamente por muitos dispositivos distribuídos na Internet."
+    },
+    {
+      "term": "Botnet",
+      "definition": "Rede de dispositivos invadidos (PCs, câmeras, roteadores) controlados remotamente por um atacante."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a principal característica da engenharia social?",
+      "options": [
+        { "label": "Explorar falhas físicas nos cabos de rede", "correct": false },
+        { "label": "Manipular o comportamento humano usando emoções como urgência ou medo", "correct": true },
+        { "label": "Aumentar a velocidade do Wi-Fi doméstico", "correct": false },
+        { "label": "Criptografar automaticamente o disco rígido", "correct": false }
+      ],
+      "feedback": "A engenharia social mira nas pessoas, usando gatilhos como urgência, medo ou falsa autoridade para obter dados."
+    },
+    {
+      "question": "Você recebe um e-mail urgente do seu banco com um link para atualizar a senha. Qual é a atitude mais segura?",
+      "options": [
+        { "label": "Clicar no link imediatamente se o site tiver cadeado HTTPS", "correct": false },
+        { "label": "Responder o e-mail enviando seu CPF para confirmar", "correct": false },
+        { "label": "Ignorar o link e acessar diretamente o aplicativo oficial ou o site digitado por você", "correct": true },
+        { "label": "Encaminhar o link para amigos testarem primeiro", "correct": false }
+      ],
+      "feedback": "Nunca clique em links suspeitos. Sites falsos também podem ter HTTPS; acesse sempre pelo canal oficial."
+    },
+    {
+      "question": "O que faz um ataque de ransomware?",
+      "options": [
+        { "label": "Apenas exibe propagandas no navegador", "correct": false },
+        { "label": "Tranca (criptografa) os arquivos da vítima e exige resgate", "correct": true },
+        { "label": "Traduz nomes de domínio em endereços IP", "correct": false },
+        { "label": "Melhora a bateria do celular", "correct": false }
+      ],
+      "feedback": "O ransomware criptografa arquivos importantes e cobra resgate. Backups regulares são a melhor defesa."
+    },
+    {
+      "question": "Qual é a diferença entre DoS e DDoS?",
+      "options": [
+        { "label": "DoS só ocorre em celulares e DDoS só em computadores", "correct": false },
+        { "label": "DDoS usa muitos dispositivos simultâneos (como uma botnet) para sobrecarregar o alvo", "correct": true },
+        { "label": "DoS rouba senhas por e-mail e DDoS instala antivírus", "correct": false },
+        { "label": "Não existe diferença entre os dois termos", "correct": false }
+      ],
+      "feedback": "No DDoS (Distribuído), o ataque parte de milhares de máquinas ou aparelhos infectados ao mesmo tempo."
+    },
+    {
+      "question": "Qual medida ajuda mais a recuperar seus arquivos caso você sofra um ataque de ransomware?",
+      "options": [
+        { "label": "Manter backups atualizados em local separado (offline ou nuvem)", "correct": true },
+        { "label": "Desligar o monitor do computador", "correct": false },
+        { "label": "Usar a mesma senha em todos os sites", "correct": false },
+        { "label": "Desativar as atualizações do sistema operacional", "correct": false }
+      ],
+      "feedback": "Com backups externos e atualizados, você pode restaurar seus arquivos sem depender do invasor."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "CERT.br (NIC.br).",
+        "title": "Cartilha de Segurança para Internet",
+        "details": "Versão 4.0 e fascículos temáticos (Golpes na Internet, Códigos Maliciosos, Redes).",
+        "note": "Referência brasileira gratuita e didática sobre phishing, engenharia social, malware e DDoS."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulos sobre segurança em redes de computadores, malware e ataques de negação de serviço."
+      },
+      {
+        "author": "STALLINGS, W.",
+        "title": "Criptografia e Segurança de Redes: Princípios e Práticas",
+        "details": "6ª edição. Pearson, 2015.",
+        "note": "Conceitos formais sobre ameaças, malware e mecanismos de defesa em redes."
+      }
+    ],
+    "standards": [
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-83 Rev. 1 — Guide to Malware Incident Prevention and Handling",
+        "details": "2013.",
+        "url": "https://csrc.nist.gov/publications/detail/sp/800-83/rev-1/final",
+        "urlLabel": "csrc.nist.gov",
+        "note": "Diretrizes técnicas para prevenção e resposta a incidentes com códigos maliciosos."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Padrão de acessibilidade adotado no conteúdo e no diagrama do módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "Cartilha de Segurança para Internet — CERT.br",
+        "url": "https://cartilha.cert.br/",
+        "note": "Portal oficial com guias gratuitos sobre golpes, phishing, ransomware e boas práticas no Brasil."
+      },
+      {
+        "label": "CISA — Stop Ransomware",
+        "url": "https://www.cisa.gov/stopransomware",
+        "note": "Orientações internacionais de prevenção e mitigação contra ransomware."
+      }
+    ]
+  }
+}

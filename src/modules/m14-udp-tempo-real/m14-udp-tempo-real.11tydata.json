@@ -1,0 +1,125 @@
+{
+  "glossary": [
+    {
+      "term": "UDP (User Datagram Protocol)",
+      "definition": "Protocolo da camada de transporte (RFC 768) leve e sem conexão, focado em baixa latência."
+    },
+    {
+      "term": "Datagrama",
+      "definition": "Unidade independente de dados enviada pelo UDP, sem controle de sequência entre mensagens."
+    },
+    {
+      "term": "Sem Conexão (Connectionless)",
+      "definition": "Modo de comunicação em que os dados são enviados diretamente, sem handshake prévio."
+    },
+    {
+      "term": "Latência",
+      "definition": "Tempo que um pacote leva para ir da origem até o destino pela rede."
+    },
+    {
+      "term": "Checksum",
+      "definition": "Campo de 2 bytes no cabeçalho UDP usado para detectar se os dados sofreram corrupção no caminho."
+    },
+    {
+      "term": "VoIP (Voz sobre IP)",
+      "definition": "Tecnologia para chamadas de voz e vídeo pela Internet que prioriza rapidez via UDP."
+    },
+    {
+      "term": "QUIC",
+      "definition": "Protocolo moderno de transporte baseado em UDP usado pelo HTTP/3 para unir velocidade e confiabilidade."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é o tamanho fixo do cabeçalho do protocolo UDP?",
+      "options": [
+        { "label": "8 bytes", "correct": true },
+        { "label": "20 bytes", "correct": false },
+        { "label": "64 bytes", "correct": false },
+        { "label": "128 bytes", "correct": false }
+      ],
+      "feedback": "O cabeçalho do UDP tem apenas 8 bytes (porta de origem, porta de destino, tamanho e checksum), tornando-o muito leve."
+    },
+    {
+      "question": "Por que chamadas de vídeo ao vivo geralmente preferem UDP em vez de TCP?",
+      "options": [
+        { "label": "Porque o UDP criptografa o vídeo automaticamente", "correct": false },
+        { "label": "Porque retransmitir um trecho atrasado congelaria a chamada; velocidade importa mais que perfeição", "correct": true },
+        { "label": "Porque o TCP não suporta transmissão de áudio", "correct": false },
+        { "label": "Porque o UDP garante que nenhum pacote jamais será perdido", "correct": false }
+      ],
+      "feedback": "Em tempo real, esperar retransmissões cria travamentos. O UDP evita atrasos seguindo direto com os quadros mais novos."
+    },
+    {
+      "question": "Qual destas características pertence ao UDP?",
+      "options": [
+        { "label": "Faz Three-Way Handshake antes de enviar dados", "correct": false },
+        { "label": "Reenvia automaticamente pacotes perdidos", "correct": false },
+        { "label": "Envia datagramas diretamente sem estabelecer conexão prévia", "correct": true },
+        { "label": "Garante entrega estritamente na ordem de envio", "correct": false }
+      ],
+      "feedback": "O UDP é um protocolo sem conexão (connectionless): envia dados imediatamente sem handshake ou retransmissão."
+    },
+    {
+      "question": "Qual conjunto de aplicações combina melhor com o uso de UDP?",
+      "options": [
+        { "label": "Download de PDF, transferência bancária e envio de e-mail", "correct": false },
+        { "label": "Chamadas de voz, jogos online em tempo real e consultas DNS", "correct": true },
+        { "label": "Backup de banco de dados e cópia de arquivos grandes", "correct": false },
+        { "label": "Apenas carregamento de páginas HTML antigas", "correct": false }
+      ],
+      "feedback": "Jogos online, chamadas de voz/vídeo e consultas DNS rápidas são os principais exemplos práticos de uso do UDP."
+    },
+    {
+      "question": "O que acontece no UDP quando um pacote se perde no meio do caminho?",
+      "options": [
+        { "label": "O UDP pausa todos os outros pacotes até recuperá-lo", "correct": false },
+        { "label": "O UDP fecha a conexão com uma mensagem FIN", "correct": false },
+        { "label": "O UDP não retransmite; cabe ao aplicativo decidir se ignora ou trata a perda", "correct": true },
+        { "label": "O roteador converte o pacote automaticamente para TCP", "correct": false }
+      ],
+      "feedback": "O UDP não tem mecanismo nativo de retransmissão. Se o aplicativo precisar de recuperação, ele mesmo a implementa."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 3 sobre transporte sem conexão (UDP), estrutura de segmento e aplicações multimídia."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Capítulo 6 sobre UDP, RPC, streaming em tempo real e comparação com TCP."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF — POSTEL, J.",
+        "title": "RFC 768: User Datagram Protocol",
+        "details": "1980.",
+        "url": "https://www.rfc-editor.org/rfc/rfc768",
+        "urlLabel": "RFC 768",
+        "note": "Especificação original e concisa do protocolo UDP e seu cabeçalho de 8 bytes."
+      },
+      {
+        "author": "IETF — IYENGAR, J.; THOMSON, M.",
+        "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "details": "2021.",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000",
+        "urlLabel": "RFC 9000 (QUIC)",
+        "note": "Especificação do protocolo QUIC construído sobre UDP para a Web moderna."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Especificações abertas dos protocolos UDP, TCP e QUIC."
+      }
+    ]
+  }
+}

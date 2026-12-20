@@ -1,0 +1,144 @@
+{
+  "glossary": [
+    {
+      "term": "Sub-rede (Subnet)",
+      "definition": "Divisão lógica de uma rede IP maior em grupos menores para melhorar organização, desempenho e segurança."
+    },
+    {
+      "term": "Máscara de Sub-rede",
+      "definition": "Sequência de bits (como <code>255.255.255.0</code>) que separa a parte de rede da parte de host em um endereço IP."
+    },
+    {
+      "term": "CIDR (Classless Inter-Domain Routing)",
+      "definition": "Padrão definido pela RFC 4632 que usa a notação de prefixo com barra (como <code>/24</code>) para indicar o tamanho da rede."
+    },
+    {
+      "term": "Prefixo de Rede",
+      "definition": "Número após a barra (ex: <code>/25</code>) que informa quantos bits da esquerda identificam a rede."
+    },
+    {
+      "term": "Endereço de Rede",
+      "definition": "Primeiro endereço de uma sub-rede; identifica o grupo inteiro e não pode ser atribuído a um dispositivo."
+    },
+    {
+      "term": "Endereço de Broadcast",
+      "definition": "Último endereço de uma sub-rede; envia pacotes simultaneamente para todos os dispositivos daquela sub-rede."
+    },
+    {
+      "term": "Host Utilizável",
+      "definition": "Qualquer endereço IP dentro da sub-rede que está entre o endereço de rede e o de broadcast, livre para uso por aparelhos."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a função principal da máscara de sub-rede em um endereço IPv4?",
+      "options": [
+        { "label": "Criptografar a senha do Wi-Fi", "correct": false },
+        { "label": "Separar qual parte do IP identifica a rede e qual parte identifica o host", "correct": true },
+        { "label": "Aumentar a velocidade da fibra ótica", "correct": false },
+        { "label": "Traduzir nomes de sites em números IP", "correct": false }
+      ],
+      "feedback": "A máscara indica exatamente quantos bits pertencem à rede e quantos pertencem aos dispositivos (hosts)."
+    },
+    {
+      "question": "Na notação CIDR 192.168.1.0/24, o número 24 significa que:",
+      "options": [
+        { "label": "Apenas 24 computadores podem se conectar à rede", "correct": false },
+        { "label": "Os primeiros 24 bits do endereço identificam a rede", "correct": true },
+        { "label": "A rede funciona 24 horas por dia", "correct": false },
+        { "label": "Existem 24 roteadores entre sua casa e a Internet", "correct": false }
+      ],
+      "feedback": "Em um endereço de 32 bits, /24 indica 24 bits para a parte de rede e 8 bits restantes para hosts."
+    },
+    {
+      "question": "Ao dividir uma rede /24 em duas sub-redes /25, quantos hosts utilizáveis cabem em cada sub-rede?",
+      "options": [
+        { "label": "128 hosts", "correct": false },
+        { "label": "126 hosts", "correct": true },
+        { "label": "254 hosts", "correct": false },
+        { "label": "62 hosts", "correct": false }
+      ],
+      "feedback": "Cada sub-rede /25 possui 128 endereços no total; subtraindo o endereço de rede e o de broadcast, restam 126 hosts úteis."
+    },
+    {
+      "question": "Para qual situação uma sub-rede /30 é mais indicada?",
+      "options": [
+        { "label": "Uma rede Wi-Fi pública de um estádio", "correct": false },
+        { "label": "Uma ligação ponto a ponto entre dois roteadores (2 hosts utilizáveis)", "correct": true },
+        { "label": "Uma escola com 200 computadores", "correct": false },
+        { "label": "Um servidor de loopback local", "correct": false }
+      ],
+      "feedback": "O prefixo /30 tem 4 endereços no total (rede, 2 hosts e broadcast), evitando desperdício em enlaces entre dois roteadores."
+    },
+    {
+      "question": "Na sub-rede 192.168.50.0/25, qual endereço é o de broadcast?",
+      "options": [
+        { "label": "192.168.50.0", "correct": false },
+        { "label": "192.168.50.1", "correct": false },
+        { "label": "192.168.50.127", "correct": true },
+        { "label": "192.168.50.255", "correct": false }
+      ],
+      "feedback": "A faixa 192.168.50.0/25 vai de .0 (rede) até .127 (broadcast). O .255 pertence à segunda metade (.128/25)."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Seção sobre sub-redes, notação CIDR e agregação de rotas."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Conceitos de sub-redes, máscaras e divisão de blocos IPv4."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Explicação passo a passo de máscaras, endereço de rede e broadcast."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 4632: Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
+        "details": "2006.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632",
+        "urlLabel": "rfc-editor.org/rfc/rfc4632",
+        "note": "Especificação oficial da notação CIDR e alocação sem classes."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 950: Internet Standard Subnetting Procedure",
+        "details": "1985.",
+        "url": "https://www.rfc-editor.org/rfc/rfc950",
+        "urlLabel": "rfc-editor.org/rfc/rfc950",
+        "note": "Documento histórico que introduziu o procedimento padrão de sub-redes."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade seguidas no conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor — Pesquisa de Normas CIDR",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Repositório oficial das RFCs de roteamento e endereçamento."
+      },
+      {
+        "label": "MDN / Conceitos de Redes — Endereçamento",
+        "url": "https://developer.mozilla.org/pt-BR/",
+        "note": "Material aberto de apoio para iniciantes em tecnologia e redes."
+      }
+    ]
+  }
+}

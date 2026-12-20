@@ -1,0 +1,126 @@
+{
+  "glossary": [
+    {
+      "term": "IDS (Intrusion Detection System)",
+      "definition": "Sistema passivo que monitora uma cópia do tráfego de rede e gera alertas ao identificar atividades suspeitas."
+    },
+    {
+      "term": "IPS (Intrusion Prevention System)",
+      "definition": "Sistema posicionado inline (no caminho do tráfego) que detecta e bloqueia automaticamente ataques em tempo real."
+    },
+    {
+      "term": "Modo Inline",
+      "definition": "Posicionamento em que todo o tráfego de rede passa obrigatoriamente pelo equipamento de segurança antes de seguir ao destino."
+    },
+    {
+      "term": "Detecção por Assinaturas",
+      "definition": "Método que identifica ataques comparando o tráfego com uma base de padrões maliciosos conhecidos."
+    },
+    {
+      "term": "Detecção por Anomalias",
+      "definition": "Método que identifica desvios relevantes em relação ao comportamento normal (linha de base) da rede."
+    },
+    {
+      "term": "Falso Positivo",
+      "definition": "Alerta ou bloqueio gerado por engano contra um tráfego legítimo que não era um ataque."
+    },
+    {
+      "term": "Falso Negativo",
+      "definition": "Falha em que um ataque real passa pela rede sem gerar alerta nem bloqueio."
+    },
+    {
+      "term": "SIEM",
+      "definition": "Plataforma central que reúne e correlaciona logs e alertas de firewalls, IDS/IPS e servidores para apoiar a equipe de segurança."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a principal diferença entre um IDS e um IPS?",
+      "options": [
+        { "label": "O IDS é passivo e gera alertas; o IPS fica inline e pode bloquear o ataque automaticamente", "correct": true },
+        { "label": "O IDS substitui o DNS; o IPS substitui o cabo de rede", "correct": false },
+        { "label": "O IDS só funciona em celulares; o IPS só funciona em servidores", "correct": false },
+        { "label": "O IDS bloqueia pacotes e o IPS apenas guarda backups", "correct": false }
+      ],
+      "feedback": "O IDS observa uma cópia do tráfego e alerta a equipe; o IPS fica no meio da rota (inline) e pode bloquear tráfego malicioso na hora."
+    },
+    {
+      "question": "Qual é a principal limitação da detecção baseada apenas em assinaturas?",
+      "options": [
+        { "label": "Não consegue detectar ataques já catalogados", "correct": false },
+        { "label": "Tem dificuldade para identificar ataques inéditos (dia zero) sem assinatura atualizada", "correct": true },
+        { "label": "Só funciona sem conexão com a rede", "correct": false },
+        { "label": "Desliga o roteador a cada pacote recebido", "correct": false }
+      ],
+      "feedback": "A detecção por assinaturas depende de padrões já conhecidos; ataques totalmente novos exigem atualização de regras ou análise de anomalias."
+    },
+    {
+      "question": "O que acontece quando um IPS sofre um falso positivo?",
+      "options": [
+        { "label": "Um ataque real entra sem ser percebido", "correct": false },
+        { "label": "O tráfego de um usuário ou sistema legítimo pode ser bloqueado por engano", "correct": true },
+        { "label": "A velocidade da Internet dobra automaticamente", "correct": false },
+        { "label": "Todas as senhas da rede são apagadas", "correct": false }
+      ],
+      "feedback": "Um falso positivo confunde tráfego legítimo com ataque; em modo IPS inline, isso pode interromper serviços normais."
+    },
+    {
+      "question": "Como funciona a detecção baseada em anomalias?",
+      "options": [
+        { "label": "Compara o tráfego atual com o comportamento normal esperado (baseline) para achar desvios suspeitos", "correct": true },
+        { "label": "Bloqueia qualquer acesso feito por HTTPS", "correct": false },
+        { "label": "Lê apenas endereços MAC de impressoras", "correct": false },
+        { "label": "Dispensa qualquer monitoramento de rede", "correct": false }
+      ],
+      "feedback": "A detecção por anomalias aprende o padrão habitual da rede e alerta quando surgem desvios incomuns."
+    },
+    {
+      "question": "Por que muitas equipes testam novas regras primeiro em modo IDS antes de ativar o bloqueio no IPS?",
+      "options": [
+        { "label": "Para observar falsos positivos e ajustar as regras sem derrubar serviços legítimos", "correct": true },
+        { "label": "Porque o modo IDS criptografa automaticamente o Wi-Fi", "correct": false },
+        { "label": "Porque o IPS não aceita regras de assinatura", "correct": false },
+        { "label": "Para economizar energia elétrica do monitor", "correct": false }
+      ],
+      "feedback": "Rodar regras novas em modo de detecção permite calibrar falsos positivos antes de bloquear tráfego em produção."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "STALLINGS, W.; BROWN, L.",
+        "title": "Segurança de Computadores: Princípios e Práticas",
+        "details": "4ª edição. Pearson, 2018.",
+        "note": "Capítulo sobre detecção de intrusões (IDS/IPS), detecção baseada em assinaturas e anomalias."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 8 introduz sistemas de detecção e prevenção de intrusões no contexto de redes."
+      }
+    ],
+    "standards": [
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",
+        "details": "2007.",
+        "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+        "urlLabel": "csrc.nist.gov/pubs/sp/800/94",
+        "note": "Guia técnico abrangente sobre arquiteturas de IDS/IPS, métodos de detecção e ajuste de falsos positivos."
+      }
+    ],
+    "online": [
+      {
+        "label": "Suricata — Open Source IDS/IPS",
+        "url": "https://suricata.io/",
+        "note": "Motor aberto amplamente utilizado para aprendizado e operação de detecção e prevenção de intrusões."
+      },
+      {
+        "label": "Snort — Network Intrusion Detection & Prevention System",
+        "url": "https://www.snort.org/",
+        "note": "Sistema clássico de código aberto para regras de detecção de intrusões em redes."
+      }
+    ]
+  }
+}

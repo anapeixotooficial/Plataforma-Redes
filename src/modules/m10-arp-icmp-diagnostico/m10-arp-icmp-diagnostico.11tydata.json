@@ -1,0 +1,144 @@
+{
+  "glossary": [
+    {
+      "term": "ARP (Address Resolution Protocol)",
+      "definition": "Protocolo (RFC 826) que descobre qual endereço MAC corresponde a um endereço IPv4 dentro da mesma rede local."
+    },
+    {
+      "term": "Tabela ARP (Cache ARP)",
+      "definition": "Lista temporária mantida pelo sistema operacional associando endereços IP locais aos seus respectivos endereços MAC."
+    },
+    {
+      "term": "ICMP (Internet Control Message Protocol)",
+      "definition": "Protocolo auxiliar (RFC 792) usado para enviar mensagens de erro, controle e diagnóstico na camada de rede."
+    },
+    {
+      "term": "ping",
+      "definition": "Ferramenta de diagnóstico que envia mensagens ICMP Echo Request para testar conectividade e medir o tempo de resposta (RTT)."
+    },
+    {
+      "term": "Latência (RTT)",
+      "definition": "Tempo total de ida e volta (Round-Trip Time), medido em milissegundos (ms), que um pacote leva até o destino e de volta."
+    },
+    {
+      "term": "TTL (Time To Live)",
+      "definition": "Contador no cabeçalho IP que diminui em 1 a cada roteador atravessado, impedindo que pacotes circulem infinitamente."
+    },
+    {
+      "term": "traceroute / tracert",
+      "definition": "Ferramenta que mapeia cada roteador (salto) no caminho até um destino explorando o vencimento gradual do campo TTL."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a função principal do protocolo ARP (RFC 826) em uma rede IPv4 local?",
+      "options": [
+        { "label": "Traduzir nomes de sites em endereços IP", "correct": false },
+        { "label": "Descobrir o endereço MAC correspondente a um endereço IP na rede local", "correct": true },
+        { "label": "Criptografar os dados enviados por HTTP", "correct": false },
+        { "label": "Distribuir endereços IP automaticamente para os aparelhos", "correct": false }
+      ],
+      "feedback": "O ARP resolve (traduz) um endereço IPv4 conhecido no endereço físico MAC necessário para entregar o quadro na rede local."
+    },
+    {
+      "question": "Como é enviada uma mensagem ARP Request na rede local?",
+      "options": [
+        { "label": "Em broadcast, para todos os dispositivos da rede local", "correct": true },
+        { "label": "Apenas para o servidor DNS da Internet", "correct": false },
+        { "label": "Apenas para o endereço de loopback 127.0.0.1", "correct": false },
+        { "label": "Somente por fibra ótica submarina", "correct": false }
+      ],
+      "feedback": "O ARP Request é enviado em broadcast perguntando quem possui determinado IP; a resposta (ARP Reply) volta em unicast."
+    },
+    {
+      "question": "Quais mensagens ICMP o comando ping utiliza para testar se um destino responde?",
+      "options": [
+        { "label": "ARP Request e ARP Reply", "correct": false },
+        { "label": "Echo Request e Echo Reply", "correct": true },
+        { "label": "DHCP Discover e DHCP Offer", "correct": false },
+        { "label": "HTTP GET e HTTP POST", "correct": false }
+      ],
+      "feedback": "O ping envia ICMP Echo Request e aguarda um ICMP Echo Reply para confirmar conectividade e medir o tempo em ms."
+    },
+    {
+      "question": "Qual mecanismo do pacote IP o traceroute usa para descobrir cada roteador do caminho?",
+      "options": [
+        { "label": "Aumenta gradualmente o valor de TTL (1, 2, 3...) para receber avisos ICMP Time Exceeded de cada salto", "correct": true },
+        { "label": "Desliga os roteadores um por um para ver qual para de responder", "correct": false },
+        { "label": "Consulta a senha administrativa de cada roteador", "correct": false },
+        { "label": "Envia arquivos de 1 GB até a conexão cair", "correct": false }
+      ],
+      "feedback": "Ao incrementar o TTL a partir de 1, cada roteador no caminho descarta o pacote ao zerar o TTL e responde com ICMP Time Exceeded."
+    },
+    {
+      "question": "Em um traceroute, aparecem asteriscos (* * *) no salto 3, mas o salto 4 e o destino final respondem normalmente. O que isso indica?",
+      "options": [
+        { "label": "A Internet caiu completamente no salto 3", "correct": false },
+        { "label": "O roteador do salto 3 encaminhou o tráfego normalmente, mas está configurado para não responder a mensagens ICMP", "correct": true },
+        { "label": "O computador de origem está sem placa de rede", "correct": false },
+        { "label": "O cabo do seu roteador doméstico foi desconectado", "correct": false }
+      ],
+      "feedback": "Muitos roteadores filtram respostas ICMP por política de segurança, mas continuam encaminhando pacotes para os saltos seguintes."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulos sobre ICMP, ping, traceroute e protocolo ARP na camada de enlace."
+      },
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Funcionamento de protocolos de controle na camada de rede (ICMP e ARP)."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Detalhamento de pacotes ARP, tabela ARP, tipos de mensagens ICMP e diagnóstico."
+      }
+    ],
+    "standards": [
+      {
+        "author": "IETF.",
+        "title": "RFC 826: An Ethernet Address Resolution Protocol (ARP)",
+        "details": "1982.",
+        "url": "https://www.rfc-editor.org/rfc/rfc826",
+        "urlLabel": "rfc-editor.org/rfc/rfc826",
+        "note": "Especificação oficial do protocolo ARP para mapeamento IPv4 para MAC."
+      },
+      {
+        "author": "IETF.",
+        "title": "RFC 792: Internet Control Message Protocol (ICMP)",
+        "details": "1981.",
+        "url": "https://www.rfc-editor.org/rfc/rfc792",
+        "urlLabel": "rfc-editor.org/rfc/rfc792",
+        "note": "Especificação oficial das mensagens ICMP (Echo, Time Exceeded, Destination Unreachable)."
+      },
+      {
+        "author": "W3C.",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Diretrizes de acessibilidade seguidas no conteúdo e diagrama deste módulo."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor — Especificações ARP e ICMP",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Acesso aberto às RFCs 826 e 792 e atualizações relacionadas."
+      },
+      {
+        "label": "NIC.br / CEPTRO.br — Diagnóstico de Redes",
+        "url": "https://ceptro.br/",
+        "note": "Artigos e materiais educativos abertos sobre operação e diagnóstico de redes no Brasil."
+      }
+    ]
+  }
+}

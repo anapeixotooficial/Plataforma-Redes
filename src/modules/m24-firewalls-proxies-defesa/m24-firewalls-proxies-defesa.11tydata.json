@@ -1,0 +1,130 @@
+{
+  "glossary": [
+    {
+      "term": "Firewall",
+      "definition": "Equipamento ou software que controla o tráfego de rede que entra e sai com base em regras de segurança."
+    },
+    {
+      "term": "Filtro de Pacotes (Stateless)",
+      "definition": "Firewall simples que analisa cada pacote isoladamente por IP, porta e protocolo, sem acompanhar o histórico da conexão."
+    },
+    {
+      "term": "Firewall Stateful",
+      "definition": "Firewall que acompanha o estado das conexões ativas, permitindo respostas legítimas e bloqueando pacotes inesperados."
+    },
+    {
+      "term": "Política Padrão DROP",
+      "definition": "Configuração em que todo tráfego não autorizado explicitamente é descartado em silêncio."
+    },
+    {
+      "term": "Proxy Direto (Forward Proxy)",
+      "definition": "Servidor intermediário usado por clientes internos para acessar a Internet com controle de políticas, cache e logs."
+    },
+    {
+      "term": "Proxy Reverso (Reverse Proxy)",
+      "definition": "Servidor posicionado à frente de servidores web para protegê-los, distribuir carga e gerenciar HTTPS."
+    },
+    {
+      "term": "Defesa em Profundidade",
+      "definition": "Estratégia que combina múltiplas camadas independentes de segurança para que a falha de uma não exponha toda a rede."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual é a principal vantagem de um firewall stateful sobre um filtro de pacotes stateless?",
+      "options": [
+        { "label": "Ele substitui a necessidade de senhas nos computadores", "correct": false },
+        { "label": "Ele acompanha o estado das conexões ativas em vez de olhar cada pacote isoladamente", "correct": true },
+        { "label": "Ele dispensa o uso de protocolo IP", "correct": false },
+        { "label": "Ele permite todo tráfego por padrão", "correct": false }
+      ],
+      "feedback": "O firewall stateful mantém uma tabela de conexões ativas, distinguindo respostas legítimas de pacotes não solicitados."
+    },
+    {
+      "question": "O que significa configurar um firewall com política padrão DROP?",
+      "options": [
+        { "label": "Todo tráfego é liberado automaticamente", "correct": false },
+        { "label": "O firewall desliga a rede quando detecta tráfego", "correct": false },
+        { "label": "Todo tráfego que não tiver permissão explícita é descartado em silêncio", "correct": true },
+        { "label": "Apenas arquivos grandes são bloqueados", "correct": false }
+      ],
+      "feedback": "A política padrão DROP (negar por padrão) bloqueia tudo o que não foi expressamente liberado nas regras."
+    },
+    {
+      "question": "Qual é uma função típica de um proxy reverso?",
+      "options": [
+        { "label": "Proteger servidores internos, encerrar HTTPS e distribuir tráfego entre eles", "correct": true },
+        { "label": "Substituir o cabo Ethernet por Wi-Fi", "correct": false },
+        { "label": "Criar contas de usuário no computador pessoal", "correct": false },
+        { "label": "Apagar o cache do navegador do visitante", "correct": false }
+      ],
+      "feedback": "O proxy reverso fica na frente dos servidores web, escondendo sua estrutura interna e fazendo balanceamento de carga e TLS."
+    },
+    {
+      "question": "Qual é a ideia central da Defesa em Profundidade?",
+      "options": [
+        { "label": "Investir todo o orçamento em apenas um firewall muito caro", "correct": false },
+        { "label": "Usar várias camadas independentes de proteção para reduzir o risco caso uma falhe", "correct": true },
+        { "label": "Esconder o código-fonte do navegador", "correct": false },
+        { "label": "Desativar backups para evitar vazamentos", "correct": false }
+      ],
+      "feedback": "Defesa em profundidade combina múltiplas camadas (firewall, proxy, MFA, segmentação, updates e backup) para resiliência."
+    },
+    {
+      "question": "Qual é a diferença prática entre as ações DROP e REJECT em um firewall?",
+      "options": [
+        { "label": "DROP libera o pacote e REJECT guarda em cache", "correct": false },
+        { "label": "DROP descarta silenciosamente, enquanto REJECT avisa o remetente que o pacote foi recusado", "correct": true },
+        { "label": "DROP funciona só em Wi-Fi e REJECT só em cabo", "correct": false },
+        { "label": "Não existe diferença técnica entre elas", "correct": false }
+      ],
+      "feedback": "DROP não envia resposta ao remetente, reduzindo pistas para varreduras; REJECT retorna um aviso de recusa."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Capítulo 8 aborda firewalls tradicionais, stateful e gateways de aplicação (proxies)."
+      },
+      {
+        "author": "STALLINGS, W.; BROWN, L.",
+        "title": "Segurança de Computadores: Princípios e Práticas",
+        "details": "4ª edição. Pearson, 2018.",
+        "note": "Detalha arquiteturas de firewall, zonas desmilitarizadas e defesa em profundidade."
+      }
+    ],
+    "standards": [
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+        "details": "2009.",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+        "urlLabel": "csrc.nist.gov/pubs/sp/800/41/r1",
+        "note": "Guia técnico de referência sobre filtros de pacotes, stateful inspection, proxies e política default-deny."
+      },
+      {
+        "author": "NIST (National Institute of Standards and Technology).",
+        "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+        "details": "2020.",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "urlLabel": "csrc.nist.gov/pubs/sp/800/53/r5",
+        "note": "Documenta controles de proteção de fronteira (SC-7) e defesa em profundidade."
+      }
+    ],
+    "online": [
+      {
+        "label": "CERT.br — Cartilha de Segurança: Mecanismos de Segurança",
+        "url": "https://cartilha.cert.br/mecanismos/",
+        "note": "Explicação introdutória em português sobre firewall pessoal e camadas de proteção."
+      },
+      {
+        "label": "OWASP — Defense in Depth",
+        "url": "https://owasp.org/",
+        "note": "Organização aberta de segurança de aplicações web e boas práticas em camadas."
+      }
+    ]
+  }
+}
