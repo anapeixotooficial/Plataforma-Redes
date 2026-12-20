@@ -98,78 +98,64 @@ O sinal que chega da rua pelo cabo do provedor fala um "idioma físico" diferent
 ### Como Esses Equipamentos se Conectam
 
 <div class="diagram-container">
-  <h3>Arquitetura Típica de Equipamentos em uma Rede Local</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m02-title svg-m02-desc">
-    <title id="svg-m02-title">Conexão entre Internet, Modem/ONT, Roteador, Switch, Ponto de Acesso e dispositivos</title>
-    <desc id="svg-m02-desc">Diagrama horizontal mostrando o caminho da rede: a Internet chega por fibra ou cabo até o Modem/ONT, que se liga ao Roteador. O Roteador se liga ao Switch (para computadores com cabo via placa de rede NIC) e ao Ponto de Acesso Wi-Fi (para celulares e notebooks sem fio).</desc>
-    <defs>
-      <marker id="arrowhead-m02" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Internet -->
-    <rect x="20" y="95" width="110" height="80" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="75" y="130" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Internet</text>
-    <text x="75" y="150" text-anchor="middle" fill="#1a1a1a" font-size="11">(Provedor ISP)</text>
-
-    <!-- Seta Internet -> Modem/ONT -->
-    <line x1="130" y1="135" x2="180" y2="135" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
-    <text x="155" y="123" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Fibra</text>
-
-    <!-- Modem / ONT -->
-    <rect x="185" y="95" width="120" height="80" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="245" y="128" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Modem / ONT</text>
-    <text x="245" y="148" text-anchor="middle" fill="#ffffff" font-size="11">Converte sinal</text>
-    <text x="245" y="163" text-anchor="middle" fill="#ffffff" font-size="11">da rua</text>
-
-    <!-- Seta Modem -> Roteador -->
-    <line x1="305" y1="135" x2="355" y2="135" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
-    <text x="330" y="123" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">WAN</text>
-
-    <!-- Roteador -->
-    <rect x="360" y="95" width="120" height="80" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="420" y="128" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Roteador</text>
-    <text x="420" y="148" text-anchor="middle" fill="#ffffff" font-size="11">Liga redes</text>
-    <text x="420" y="163" text-anchor="middle" fill="#ffffff" font-size="11">(usa IP)</text>
-
-    <!-- Seta Roteador -> Switch -->
-    <path d="M 480 120 L 535 70" stroke="#1a1a1a" stroke-width="2.5" fill="none" marker-end="url(#arrowhead-m02)"/>
-    <text x="500" y="82" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">LAN</text>
-
-    <!-- Switch -->
-    <rect x="540" y="30" width="115" height="70" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="597" y="60" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Switch</text>
-    <text x="597" y="78" text-anchor="middle" fill="#ffffff" font-size="11">Cabos (MAC)</text>
-
-    <!-- Seta Switch -> PCs -->
-    <line x1="655" y1="65" x2="690" y2="65" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
-
-    <!-- PCs -->
-    <rect x="695" y="30" width="90" height="70" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <text x="740" y="58" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">PCs / Cabo</text>
-    <text x="740" y="76" text-anchor="middle" fill="#1a1a1a" font-size="11">NIC Ethernet</text>
-
-    <!-- Seta Roteador -> AP -->
-    <path d="M 480 150 L 535 195" stroke="#1a1a1a" stroke-width="2.5" fill="none" marker-end="url(#arrowhead-m02)"/>
-    <text x="500" y="192" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">LAN</text>
-
-    <!-- Ponto de Acesso -->
-    <rect x="540" y="160" width="115" height="70" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="597" y="190" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Ponto de Acesso</text>
-    <text x="597" y="208" text-anchor="middle" fill="#ffffff" font-size="11">Sinal Wi-Fi</text>
-
-    <!-- Seta AP -> Celulares -->
-    <line x1="655" y1="195" x2="690" y2="195" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrowhead-m02)"/>
-
-    <!-- Celulares -->
-    <rect x="695" y="160" width="90" height="70" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
-    <text x="740" y="188" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Celulares</text>
-    <text x="740" y="206" text-anchor="middle" fill="#1a1a1a" font-size="11">NIC Wi-Fi</text>
-
-    <!-- Legenda -->
-    <text x="20" y="262" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Legenda:</tspan> Linha contínua = conexão com cabo; linha tracejada = conexão sem fio (Wi-Fi).</text>
-  </svg>
+<h3>Arquitetura Típica de Equipamentos em uma Rede Local</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m02-title svg-m02-desc">
+<title id="svg-m02-title">Conexão entre Internet, Modem/ONT, Roteador, Switch, Ponto de Acesso e dispositivos</title>
+<desc id="svg-m02-desc">Diagrama horizontal mostrando o caminho da rede: a Internet chega por fibra ou cabo até o Modem/ONT, que se liga ao Roteador. O Roteador se liga ao Switch (para computadores com cabo via placa de rede NIC) e ao Ponto de Acesso Wi-Fi (para celulares e notebooks sem fio).</desc>
+<defs>
+<marker id="arrowhead-m02" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Internet -->
+<rect x="20" y="95" width="110" height="80" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="75" y="130" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Internet</text>
+<text x="75" y="150" text-anchor="middle" fill="#1a1a1a" font-size="11">(Provedor ISP)</text>
+<!-- Seta Internet -> Modem/ONT -->
+<line x1="130" y1="135" x2="180" y2="135" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
+<text x="155" y="123" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Fibra</text>
+<!-- Modem / ONT -->
+<rect x="185" y="95" width="120" height="80" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="245" y="128" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Modem / ONT</text>
+<text x="245" y="148" text-anchor="middle" fill="#ffffff" font-size="11">Converte sinal</text>
+<text x="245" y="163" text-anchor="middle" fill="#ffffff" font-size="11">da rua</text>
+<!-- Seta Modem -> Roteador -->
+<line x1="305" y1="135" x2="355" y2="135" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
+<text x="330" y="123" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">WAN</text>
+<!-- Roteador -->
+<rect x="360" y="95" width="120" height="80" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="420" y="128" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Roteador</text>
+<text x="420" y="148" text-anchor="middle" fill="#ffffff" font-size="11">Liga redes</text>
+<text x="420" y="163" text-anchor="middle" fill="#ffffff" font-size="11">(usa IP)</text>
+<!-- Seta Roteador -> Switch -->
+<path d="M 480 120 L 535 70" stroke="#1a1a1a" stroke-width="2.5" fill="none" marker-end="url(#arrowhead-m02)"/>
+<text x="500" y="82" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">LAN</text>
+<!-- Switch -->
+<rect x="540" y="30" width="115" height="70" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="597" y="60" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Switch</text>
+<text x="597" y="78" text-anchor="middle" fill="#ffffff" font-size="11">Cabos (MAC)</text>
+<!-- Seta Switch -> PCs -->
+<line x1="655" y1="65" x2="690" y2="65" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrowhead-m02)"/>
+<!-- PCs -->
+<rect x="695" y="30" width="90" height="70" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<text x="740" y="58" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">PCs / Cabo</text>
+<text x="740" y="76" text-anchor="middle" fill="#1a1a1a" font-size="11">NIC Ethernet</text>
+<!-- Seta Roteador -> AP -->
+<path d="M 480 150 L 535 195" stroke="#1a1a1a" stroke-width="2.5" fill="none" marker-end="url(#arrowhead-m02)"/>
+<text x="500" y="192" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">LAN</text>
+<!-- Ponto de Acesso -->
+<rect x="540" y="160" width="115" height="70" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="597" y="190" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Ponto de Acesso</text>
+<text x="597" y="208" text-anchor="middle" fill="#ffffff" font-size="11">Sinal Wi-Fi</text>
+<!-- Seta AP -> Celulares -->
+<line x1="655" y1="195" x2="690" y2="195" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrowhead-m02)"/>
+<!-- Celulares -->
+<rect x="695" y="160" width="90" height="70" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
+<text x="740" y="188" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Celulares</text>
+<text x="740" y="206" text-anchor="middle" fill="#1a1a1a" font-size="11">NIC Wi-Fi</text>
+<!-- Legenda -->
+<text x="20" y="262" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Legenda:</tspan> Linha contínua = conexão com cabo; linha tracejada = conexão sem fio (Wi-Fi).</text>
+</svg>
 </div>
 
 </section>

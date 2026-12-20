@@ -60,57 +60,49 @@ Cada resposta DNS vem acompanhada de um número em segundos chamado **TTL (Tempo
 ### Diagrama: Fluxo de Cache DNS e TTL
 
 <div class="diagram-container">
-  <h3>Como o Cache Local e o TTL Economizam Consultas na Rede</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m16-title svg-m16-desc">
-    <title id="svg-m16-title">Fluxo de resolução DNS com cache local, TTL e consulta externa</title>
-    <desc id="svg-m16-desc">Diagrama em três blocos horizontais: à esquerda, Seu Dispositivo (Cache Local); no centro, decisão de TTL (Válido vs. Expirado); à direita, Resolvedor Recursivo e Servidor Autoritativo. Quando o TTL ainda é válido (caminho superior sólido), o IP retorna em menos de 1 ms sem sair do PC. Quando o TTL expira (caminho inferior tracejado), a consulta vai ao servidor DNS externo, traz o registro A/AAAA e renova o TTL no cache.</desc>
-    <defs>
-      <marker id="arrowhead-m16-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#003366"/>
-      </marker>
-      <marker id="arrowhead-m16-dark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Dispositivo -->
-    <rect x="20" y="75" width="160" height="110" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="100" y="112" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Seu Dispositivo</text>
-    <text x="100" y="134" text-anchor="middle" fill="#ffffff" font-size="11">Navegador + SO</text>
-    <text x="100" y="156" text-anchor="middle" fill="#ffcc00" font-weight="bold" font-size="11">Cache Local</text>
-
-    <!-- Bloco Decisão TTL -->
-    <rect x="255" y="75" width="175" height="110" rx="8" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="342" y="108" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Está no Cache?</text>
-    <text x="342" y="130" text-anchor="middle" fill="#1a1a1a" font-size="12">TTL &gt; 0 segundos?</text>
-    <text x="342" y="154" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: 300 s restantes)</text>
-
-    <!-- Servidores DNS -->
-    <rect x="555" y="75" width="225" height="110" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="667" y="110" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor DNS Externo</text>
-    <text x="667" y="132" text-anchor="middle" fill="#ffffff" font-size="11">Recursivo → Autoritativo</text>
-    <text x="667" y="154" text-anchor="middle" fill="#ffffff" font-size="11">Registros A / AAAA / MX</text>
-
-    <!-- Seta PC -> Decisão -->
-    <line x1="180" y1="130" x2="247" y2="130" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m16-blue)"/>
-
-    <!-- Caminho SIM (Cache Hit) -->
-    <path d="M 342 75 L 342 35 L 100 35 L 100 67" fill="none" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m16-blue)"/>
-    <rect x="135" y="18" width="190" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
-    <text x="230" y="34" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SIM (Cache): IP em &lt; 1 ms</text>
-
-    <!-- Caminho NÃO (Cache Miss) -->
-    <line x1="430" y1="115" x2="547" y2="115" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead-m16-dark)"/>
-    <text x="488" y="106" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">NÃO / Expirou</text>
-
-    <!-- Retorno Servidor -> Cache -->
-    <path d="M 667 185 L 667 222 L 100 222 L 100 193" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead-m16-dark)"/>
-    <rect x="245" y="208" width="310" height="24" rx="4" fill="#fff9e6" stroke="#1a1a1a" stroke-width="1"/>
-    <text x="400" y="224" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">Devolve IP + novo TTL e salva no Cache Local</text>
-
-    <!-- Legenda -->
-    <text x="400" y="262" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Nota:</tspan> Linha sólida = resposta local imediata; linha tracejada = busca na rede externa.</text>
-  </svg>
+<h3>Como o Cache Local e o TTL Economizam Consultas na Rede</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m16-title svg-m16-desc">
+<title id="svg-m16-title">Fluxo de resolução DNS com cache local, TTL e consulta externa</title>
+<desc id="svg-m16-desc">Diagrama em três blocos horizontais: à esquerda, Seu Dispositivo (Cache Local); no centro, decisão de TTL (Válido vs. Expirado); à direita, Resolvedor Recursivo e Servidor Autoritativo. Quando o TTL ainda é válido (caminho superior sólido), o IP retorna em menos de 1 ms sem sair do PC. Quando o TTL expira (caminho inferior tracejado), a consulta vai ao servidor DNS externo, traz o registro A/AAAA e renova o TTL no cache.</desc>
+<defs>
+<marker id="arrowhead-m16-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#003366"/>
+</marker>
+<marker id="arrowhead-m16-dark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Dispositivo -->
+<rect x="20" y="75" width="160" height="110" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="100" y="112" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Seu Dispositivo</text>
+<text x="100" y="134" text-anchor="middle" fill="#ffffff" font-size="11">Navegador + SO</text>
+<text x="100" y="156" text-anchor="middle" fill="#ffcc00" font-weight="bold" font-size="11">Cache Local</text>
+<!-- Bloco Decisão TTL -->
+<rect x="255" y="75" width="175" height="110" rx="8" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2"/>
+<text x="342" y="108" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Está no Cache?</text>
+<text x="342" y="130" text-anchor="middle" fill="#1a1a1a" font-size="12">TTL &gt; 0 segundos?</text>
+<text x="342" y="154" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: 300 s restantes)</text>
+<!-- Servidores DNS -->
+<rect x="555" y="75" width="225" height="110" rx="8" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="667" y="110" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor DNS Externo</text>
+<text x="667" y="132" text-anchor="middle" fill="#ffffff" font-size="11">Recursivo → Autoritativo</text>
+<text x="667" y="154" text-anchor="middle" fill="#ffffff" font-size="11">Registros A / AAAA / MX</text>
+<!-- Seta PC -> Decisão -->
+<line x1="180" y1="130" x2="247" y2="130" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m16-blue)"/>
+<!-- Caminho SIM (Cache Hit) -->
+<path d="M 342 75 L 342 35 L 100 35 L 100 67" fill="none" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m16-blue)"/>
+<rect x="135" y="18" width="190" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
+<text x="230" y="34" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SIM (Cache): IP em &lt; 1 ms</text>
+<!-- Caminho NÃO (Cache Miss) -->
+<line x1="430" y1="115" x2="547" y2="115" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead-m16-dark)"/>
+<text x="488" y="106" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">NÃO / Expirou</text>
+<!-- Retorno Servidor -> Cache -->
+<path d="M 667 185 L 667 222 L 100 222 L 100 193" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowhead-m16-dark)"/>
+<rect x="245" y="208" width="310" height="24" rx="4" fill="#fff9e6" stroke="#1a1a1a" stroke-width="1"/>
+<text x="400" y="224" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">Devolve IP + novo TTL e salva no Cache Local</text>
+<!-- Legenda -->
+<text x="400" y="262" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Nota:</tspan> Linha sólida = resposta local imediata; linha tracejada = busca na rede externa.</text>
+</svg>
 </div>
 
 </section>

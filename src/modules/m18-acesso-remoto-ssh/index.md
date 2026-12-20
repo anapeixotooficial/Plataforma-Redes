@@ -71,48 +71,41 @@ Mesmo que um invasor capture todos os pacotes na rede Wi-Fi ou no roteador, ele 
 Veja a diferença entre uma conexão aberta via Telnet e uma sessão protegida por SSH com chaves criptográficas:
 
 <div class="diagram-container">
-  <h3>Acesso Remoto: Telnet em Texto Puro vs SSH Criptografado</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m18-title svg-m18-desc">
-    <title id="svg-m18-title">Comparação entre conexão Telnet sem criptografia e conexão SSH criptografada na porta 22</title>
-    <desc id="svg-m18-desc">Diagrama dividido em duas faixas horizontais. Na faixa superior, Cliente envia usuário e senha em texto puro via Telnet porta 23 para o Servidor, e um espião na rede consegue ler a senha. Na faixa inferior, Cliente usa chave privada via túnel SSH porta 22 criptografado até o Servidor com chave pública, e o espião vê apenas dados ilegíveis.</desc>
-    <defs>
-      <marker id="arrow-m18" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Faixa 1: Telnet -->
-    <rect x="20" y="20" width="140" height="75" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="90" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Administrador</text>
-    <text x="90" y="72" text-anchor="middle" fill="#ffffff" font-size="11">Cliente Telnet</text>
-
-    <path d="M 160 57 L 635 57" stroke="#990000" stroke-width="3" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-m18)"/>
-    <rect x="220" y="26" width="355" height="24" fill="#fff0f0" stroke="#990000" stroke-width="1.5" rx="4"/>
-    <text x="397" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">TELNET (Porta 23) — Texto puro: user=admin pass=1234</text>
-    <text x="397" y="78" text-anchor="middle" fill="#990000" font-weight="bold" font-size="11">ALERTA: Espião na rede lê a senha facilmente</text>
-
-    <rect x="640" y="20" width="140" height="75" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="710" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor</text>
-    <text x="710" y="72" text-anchor="middle" fill="#ffffff" font-size="11">Porta 23 (Inseguro)</text>
-
-    <!-- Faixa 2: SSH -->
-    <rect x="20" y="135" width="140" height="85" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="90" y="165" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Administrador</text>
-    <text x="90" y="185" text-anchor="middle" fill="#ffffff" font-size="11">Cliente SSH</text>
-    <text x="90" y="203" text-anchor="middle" fill="#ffffff" font-size="10">Guarda Chave Privada</text>
-
-    <rect x="180" y="150" width="440" height="54" fill="#e6f2ff" stroke="#0066cc" stroke-width="3" rx="22"/>
-    <path d="M 160 177 L 635 177" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrow-m18)"/>
-    <text x="400" y="170" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">TÚNEL SSH CRIPTOGRAFADO (Porta 22)</text>
-    <text x="400" y="194" text-anchor="middle" fill="#1a1a1a" font-size="11">Dados embaralhados: 9fA#82!kQ... (Espião não lê nada)</text>
-
-    <rect x="640" y="135" width="140" height="85" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="710" y="165" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor</text>
-    <text x="710" y="185" text-anchor="middle" fill="#ffffff" font-size="11">Porta 22 (Seguro)</text>
-    <text x="710" y="203" text-anchor="middle" fill="#ffffff" font-size="10">Tem Chave Pública</text>
-
-    <text x="20" y="255" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Regra de ouro:</tspan> Desative o Telnet e use SSH com autenticação por par de chaves sempre que possível.</text>
-  </svg>
+<h3>Acesso Remoto: Telnet em Texto Puro vs SSH Criptografado</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m18-title svg-m18-desc">
+<title id="svg-m18-title">Comparação entre conexão Telnet sem criptografia e conexão SSH criptografada na porta 22</title>
+<desc id="svg-m18-desc">Diagrama dividido em duas faixas horizontais. Na faixa superior, Cliente envia usuário e senha em texto puro via Telnet porta 23 para o Servidor, e um espião na rede consegue ler a senha. Na faixa inferior, Cliente usa chave privada via túnel SSH porta 22 criptografado até o Servidor com chave pública, e o espião vê apenas dados ilegíveis.</desc>
+<defs>
+<marker id="arrow-m18" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Faixa 1: Telnet -->
+<rect x="20" y="20" width="140" height="75" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="90" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Administrador</text>
+<text x="90" y="72" text-anchor="middle" fill="#ffffff" font-size="11">Cliente Telnet</text>
+<path d="M 160 57 L 635 57" stroke="#990000" stroke-width="3" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-m18)"/>
+<rect x="220" y="26" width="355" height="24" fill="#fff0f0" stroke="#990000" stroke-width="1.5" rx="4"/>
+<text x="397" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">TELNET (Porta 23) — Texto puro: user=admin pass=1234</text>
+<text x="397" y="78" text-anchor="middle" fill="#990000" font-weight="bold" font-size="11">ALERTA: Espião na rede lê a senha facilmente</text>
+<rect x="640" y="20" width="140" height="75" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="710" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor</text>
+<text x="710" y="72" text-anchor="middle" fill="#ffffff" font-size="11">Porta 23 (Inseguro)</text>
+<!-- Faixa 2: SSH -->
+<rect x="20" y="135" width="140" height="85" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="90" y="165" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Administrador</text>
+<text x="90" y="185" text-anchor="middle" fill="#ffffff" font-size="11">Cliente SSH</text>
+<text x="90" y="203" text-anchor="middle" fill="#ffffff" font-size="10">Guarda Chave Privada</text>
+<rect x="180" y="150" width="440" height="54" fill="#e6f2ff" stroke="#0066cc" stroke-width="3" rx="22"/>
+<path d="M 160 177 L 635 177" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrow-m18)"/>
+<text x="400" y="170" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">TÚNEL SSH CRIPTOGRAFADO (Porta 22)</text>
+<text x="400" y="194" text-anchor="middle" fill="#1a1a1a" font-size="11">Dados embaralhados: 9fA#82!kQ... (Espião não lê nada)</text>
+<rect x="640" y="135" width="140" height="85" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="710" y="165" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor</text>
+<text x="710" y="185" text-anchor="middle" fill="#ffffff" font-size="11">Porta 22 (Seguro)</text>
+<text x="710" y="203" text-anchor="middle" fill="#ffffff" font-size="10">Tem Chave Pública</text>
+<text x="20" y="255" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Regra de ouro:</tspan> Desative o Telnet e use SSH com autenticação por par de chaves sempre que possível.</text>
+</svg>
 </div>
 
 </section>

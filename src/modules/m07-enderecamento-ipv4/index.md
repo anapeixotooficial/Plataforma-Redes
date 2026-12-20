@@ -41,42 +41,33 @@ Cada octeto é um número inteiro que vai de **0 até 255**. Por que 255? Porque
 - **Exemplo inválido:** `192.168.300.10` (o número 300 não cabe em 8 bits).
 
 <div class="diagram-container">
-  <h3>Anatomia de um Endereço IPv4 (32 bits em 4 Octetos)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m07-title svg-m07-desc">
-    <title id="svg-m07-title">Anatomia de um endereço IPv4 de 32 bits dividido em 4 octetos</title>
-    <desc id="svg-m07-desc">Diagrama mostrando o endereço 192.168.1.25 dividido em quatro caixas azuis escuras representando os quatro octetos de 8 bits cada: 192 (11000000), 168 (10101000), 1 (00000001) e 25 (00011001). Abaixo, uma barra indica o total de 32 bits e a regra de valores de 0 a 255 por octeto.</desc>
-
-    <rect x="30" y="35" width="160" height="105" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="110" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1º Octeto (8 bits)</text>
-    <text x="110" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">192</text>
-    <text x="110" y="124" text-anchor="middle" fill="#ffffff" font-size="13">11000000</text>
-
-    <text x="208" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
-
-    <rect x="225" y="35" width="160" height="105" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="305" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">2º Octeto (8 bits)</text>
-    <text x="305" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">168</text>
-    <text x="305" y="124" text-anchor="middle" fill="#ffffff" font-size="13">10101000</text>
-
-    <text x="403" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
-
-    <rect x="420" y="35" width="160" height="105" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="500" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">3º Octeto (8 bits)</text>
-    <text x="500" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">1</text>
-    <text x="500" y="124" text-anchor="middle" fill="#ffffff" font-size="13">00000001</text>
-
-    <text x="598" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
-
-    <rect x="615" y="35" width="160" height="105" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="695" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">4º Octeto (8 bits)</text>
-    <text x="695" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">25</text>
-    <text x="695" y="124" text-anchor="middle" fill="#ffffff" font-size="13">00011001</text>
-
-    <rect x="30" y="168" width="745" height="44" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="6"/>
-    <text x="402" y="195" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold">Total: 8 + 8 + 8 + 8 = 32 bits (cada octeto aceita números de 0 a 255)</text>
-
-    <text x="402" y="246" text-anchor="middle" fill="#1a1a1a" font-size="13">Legenda: Formato decimal com pontos facilita a leitura; internamente o computador usa apenas zeros e uns.</text>
-  </svg>
+<h3>Anatomia de um Endereço IPv4 (32 bits em 4 Octetos)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m07-title svg-m07-desc">
+<title id="svg-m07-title">Anatomia de um endereço IPv4 de 32 bits dividido em 4 octetos</title>
+<desc id="svg-m07-desc">Diagrama mostrando o endereço 192.168.1.25 dividido em quatro caixas azuis escuras representando os quatro octetos de 8 bits cada: 192 (11000000), 168 (10101000), 1 (00000001) e 25 (00011001). Abaixo, uma barra indica o total de 32 bits e a regra de valores de 0 a 255 por octeto.</desc>
+<rect x="30" y="35" width="160" height="105" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="110" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1º Octeto (8 bits)</text>
+<text x="110" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">192</text>
+<text x="110" y="124" text-anchor="middle" fill="#ffffff" font-size="13">11000000</text>
+<text x="208" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
+<rect x="225" y="35" width="160" height="105" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="305" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">2º Octeto (8 bits)</text>
+<text x="305" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">168</text>
+<text x="305" y="124" text-anchor="middle" fill="#ffffff" font-size="13">10101000</text>
+<text x="403" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
+<rect x="420" y="35" width="160" height="105" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="500" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">3º Octeto (8 bits)</text>
+<text x="500" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">1</text>
+<text x="500" y="124" text-anchor="middle" fill="#ffffff" font-size="13">00000001</text>
+<text x="598" y="98" text-anchor="middle" fill="#1a1a1a" font-size="30" font-weight="bold">.</text>
+<rect x="615" y="35" width="160" height="105" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="695" y="62" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">4º Octeto (8 bits)</text>
+<text x="695" y="96" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">25</text>
+<text x="695" y="124" text-anchor="middle" fill="#ffffff" font-size="13">00011001</text>
+<rect x="30" y="168" width="745" height="44" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="6"/>
+<text x="402" y="195" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold">Total: 8 + 8 + 8 + 8 = 32 bits (cada octeto aceita números de 0 a 255)</text>
+<text x="402" y="246" text-anchor="middle" fill="#1a1a1a" font-size="13">Legenda: Formato decimal com pontos facilita a leitura; internamente o computador usa apenas zeros e uns.</text>
+</svg>
 </div>
 
 </section>

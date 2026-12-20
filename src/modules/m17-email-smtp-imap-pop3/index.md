@@ -88,56 +88,46 @@ O **POP3** foi criado em uma época de Internet discada e pouco espaço no servi
 Veja como o SMTP envia a mensagem entre servidores e como o IMAP ou POP3 entregam o conteúdo para o leitor final:
 
 <div class="diagram-container">
-  <h3>Caminho de um E-mail: do Envio (SMTP) à Leitura (IMAP/POP3)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m17-title svg-m17-desc">
-    <title id="svg-m17-title">Fluxo completo de envio e leitura de e-mail com SMTP, DNS MX, IMAP e POP3</title>
-    <desc id="svg-m17-desc">Diagrama em quatro blocos da esquerda para a direita: Remetente envia via SMTP porta 587 para o Servidor SMTP de origem; este consulta o DNS MX no topo e transfere via SMTP porta 25 para o Servidor de E-mail de destino; por fim, o Destinatário lê a mensagem usando IMAP porta 993 ou POP3 porta 995.</desc>
-    <defs>
-      <marker id="arrow-m17" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <rect x="20" y="105" width="135" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="87" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Remetente</text>
-    <text x="87" y="162" text-anchor="middle" fill="#ffffff" font-size="11">App / Webmail</text>
-    <text x="87" y="180" text-anchor="middle" fill="#ffffff" font-size="11">(MUA)</text>
-
-    <path d="M 155 150 L 218 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
-    <text x="186" y="135" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SMTP</text>
-    <text x="186" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">Porta 587</text>
-
-    <rect x="220" y="105" width="150" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="295" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor Origem</text>
-    <text x="295" y="162" text-anchor="middle" fill="#ffffff" font-size="11">SMTP (MTA)</text>
-    <text x="295" y="180" text-anchor="middle" fill="#ffffff" font-size="11">Envia e assina DKIM</text>
-
-    <rect x="330" y="18" width="145" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="402" y="40" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">DNS (Registro MX)</text>
-    <text x="402" y="58" text-anchor="middle" fill="#1a1a1a" font-size="11">Qual servidor recebe?</text>
-
-    <path d="M 315 105 L 365 72" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrow-m17)"/>
-
-    <path d="M 370 150 L 448 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
-    <text x="409" y="135" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SMTP</text>
-    <text x="409" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">Porta 25</text>
-
-    <rect x="450" y="105" width="150" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="525" y="140" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor Destino</text>
-    <text x="525" y="160" text-anchor="middle" fill="#ffffff" font-size="11">Checa SPF/DKIM</text>
-    <text x="525" y="178" text-anchor="middle" fill="#ffffff" font-size="11">Guarda na Caixa</text>
-
-    <path d="M 600 150 L 663 150" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
-    <text x="631" y="132" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">IMAP 993</text>
-    <text x="631" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">ou POP3 995</text>
-
-    <rect x="665" y="105" width="115" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="722" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Destinatário</text>
-    <text x="722" y="162" text-anchor="middle" fill="#ffffff" font-size="11">Celular / PC</text>
-    <text x="722" y="180" text-anchor="middle" fill="#ffffff" font-size="11">Leitura</text>
-
-    <text x="20" y="245" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Resumo:</tspan> SMTP envia mensagens entre cliente e servidores; IMAP ou POP3 apenas buscam a mensagem para leitura.</text>
-  </svg>
+<h3>Caminho de um E-mail: do Envio (SMTP) à Leitura (IMAP/POP3)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m17-title svg-m17-desc">
+<title id="svg-m17-title">Fluxo completo de envio e leitura de e-mail com SMTP, DNS MX, IMAP e POP3</title>
+<desc id="svg-m17-desc">Diagrama em quatro blocos da esquerda para a direita: Remetente envia via SMTP porta 587 para o Servidor SMTP de origem; este consulta o DNS MX no topo e transfere via SMTP porta 25 para o Servidor de E-mail de destino; por fim, o Destinatário lê a mensagem usando IMAP porta 993 ou POP3 porta 995.</desc>
+<defs>
+<marker id="arrow-m17" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<rect x="20" y="105" width="135" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="87" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Remetente</text>
+<text x="87" y="162" text-anchor="middle" fill="#ffffff" font-size="11">App / Webmail</text>
+<text x="87" y="180" text-anchor="middle" fill="#ffffff" font-size="11">(MUA)</text>
+<path d="M 155 150 L 218 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
+<text x="186" y="135" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SMTP</text>
+<text x="186" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">Porta 587</text>
+<rect x="220" y="105" width="150" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="295" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor Origem</text>
+<text x="295" y="162" text-anchor="middle" fill="#ffffff" font-size="11">SMTP (MTA)</text>
+<text x="295" y="180" text-anchor="middle" fill="#ffffff" font-size="11">Envia e assina DKIM</text>
+<rect x="330" y="18" width="145" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="402" y="40" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">DNS (Registro MX)</text>
+<text x="402" y="58" text-anchor="middle" fill="#1a1a1a" font-size="11">Qual servidor recebe?</text>
+<path d="M 315 105 L 365 72" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrow-m17)"/>
+<path d="M 370 150 L 448 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
+<text x="409" y="135" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">SMTP</text>
+<text x="409" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">Porta 25</text>
+<rect x="450" y="105" width="150" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="525" y="140" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor Destino</text>
+<text x="525" y="160" text-anchor="middle" fill="#ffffff" font-size="11">Checa SPF/DKIM</text>
+<text x="525" y="178" text-anchor="middle" fill="#ffffff" font-size="11">Guarda na Caixa</text>
+<path d="M 600 150 L 663 150" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrow-m17)"/>
+<text x="631" y="132" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">IMAP 993</text>
+<text x="631" y="170" text-anchor="middle" fill="#1a1a1a" font-size="10">ou POP3 995</text>
+<rect x="665" y="105" width="115" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="722" y="142" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Destinatário</text>
+<text x="722" y="162" text-anchor="middle" fill="#ffffff" font-size="11">Celular / PC</text>
+<text x="722" y="180" text-anchor="middle" fill="#ffffff" font-size="11">Leitura</text>
+<text x="20" y="245" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Resumo:</tspan> SMTP envia mensagens entre cliente e servidores; IMAP ou POP3 apenas buscam a mensagem para leitura.</text>
+</svg>
 </div>
 
 ### Por que o E-mail Não É Instantâneo em Todos os Casos?

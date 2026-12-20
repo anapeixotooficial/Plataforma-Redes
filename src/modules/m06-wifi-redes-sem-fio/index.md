@@ -77,59 +77,48 @@ Pense nas bandas como **estradas**:
 ### Comparação Visual das Bandas Wi-Fi
 
 <div class="diagram-container">
-  <h3>Alcance vs. Velocidade nas Bandas 2,4 GHz, 5 GHz e 6 GHz</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m06-title svg-m06-desc">
-    <title id="svg-m06-title">Comparação de alcance, velocidade e congestionamento entre as bandas Wi-Fi de 2,4 GHz, 5 GHz e 6 GHz</title>
-    <desc id="svg-m06-desc">Diagrama de barras horizontais comparando as três bandas de Wi-Fi. Em 2,4 GHz: alcance Alto, velocidade Menor e congestionamento Alto. Em 5 GHz: alcance Médio, velocidade Alta e congestionamento Médio. Em 6 GHz: alcance Curto, velocidade Muito Alta e congestionamento Muito Baixo.</desc>
-
-    <!-- Cabeçalho -->
-    <text x="400" y="26" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Comparação das Bandas de Frequência Wi-Fi</text>
-
-    <!-- Linha 1: 2.4 GHz -->
-    <rect x="20" y="45" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <rect x="20" y="45" width="120" height="62" rx="8" fill="#003366"/>
-    <text x="80" y="72" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">2,4 GHz</text>
-    <text x="80" y="92" text-anchor="middle" fill="#ffffff" font-size="11">Mais alcance</text>
-
-    <text x="160" y="68" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
-    <rect x="235" y="55" width="210" height="16" rx="3" fill="#003366"/>
-    <text x="455" y="68" fill="#1a1a1a" font-size="12" font-weight="bold">Alto (atravessa paredes)</text>
-
-    <text x="160" y="94" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
-    <rect x="235" y="81" width="75" height="16" rx="3" fill="#0066cc"/>
-    <text x="320" y="94" fill="#1a1a1a" font-size="12">Menor | Congestionamento: Alto</text>
-
-    <!-- Linha 2: 5 GHz -->
-    <rect x="20" y="118" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
-    <rect x="20" y="118" width="120" height="62" rx="8" fill="#0066cc"/>
-    <text x="80" y="145" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">5 GHz</text>
-    <text x="80" y="165" text-anchor="middle" fill="#ffffff" font-size="11">Equilíbrio</text>
-
-    <text x="160" y="141" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
-    <rect x="235" y="128" width="140" height="16" rx="3" fill="#003366"/>
-    <text x="385" y="141" fill="#1a1a1a" font-size="12" font-weight="bold">Médio</text>
-
-    <text x="160" y="167" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
-    <rect x="235" y="154" width="155" height="16" rx="3" fill="#0066cc"/>
-    <text x="400" y="167" fill="#1a1a1a" font-size="12">Alta | Congestionamento: Médio</text>
-
-    <!-- Linha 3: 6 GHz -->
-    <rect x="20" y="191" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <rect x="20" y="191" width="120" height="62" rx="8" fill="#003366"/>
-    <text x="80" y="218" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">6 GHz</text>
-    <text x="80" y="238" text-anchor="middle" fill="#ffffff" font-size="11">Wi-Fi 6E / 7</text>
-
-    <text x="160" y="214" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
-    <rect x="235" y="201" width="80" height="16" rx="3" fill="#003366"/>
-    <text x="325" y="214" fill="#1a1a1a" font-size="12" font-weight="bold">Curto (mesmo ambiente)</text>
-
-    <text x="160" y="240" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
-    <rect x="235" y="227" width="215" height="16" rx="3" fill="#0066cc"/>
-    <text x="460" y="240" fill="#1a1a1a" font-size="12">Muito Alta | Congestionamento: Baixo</text>
-
-    <!-- Legenda -->
-    <text x="20" y="272" fill="#1a1a1a" font-size="11"><tspan font-weight="bold">Legenda:</tspan> Barra azul-marinho = Alcance; barra azul-médio = Velocidade. Todos os níveis possuem rótulos textuais explícitos.</text>
-  </svg>
+<h3>Alcance vs. Velocidade nas Bandas 2,4 GHz, 5 GHz e 6 GHz</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m06-title svg-m06-desc">
+<title id="svg-m06-title">Comparação de alcance, velocidade e congestionamento entre as bandas Wi-Fi de 2,4 GHz, 5 GHz e 6 GHz</title>
+<desc id="svg-m06-desc">Diagrama de barras horizontais comparando as três bandas de Wi-Fi. Em 2,4 GHz: alcance Alto, velocidade Menor e congestionamento Alto. Em 5 GHz: alcance Médio, velocidade Alta e congestionamento Médio. Em 6 GHz: alcance Curto, velocidade Muito Alta e congestionamento Muito Baixo.</desc>
+<!-- Cabeçalho -->
+<text x="400" y="26" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Comparação das Bandas de Frequência Wi-Fi</text>
+<!-- Linha 1: 2.4 GHz -->
+<rect x="20" y="45" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<rect x="20" y="45" width="120" height="62" rx="8" fill="#003366"/>
+<text x="80" y="72" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">2,4 GHz</text>
+<text x="80" y="92" text-anchor="middle" fill="#ffffff" font-size="11">Mais alcance</text>
+<text x="160" y="68" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
+<rect x="235" y="55" width="210" height="16" rx="3" fill="#003366"/>
+<text x="455" y="68" fill="#1a1a1a" font-size="12" font-weight="bold">Alto (atravessa paredes)</text>
+<text x="160" y="94" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
+<rect x="235" y="81" width="75" height="16" rx="3" fill="#0066cc"/>
+<text x="320" y="94" fill="#1a1a1a" font-size="12">Menor | Congestionamento: Alto</text>
+<!-- Linha 2: 5 GHz -->
+<rect x="20" y="118" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
+<rect x="20" y="118" width="120" height="62" rx="8" fill="#0066cc"/>
+<text x="80" y="145" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">5 GHz</text>
+<text x="80" y="165" text-anchor="middle" fill="#ffffff" font-size="11">Equilíbrio</text>
+<text x="160" y="141" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
+<rect x="235" y="128" width="140" height="16" rx="3" fill="#003366"/>
+<text x="385" y="141" fill="#1a1a1a" font-size="12" font-weight="bold">Médio</text>
+<text x="160" y="167" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
+<rect x="235" y="154" width="155" height="16" rx="3" fill="#0066cc"/>
+<text x="400" y="167" fill="#1a1a1a" font-size="12">Alta | Congestionamento: Médio</text>
+<!-- Linha 3: 6 GHz -->
+<rect x="20" y="191" width="760" height="62" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<rect x="20" y="191" width="120" height="62" rx="8" fill="#003366"/>
+<text x="80" y="218" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">6 GHz</text>
+<text x="80" y="238" text-anchor="middle" fill="#ffffff" font-size="11">Wi-Fi 6E / 7</text>
+<text x="160" y="214" fill="#1a1a1a" font-size="12" font-weight="bold">Alcance:</text>
+<rect x="235" y="201" width="80" height="16" rx="3" fill="#003366"/>
+<text x="325" y="214" fill="#1a1a1a" font-size="12" font-weight="bold">Curto (mesmo ambiente)</text>
+<text x="160" y="240" fill="#1a1a1a" font-size="12" font-weight="bold">Velocidade:</text>
+<rect x="235" y="227" width="215" height="16" rx="3" fill="#0066cc"/>
+<text x="460" y="240" fill="#1a1a1a" font-size="12">Muito Alta | Congestionamento: Baixo</text>
+<!-- Legenda -->
+<text x="20" y="272" fill="#1a1a1a" font-size="11"><tspan font-weight="bold">Legenda:</tspan> Barra azul-marinho = Alcance; barra azul-médio = Velocidade. Todos os níveis possuem rótulos textuais explícitos.</text>
+</svg>
 </div>
 
 </section>

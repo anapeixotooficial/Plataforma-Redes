@@ -87,41 +87,34 @@ Antes de enviar sua senha ou mensagem, o navegador e o servidor fazem um "aperto
 4. **Tráfego Criptografado:** A partir daí, todas as páginas, senhas e formulários viajam cifrados e verificados com integridade.
 
 <div class="diagram-container">
-  <h3>Aperto de Mão (Handshake) Simplificado do TLS 1.3</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m23-title svg-m23-desc">
-    <title id="svg-m23-title">Fluxo simplificado do handshake TLS 1.3 entre navegador e servidor</title>
-    <desc id="svg-m23-desc">Diagrama de sequência com Navegador à esquerda e Servidor HTTPS à direita. Passo 1: Navegador envia ClientHello e dados de chave. Passo 2: Servidor responde com ServerHello, Certificado Digital e assinatura. Passo 3: Ambos calculam a mesma chave simétrica temporária e iniciam a troca de dados HTTPS criptografados.</desc>
-    <defs>
-      <marker id="arrow-m23" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <rect x="30" y="20" width="160" height="50" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="110" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Navegador</text>
-    <text x="110" y="60" text-anchor="middle" fill="#ffffff" font-size="11">(Cliente)</text>
-
-    <rect x="610" y="20" width="160" height="50" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="690" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Servidor Web</text>
-    <text x="690" y="60" text-anchor="middle" fill="#ffffff" font-size="11">(HTTPS / TLS 1.3)</text>
-
-    <line x1="110" y1="70" x2="110" y2="245" stroke="#003366" stroke-width="3" stroke-dasharray="6,4"/>
-    <line x1="690" y1="70" x2="690" y2="245" stroke="#003366" stroke-width="3" stroke-dasharray="6,4"/>
-
-    <line x1="120" y1="108" x2="678" y2="108" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m23)"/>
-    <rect x="215" y="84" width="370" height="22" fill="#e6f0fa" stroke="#0066cc" stroke-width="1" rx="4"/>
-    <text x="400" y="99" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">1. ClientHello + parte da chave temporária</text>
-
-    <line x1="680" y1="162" x2="122" y2="162" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m23)"/>
-    <rect x="175" y="136" width="450" height="22" fill="#fff4cc" stroke="#1a1a1a" stroke-width="1" rx="4"/>
-    <text x="400" y="151" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">2. ServerHello + Certificado Digital + Assinatura</text>
-
-    <rect x="195" y="185" width="410" height="44" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="400" y="204" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">3. Túnel Criptografado Ativo (Chave Simétrica)</text>
-    <text x="400" y="221" text-anchor="middle" fill="#ffffff" font-size="11">Dados HTTP viajam protegidos com sigilo e integridade</text>
-
-    <text x="400" y="266" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sigilo futuro (PFS):</tspan> No TLS 1.3, cada sessão usa chaves temporárias descartadas ao encerrar a conexão.</text>
-  </svg>
+<h3>Aperto de Mão (Handshake) Simplificado do TLS 1.3</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m23-title svg-m23-desc">
+<title id="svg-m23-title">Fluxo simplificado do handshake TLS 1.3 entre navegador e servidor</title>
+<desc id="svg-m23-desc">Diagrama de sequência com Navegador à esquerda e Servidor HTTPS à direita. Passo 1: Navegador envia ClientHello e dados de chave. Passo 2: Servidor responde com ServerHello, Certificado Digital e assinatura. Passo 3: Ambos calculam a mesma chave simétrica temporária e iniciam a troca de dados HTTPS criptografados.</desc>
+<defs>
+<marker id="arrow-m23" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<rect x="30" y="20" width="160" height="50" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="110" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Navegador</text>
+<text x="110" y="60" text-anchor="middle" fill="#ffffff" font-size="11">(Cliente)</text>
+<rect x="610" y="20" width="160" height="50" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="690" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Servidor Web</text>
+<text x="690" y="60" text-anchor="middle" fill="#ffffff" font-size="11">(HTTPS / TLS 1.3)</text>
+<line x1="110" y1="70" x2="110" y2="245" stroke="#003366" stroke-width="3" stroke-dasharray="6,4"/>
+<line x1="690" y1="70" x2="690" y2="245" stroke="#003366" stroke-width="3" stroke-dasharray="6,4"/>
+<line x1="120" y1="108" x2="678" y2="108" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m23)"/>
+<rect x="215" y="84" width="370" height="22" fill="#e6f0fa" stroke="#0066cc" stroke-width="1" rx="4"/>
+<text x="400" y="99" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">1. ClientHello + parte da chave temporária</text>
+<line x1="680" y1="162" x2="122" y2="162" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m23)"/>
+<rect x="175" y="136" width="450" height="22" fill="#fff4cc" stroke="#1a1a1a" stroke-width="1" rx="4"/>
+<text x="400" y="151" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">2. ServerHello + Certificado Digital + Assinatura</text>
+<rect x="195" y="185" width="410" height="44" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="400" y="204" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">3. Túnel Criptografado Ativo (Chave Simétrica)</text>
+<text x="400" y="221" text-anchor="middle" fill="#ffffff" font-size="11">Dados HTTP viajam protegidos com sigilo e integridade</text>
+<text x="400" y="266" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sigilo futuro (PFS):</tspan> No TLS 1.3, cada sessão usa chaves temporárias descartadas ao encerrar a conexão.</text>
+</svg>
 </div>
 
 ### Por que o TLS 1.3 é Mais Seguro que Versões Antigas?

@@ -59,60 +59,50 @@ Uma arquitetura SDN clássica organiza a rede em três camadas claras, conectada
 3. **Plano de Dados / Infraestrutura (Base):** switches físicos ou virtuais que apenas executam as regras recebidas do controlador por meio de **APIs Southbound** (como **OpenFlow**, NETCONF ou P4Runtime).
 
 <div class="diagram-container">
-  <h3>Arquitetura SDN: Separação entre Plano de Controle e Plano de Dados</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m21-title svg-m21-desc">
-    <title id="svg-m21-title">Arquitetura em três camadas de uma Rede Definida por Software (SDN) com controlador centralizado e OpenFlow</title>
-    <desc id="svg-m21-desc">Diagrama vertical em três camadas. No topo, Plano de Aplicações com Firewall, Balanceador e Monitoramento conectados por API Northbound REST ao centro. No meio, Controlador SDN Centralizado (Plano de Controle) com visão global da rede. Abaixo, setas rotuladas API Southbound OpenFlow enviam tabelas de fluxo para três switches no Plano de Dados (Switch 1, Switch 2 e Switch 3), que encaminham pacotes entre si.</desc>
-    <defs>
-      <marker id="arrow-m21" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Camada 1: Aplicações -->
-    <rect x="40" y="14" width="720" height="52" fill="#e6f2ff" stroke="#0066cc" stroke-width="2" rx="6"/>
-    <text x="55" y="34" fill="#1a1a1a" font-weight="bold" font-size="12">PLANO DE APLICAÇÕES</text>
-    <rect x="235" y="22" width="145" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="307" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Políticas de Firewall</text>
-    <rect x="400" y="22" width="160" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="480" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Balanceamento de Carga</text>
-    <rect x="580" y="22" width="160" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="660" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Monitoramento / QoS</text>
-
-    <!-- Northbound -->
-    <line x1="400" y1="66" x2="400" y2="96" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
-    <text x="415" y="85" fill="#1a1a1a" font-weight="bold" font-size="11">API Northbound (REST / Políticas)</text>
-
-    <!-- Camada 2: Controlador SDN -->
-    <rect x="140" y="98" width="520" height="56" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="400" y="122" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">CONTROLADOR SDN CENTRALIZADO (Plano de Controle)</text>
-    <text x="400" y="142" text-anchor="middle" fill="#ffffff" font-size="11">Visão global da rede • Calcula rotas • Envia tabelas de fluxo</text>
-
-    <!-- Southbound -->
-    <line x1="250" y1="154" x2="170" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
-    <line x1="400" y1="154" x2="400" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
-    <line x1="550" y1="154" x2="630" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
-    <rect x="295" y="160" width="210" height="22" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="400" y="175" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">API Southbound (OpenFlow)</text>
-
-    <!-- Camada 3: Plano de Dados -->
-    <rect x="40" y="194" width="720" height="58" fill="#f5f5f5" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="55" y="212" fill="#1a1a1a" font-weight="bold" font-size="11">PLANO DE DADOS</text>
-
-    <rect x="115" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="180" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 1 (Fluxos)</text>
-
-    <rect x="335" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="400" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 2 (Fluxos)</text>
-
-    <rect x="555" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
-    <text x="620" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 3 (Fluxos)</text>
-
-    <line x1="245" y1="226" x2="335" y2="226" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="465" y1="226" x2="555" y2="226" stroke="#1a1a1a" stroke-width="2"/>
-
-    <text x="40" y="270" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Resumo:</tspan> O controlador decide as regras centralmente; os switches apenas encaminham pacotes em alta velocidade.</text>
-  </svg>
+<h3>Arquitetura SDN: Separação entre Plano de Controle e Plano de Dados</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m21-title svg-m21-desc">
+<title id="svg-m21-title">Arquitetura em três camadas de uma Rede Definida por Software (SDN) com controlador centralizado e OpenFlow</title>
+<desc id="svg-m21-desc">Diagrama vertical em três camadas. No topo, Plano de Aplicações com Firewall, Balanceador e Monitoramento conectados por API Northbound REST ao centro. No meio, Controlador SDN Centralizado (Plano de Controle) com visão global da rede. Abaixo, setas rotuladas API Southbound OpenFlow enviam tabelas de fluxo para três switches no Plano de Dados (Switch 1, Switch 2 e Switch 3), que encaminham pacotes entre si.</desc>
+<defs>
+<marker id="arrow-m21" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Camada 1: Aplicações -->
+<rect x="40" y="14" width="720" height="52" fill="#e6f2ff" stroke="#0066cc" stroke-width="2" rx="6"/>
+<text x="55" y="34" fill="#1a1a1a" font-weight="bold" font-size="12">PLANO DE APLICAÇÕES</text>
+<rect x="235" y="22" width="145" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="307" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Políticas de Firewall</text>
+<rect x="400" y="22" width="160" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="480" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Balanceamento de Carga</text>
+<rect x="580" y="22" width="160" height="34" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="660" y="43" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Monitoramento / QoS</text>
+<!-- Northbound -->
+<line x1="400" y1="66" x2="400" y2="96" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
+<text x="415" y="85" fill="#1a1a1a" font-weight="bold" font-size="11">API Northbound (REST / Políticas)</text>
+<!-- Camada 2: Controlador SDN -->
+<rect x="140" y="98" width="520" height="56" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="400" y="122" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">CONTROLADOR SDN CENTRALIZADO (Plano de Controle)</text>
+<text x="400" y="142" text-anchor="middle" fill="#ffffff" font-size="11">Visão global da rede • Calcula rotas • Envia tabelas de fluxo</text>
+<!-- Southbound -->
+<line x1="250" y1="154" x2="170" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
+<line x1="400" y1="154" x2="400" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
+<line x1="550" y1="154" x2="630" y2="192" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m21)"/>
+<rect x="295" y="160" width="210" height="22" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="400" y="175" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">API Southbound (OpenFlow)</text>
+<!-- Camada 3: Plano de Dados -->
+<rect x="40" y="194" width="720" height="58" fill="#f5f5f5" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="55" y="212" fill="#1a1a1a" font-weight="bold" font-size="11">PLANO DE DADOS</text>
+<rect x="115" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="180" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 1 (Fluxos)</text>
+<rect x="335" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="400" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 2 (Fluxos)</text>
+<rect x="555" y="208" width="130" height="36" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="4"/>
+<text x="620" y="230" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="11">Switch 3 (Fluxos)</text>
+<line x1="245" y1="226" x2="335" y2="226" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="465" y1="226" x2="555" y2="226" stroke="#1a1a1a" stroke-width="2"/>
+<text x="40" y="270" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Resumo:</tspan> O controlador decide as regras centralmente; os switches apenas encaminham pacotes em alta velocidade.</text>
+</svg>
 </div>
 
 </section>

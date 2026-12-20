@@ -114,59 +114,50 @@ Imagine uma pequena padaria com um único atendente. Se uma pessoa faz 50 pergun
 ### Fluxo Visual de um Ataque DDoS
 
 <div class="diagram-container">
-  <h3>Comparação: Acesso Normal vs. Ataque DDoS via Botnet</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m27-title svg-m27-desc">
-    <title id="svg-m27-title">Diagrama de um ataque DDoS com botnet sobrecarregando um servidor</title>
-    <desc id="svg-m27-desc">À esquerda, um Atacante comanda uma Botnet composta por três dispositivos infectados (Bot 1, Bot 2 e Bot 3). Todos os bots enviam grande volume de requisições simultâneas ao Servidor Alvo à direita, deixando-o sobrecarregado. Na parte inferior, um Usuário Legítimo tenta acessar o mesmo servidor e recebe erro de serviço indisponível.</desc>
-    <defs>
-      <marker id="arrow-m27-dark" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-      <marker id="arrow-m27-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#003366"/>
-      </marker>
-    </defs>
-
-    <!-- Atacante -->
-    <rect x="20" y="75" width="130" height="70" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="85" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Atacante</text>
-    <text x="85" y="125" text-anchor="middle" fill="#ffffff" font-size="11">Comando central</text>
-
-    <!-- Setas Atacante -> Bots -->
-    <path d="M 150 95 L 235 45" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
-    <path d="M 150 110 L 235 110" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
-    <path d="M 150 125 L 235 175" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
-
-    <!-- Botnet -->
-    <rect x="240" y="20" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="320" y="47" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 1 (PC infectado)</text>
-
-    <rect x="240" y="88" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="320" y="115" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 2 (Câmera IoT)</text>
-
-    <rect x="240" y="155" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="320" y="182" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 3 (Roteador)</text>
-
-    <!-- Setas Bots -> Servidor -->
-    <path d="M 400 42 L 575 95" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
-    <path d="M 400 110 L 575 110" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
-    <path d="M 400 177 L 575 125" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
-    <text x="488" y="82" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Milhares de</text>
-    <text x="488" y="98" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">requisições falsas</text>
-
-    <!-- Servidor Alvo -->
-    <rect x="580" y="65" width="195" height="95" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="677" y="98" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">Servidor Alvo</text>
-    <text x="677" y="120" text-anchor="middle" fill="#ffffff" font-size="12">SOBRECARREGADO</text>
-    <text x="677" y="140" text-anchor="middle" fill="#ffffff" font-size="11">(Fora do ar / Lento)</text>
-
-    <!-- Usuário Legítimo -->
-    <rect x="240" y="218" width="160" height="44" rx="6" fill="#ffffff" stroke="#003366" stroke-width="2"/>
-    <text x="320" y="245" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Usuário Legítimo</text>
-
-    <path d="M 400 240 L 677 240 L 677 165" stroke="#003366" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-m27-blue)"/>
-    <text x="535" y="232" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Acesso bloqueado (Erro 503)</text>
-  </svg>
+<h3>Comparação: Acesso Normal vs. Ataque DDoS via Botnet</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m27-title svg-m27-desc">
+<title id="svg-m27-title">Diagrama de um ataque DDoS com botnet sobrecarregando um servidor</title>
+<desc id="svg-m27-desc">À esquerda, um Atacante comanda uma Botnet composta por três dispositivos infectados (Bot 1, Bot 2 e Bot 3). Todos os bots enviam grande volume de requisições simultâneas ao Servidor Alvo à direita, deixando-o sobrecarregado. Na parte inferior, um Usuário Legítimo tenta acessar o mesmo servidor e recebe erro de serviço indisponível.</desc>
+<defs>
+<marker id="arrow-m27-dark" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+<marker id="arrow-m27-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#003366"/>
+</marker>
+</defs>
+<!-- Atacante -->
+<rect x="20" y="75" width="130" height="70" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="85" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Atacante</text>
+<text x="85" y="125" text-anchor="middle" fill="#ffffff" font-size="11">Comando central</text>
+<!-- Setas Atacante -> Bots -->
+<path d="M 150 95 L 235 45" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<path d="M 150 110 L 235 110" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<path d="M 150 125 L 235 175" stroke="#1a1a1a" stroke-width="2" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<!-- Botnet -->
+<rect x="240" y="20" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="320" y="47" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 1 (PC infectado)</text>
+<rect x="240" y="88" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="320" y="115" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 2 (Câmera IoT)</text>
+<rect x="240" y="155" width="160" height="45" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="320" y="182" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Bot 3 (Roteador)</text>
+<!-- Setas Bots -> Servidor -->
+<path d="M 400 42 L 575 95" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<path d="M 400 110 L 575 110" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<path d="M 400 177 L 575 125" stroke="#1a1a1a" stroke-width="3" fill="none" marker-end="url(#arrow-m27-dark)"/>
+<text x="488" y="82" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Milhares de</text>
+<text x="488" y="98" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">requisições falsas</text>
+<!-- Servidor Alvo -->
+<rect x="580" y="65" width="195" height="95" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="677" y="98" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="15">Servidor Alvo</text>
+<text x="677" y="120" text-anchor="middle" fill="#ffffff" font-size="12">SOBRECARREGADO</text>
+<text x="677" y="140" text-anchor="middle" fill="#ffffff" font-size="11">(Fora do ar / Lento)</text>
+<!-- Usuário Legítimo -->
+<rect x="240" y="218" width="160" height="44" rx="6" fill="#ffffff" stroke="#003366" stroke-width="2"/>
+<text x="320" y="245" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Usuário Legítimo</text>
+<path d="M 400 240 L 677 240 L 677 165" stroke="#003366" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-m27-blue)"/>
+<text x="535" y="232" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Acesso bloqueado (Erro 503)</text>
+</svg>
 </div>
 
 ### Como os Serviços se Defendem de DDoS?

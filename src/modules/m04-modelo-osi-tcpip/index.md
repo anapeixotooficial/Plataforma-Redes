@@ -84,60 +84,49 @@ O modelo **TCP/IP** agrupa algumas funções do OSI para ficar mais direto e pr�
 ### Mapa Visual Comparativo
 
 <div class="diagram-container">
-  <h3>Correspondência entre o Modelo OSI e o Modelo TCP/IP</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m04-title svg-m04-desc">
-    <title id="svg-m04-title">Comparação lado a lado entre as 7 camadas do Modelo OSI e as 4 camadas do Modelo TCP/IP</title>
-    <desc id="svg-m04-desc">Diagrama em duas colunas: à esquerda, as 7 camadas do modelo OSI (7 Aplicação, 6 Apresentação, 5 Sessão, 4 Transporte, 3 Rede, 2 Enlace, 1 Física); à direita, as 4 camadas equivalentes do TCP/IP (Aplicação agrupando 7 a 5, Transporte equivalente à 4, Internet equivalente à 3, e Acesso à Rede agrupando 2 e 1), com protocolos de exemplo.</desc>
-
-    <!-- Títulos das colunas -->
-    <text x="195" y="22" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Modelo OSI (7 Camadas)</text>
-    <text x="595" y="22" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Modelo TCP/IP (4 Camadas)</text>
-
-    <!-- OSI 7, 6, 5 -->
-    <rect x="40" y="34" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="195" y="53" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">7. Aplicação (HTTP, DNS, SMTP)</text>
-
-    <rect x="40" y="65" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="195" y="84" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">6. Apresentação (Formato, Criptografia)</text>
-
-    <rect x="40" y="96" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="195" y="115" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">5. Sessão (Controle de Diálogo)</text>
-
-    <!-- TCP/IP Aplicação -->
-    <line x1="350" y1="79" x2="435" y2="79" stroke="#1a1a1a" stroke-width="2"/>
-    <rect x="440" y="34" width="310" height="90" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="595" y="72" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">4. Aplicação</text>
-    <text x="595" y="94" text-anchor="middle" fill="#ffffff" font-size="12">HTTP, HTTPS, DNS, SSH, SMTP</text>
-
-    <!-- OSI 4 <-> TCP/IP Transporte -->
-    <rect x="40" y="131" width="310" height="30" rx="4" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
-    <text x="195" y="151" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">4. Transporte (TCP, UDP)</text>
-    <line x1="350" y1="146" x2="435" y2="146" stroke="#1a1a1a" stroke-width="2"/>
-    <rect x="440" y="131" width="310" height="30" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
-    <text x="595" y="151" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. Transporte (TCP, UDP)</text>
-
-    <!-- OSI 3 <-> TCP/IP Internet -->
-    <rect x="40" y="166" width="310" height="30" rx="4" fill="#f4f6f8" stroke="#003366" stroke-width="1.5"/>
-    <text x="195" y="186" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. Rede (IP, Roteamento)</text>
-    <line x1="350" y1="181" x2="435" y2="181" stroke="#1a1a1a" stroke-width="2"/>
-    <rect x="440" y="166" width="310" height="30" rx="6" fill="#f4f6f8" stroke="#003366" stroke-width="1.5"/>
-    <text x="595" y="186" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">2. Internet (IPv4, IPv6, ICMP)</text>
-
-    <!-- OSI 2 e 1 <-> TCP/IP Acesso à Rede -->
-    <rect x="40" y="201" width="310" height="26" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="195" y="219" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">2. Enlace de Dados (Ethernet, MAC)</text>
-
-    <rect x="40" y="230" width="310" height="26" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="195" y="248" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">1. Física (Cabos, Fibra, Rádio)</text>
-
-    <line x1="350" y1="228" x2="435" y2="228" stroke="#1a1a1a" stroke-width="2"/>
-    <rect x="440" y="201" width="310" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="595" y="224" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">1. Acesso à Rede (Enlace + Física)</text>
-    <text x="595" y="244" text-anchor="middle" fill="#ffffff" font-size="12">Ethernet, Wi-Fi, Cabos e Rádio</text>
-
-    <!-- Legenda -->
-    <text x="40" y="274" fill="#1a1a1a" font-size="11"><tspan font-weight="bold">Nota:</tspan> Cada camada exibe seu número, nome e protocolos para leitura clara sem depender apenas de cores.</text>
-  </svg>
+<h3>Correspondência entre o Modelo OSI e o Modelo TCP/IP</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m04-title svg-m04-desc">
+<title id="svg-m04-title">Comparação lado a lado entre as 7 camadas do Modelo OSI e as 4 camadas do Modelo TCP/IP</title>
+<desc id="svg-m04-desc">Diagrama em duas colunas: à esquerda, as 7 camadas do modelo OSI (7 Aplicação, 6 Apresentação, 5 Sessão, 4 Transporte, 3 Rede, 2 Enlace, 1 Física); à direita, as 4 camadas equivalentes do TCP/IP (Aplicação agrupando 7 a 5, Transporte equivalente à 4, Internet equivalente à 3, e Acesso à Rede agrupando 2 e 1), com protocolos de exemplo.</desc>
+<!-- Títulos das colunas -->
+<text x="195" y="22" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Modelo OSI (7 Camadas)</text>
+<text x="595" y="22" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Modelo TCP/IP (4 Camadas)</text>
+<!-- OSI 7, 6, 5 -->
+<rect x="40" y="34" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="195" y="53" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">7. Aplicação (HTTP, DNS, SMTP)</text>
+<rect x="40" y="65" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="195" y="84" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">6. Apresentação (Formato, Criptografia)</text>
+<rect x="40" y="96" width="310" height="28" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="195" y="115" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">5. Sessão (Controle de Diálogo)</text>
+<!-- TCP/IP Aplicação -->
+<line x1="350" y1="79" x2="435" y2="79" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="440" y="34" width="310" height="90" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="595" y="72" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">4. Aplicação</text>
+<text x="595" y="94" text-anchor="middle" fill="#ffffff" font-size="12">HTTP, HTTPS, DNS, SSH, SMTP</text>
+<!-- OSI 4 <-> TCP/IP Transporte -->
+<rect x="40" y="131" width="310" height="30" rx="4" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
+<text x="195" y="151" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">4. Transporte (TCP, UDP)</text>
+<line x1="350" y1="146" x2="435" y2="146" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="440" y="131" width="310" height="30" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
+<text x="595" y="151" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. Transporte (TCP, UDP)</text>
+<!-- OSI 3 <-> TCP/IP Internet -->
+<rect x="40" y="166" width="310" height="30" rx="4" fill="#f4f6f8" stroke="#003366" stroke-width="1.5"/>
+<text x="195" y="186" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. Rede (IP, Roteamento)</text>
+<line x1="350" y1="181" x2="435" y2="181" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="440" y="166" width="310" height="30" rx="6" fill="#f4f6f8" stroke="#003366" stroke-width="1.5"/>
+<text x="595" y="186" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">2. Internet (IPv4, IPv6, ICMP)</text>
+<!-- OSI 2 e 1 <-> TCP/IP Acesso à Rede -->
+<rect x="40" y="201" width="310" height="26" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="195" y="219" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">2. Enlace de Dados (Ethernet, MAC)</text>
+<rect x="40" y="230" width="310" height="26" rx="4" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="195" y="248" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">1. Física (Cabos, Fibra, Rádio)</text>
+<line x1="350" y1="228" x2="435" y2="228" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="440" y="201" width="310" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="595" y="224" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">1. Acesso à Rede (Enlace + Física)</text>
+<text x="595" y="244" text-anchor="middle" fill="#ffffff" font-size="12">Ethernet, Wi-Fi, Cabos e Rádio</text>
+<!-- Legenda -->
+<text x="40" y="274" fill="#1a1a1a" font-size="11"><tspan font-weight="bold">Nota:</tspan> Cada camada exibe seu número, nome e protocolos para leitura clara sem depender apenas de cores.</text>
+</svg>
 </div>
 
 </section>

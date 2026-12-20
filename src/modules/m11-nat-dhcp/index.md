@@ -82,48 +82,40 @@ Imagine uma empresa que tem **um único número de telefone público**, mas 20 f
 O roteador faz exatamente isso usando **números de porta**: ele troca o IP privado (`192.168.1.15:52010`) pelo IP público da casa (`203.0.113.5:41001`), guarda essa troca na **Tabela NAT** e, quando a resposta do site chega, devolve ao aparelho exato.
 
 <div class="diagram-container">
-  <h3>Como o NAT/PAT Compartilha 1 IP Público na Rede Doméstica</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m11-title svg-m11-desc">
-    <title id="svg-m11-title">Tradução NAT/PAT compartilhando um único IP público entre vários aparelhos domésticos</title>
-    <desc id="svg-m11-desc">Diagrama da esquerda para a direita mostrando dois dispositivos privados (Celular 192.168.1.15 porta 52010 e Notebook 192.168.1.22 porta 53040) conectados a um Roteador NAT no centro. O roteador traduz ambos para o mesmo IP público 203.0.113.5 usando portas diferentes (41001 e 41002) registradas na Tabela NAT, encaminhando o tráfego para o Servidor na Internet.</desc>
-
-    <rect x="20" y="30" width="185" height="82" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="112" y="56" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Celular (IP Privado)</text>
-    <text x="112" y="78" text-anchor="middle" fill="#ffffff" font-size="13">192.168.1.15</text>
-    <text x="112" y="98" text-anchor="middle" fill="#ffffff" font-size="12">Porta origem: 52010</text>
-
-    <rect x="20" y="142" width="185" height="82" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="112" y="168" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Notebook (IP Privado)</text>
-    <text x="112" y="190" text-anchor="middle" fill="#ffffff" font-size="13">192.168.1.22</text>
-    <text x="112" y="210" text-anchor="middle" fill="#ffffff" font-size="12">Porta origem: 53040</text>
-
-    <path d="M 205 71 L 285 110" stroke="#003366" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
-    <path d="M 205 183 L 285 148" stroke="#003366" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
-
-    <rect x="290" y="42" width="235" height="170" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="8"/>
-    <rect x="290" y="42" width="235" height="40" fill="#0066cc" stroke="#003366" stroke-width="2" rx="8"/>
-    <text x="407" y="67" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Roteador (Tabela NAT/PAT)</text>
-    <text x="407" y="106" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">IP Público Único: 203.0.113.5</text>
-    <text x="407" y="134" text-anchor="middle" fill="#1a1a1a" font-size="12">192.168.1.15:52010 → :41001</text>
-    <text x="407" y="158" text-anchor="middle" fill="#1a1a1a" font-size="12">192.168.1.22:53040 → :41002</text>
-    <text x="407" y="192" text-anchor="middle" fill="#003366" font-size="11" font-weight="bold">Cada sessão recebe uma porta única</text>
-
-    <path d="M 525 127 L 605 127" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
-    <text x="565" y="114" text-anchor="middle" fill="#006644" font-size="12" font-weight="bold">IP Público</text>
-
-    <rect x="610" y="75" width="170" height="104" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="695" y="106" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Internet / Site</text>
-    <text x="695" y="130" text-anchor="middle" fill="#ffffff" font-size="12">Enxerga apenas:</text>
-    <text x="695" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">203.0.113.5</text>
-
-    <text x="400" y="256" text-anchor="middle" fill="#1a1a1a" font-size="12">Legenda: O roteador substitui o IP privado pelo IP público e usa portas diferentes para devolver cada resposta ao dono certo.</text>
-
-    <defs>
-      <marker id="arrowhead-m11" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-  </svg>
+<h3>Como o NAT/PAT Compartilha 1 IP Público na Rede Doméstica</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m11-title svg-m11-desc">
+<title id="svg-m11-title">Tradução NAT/PAT compartilhando um único IP público entre vários aparelhos domésticos</title>
+<desc id="svg-m11-desc">Diagrama da esquerda para a direita mostrando dois dispositivos privados (Celular 192.168.1.15 porta 52010 e Notebook 192.168.1.22 porta 53040) conectados a um Roteador NAT no centro. O roteador traduz ambos para o mesmo IP público 203.0.113.5 usando portas diferentes (41001 e 41002) registradas na Tabela NAT, encaminhando o tráfego para o Servidor na Internet.</desc>
+<rect x="20" y="30" width="185" height="82" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="112" y="56" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Celular (IP Privado)</text>
+<text x="112" y="78" text-anchor="middle" fill="#ffffff" font-size="13">192.168.1.15</text>
+<text x="112" y="98" text-anchor="middle" fill="#ffffff" font-size="12">Porta origem: 52010</text>
+<rect x="20" y="142" width="185" height="82" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="112" y="168" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Notebook (IP Privado)</text>
+<text x="112" y="190" text-anchor="middle" fill="#ffffff" font-size="13">192.168.1.22</text>
+<text x="112" y="210" text-anchor="middle" fill="#ffffff" font-size="12">Porta origem: 53040</text>
+<path d="M 205 71 L 285 110" stroke="#003366" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
+<path d="M 205 183 L 285 148" stroke="#003366" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
+<rect x="290" y="42" width="235" height="170" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="8"/>
+<rect x="290" y="42" width="235" height="40" fill="#0066cc" stroke="#003366" stroke-width="2" rx="8"/>
+<text x="407" y="67" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Roteador (Tabela NAT/PAT)</text>
+<text x="407" y="106" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="bold">IP Público Único: 203.0.113.5</text>
+<text x="407" y="134" text-anchor="middle" fill="#1a1a1a" font-size="12">192.168.1.15:52010 → :41001</text>
+<text x="407" y="158" text-anchor="middle" fill="#1a1a1a" font-size="12">192.168.1.22:53040 → :41002</text>
+<text x="407" y="192" text-anchor="middle" fill="#003366" font-size="11" font-weight="bold">Cada sessão recebe uma porta única</text>
+<path d="M 525 127 L 605 127" stroke="#006644" stroke-width="3" fill="none" marker-end="url(#arrowhead-m11)"/>
+<text x="565" y="114" text-anchor="middle" fill="#006644" font-size="12" font-weight="bold">IP Público</text>
+<rect x="610" y="75" width="170" height="104" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="695" y="106" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Internet / Site</text>
+<text x="695" y="130" text-anchor="middle" fill="#ffffff" font-size="12">Enxerga apenas:</text>
+<text x="695" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">203.0.113.5</text>
+<text x="400" y="256" text-anchor="middle" fill="#1a1a1a" font-size="12">Legenda: O roteador substitui o IP privado pelo IP público e usa portas diferentes para devolver cada resposta ao dono certo.</text>
+<defs>
+<marker id="arrowhead-m11" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+</svg>
 </div>
 
 </section>

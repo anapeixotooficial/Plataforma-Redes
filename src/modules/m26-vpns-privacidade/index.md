@@ -42,47 +42,40 @@ navLinks:
 Protocolos modernos muito usados para criar esses túneis são **WireGuard**, **IPsec** e **OpenVPN**.
 
 <div class="diagram-container">
-  <h3>Tunelamento Criptografado com VPN</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m26-title svg-m26-desc">
-    <title id="svg-m26-title">Diagrama de tunelamento criptografado com VPN</title>
-    <desc id="svg-m26-desc">Diagrama horizontal mostrando Seu Dispositivo à esquerda conectado por um túnel criptografado que atravessa o Wi-Fi Público e o Provedor sem expor o conteúdo, chegando ao Servidor VPN e, dali, seguindo pela Internet até o Site ou Rede Interna de destino.</desc>
-    <defs>
-      <marker id="arrow-m26" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Área de rede não confiável -->
-    <rect x="170" y="34" width="295" height="170" fill="#fff4cc" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6,4" rx="8"/>
-    <text x="317" y="58" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Rede Pública / Provedor (ISP)</text>
-    <text x="317" y="190" text-anchor="middle" fill="#1a1a1a" font-size="11">Vê apenas tráfego cifrado até a VPN</text>
-
-    <!-- Dispositivo -->
-    <rect x="20" y="82" width="130" height="74" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="85" y="114" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Seu Dispositivo</text>
-    <text x="85" y="134" text-anchor="middle" fill="#ffffff" font-size="11">(Cliente VPN)</text>
-
-    <!-- Túnel criptografado -->
-    <rect x="150" y="96" width="335" height="46" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="22"/>
-    <text x="317" y="116" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Túnel Criptografado (WireGuard / IPsec)</text>
-    <text x="317" y="133" text-anchor="middle" fill="#ffffff" font-size="11">Dados protegidos contra espionagem local</text>
-
-    <!-- Servidor VPN -->
-    <rect x="485" y="82" width="130" height="74" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="550" y="114" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor VPN</text>
-    <text x="550" y="134" text-anchor="middle" fill="#ffffff" font-size="11">Desencapsula</text>
-
-    <!-- Seta para destino -->
-    <line x1="615" y1="119" x2="652" y2="119" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m26)"/>
-
-    <!-- Destino -->
-    <rect x="655" y="82" width="125" height="74" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
-    <text x="717" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Destino</text>
-    <text x="717" y="132" text-anchor="middle" fill="#1a1a1a" font-size="11">Site (HTTPS) ou</text>
-    <text x="717" y="146" text-anchor="middle" fill="#1a1a1a" font-size="11">Rede Interna</text>
-
-    <text x="400" y="246" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Atenção:</tspan> A VPN muda quem vê seu tráfego — o provedor local deixa de ver, mas o servidor VPN passa a enxergar seus destinos.</text>
-  </svg>
+<h3>Tunelamento Criptografado com VPN</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m26-title svg-m26-desc">
+<title id="svg-m26-title">Diagrama de tunelamento criptografado com VPN</title>
+<desc id="svg-m26-desc">Diagrama horizontal mostrando Seu Dispositivo à esquerda conectado por um túnel criptografado que atravessa o Wi-Fi Público e o Provedor sem expor o conteúdo, chegando ao Servidor VPN e, dali, seguindo pela Internet até o Site ou Rede Interna de destino.</desc>
+<defs>
+<marker id="arrow-m26" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Área de rede não confiável -->
+<rect x="170" y="34" width="295" height="170" fill="#fff4cc" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6,4" rx="8"/>
+<text x="317" y="58" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Rede Pública / Provedor (ISP)</text>
+<text x="317" y="190" text-anchor="middle" fill="#1a1a1a" font-size="11">Vê apenas tráfego cifrado até a VPN</text>
+<!-- Dispositivo -->
+<rect x="20" y="82" width="130" height="74" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="85" y="114" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Seu Dispositivo</text>
+<text x="85" y="134" text-anchor="middle" fill="#ffffff" font-size="11">(Cliente VPN)</text>
+<!-- Túnel criptografado -->
+<rect x="150" y="96" width="335" height="46" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="22"/>
+<text x="317" y="116" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Túnel Criptografado (WireGuard / IPsec)</text>
+<text x="317" y="133" text-anchor="middle" fill="#ffffff" font-size="11">Dados protegidos contra espionagem local</text>
+<!-- Servidor VPN -->
+<rect x="485" y="82" width="130" height="74" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="550" y="114" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Servidor VPN</text>
+<text x="550" y="134" text-anchor="middle" fill="#ffffff" font-size="11">Desencapsula</text>
+<!-- Seta para destino -->
+<line x1="615" y1="119" x2="652" y2="119" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m26)"/>
+<!-- Destino -->
+<rect x="655" y="82" width="125" height="74" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
+<text x="717" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Destino</text>
+<text x="717" y="132" text-anchor="middle" fill="#1a1a1a" font-size="11">Site (HTTPS) ou</text>
+<text x="717" y="146" text-anchor="middle" fill="#1a1a1a" font-size="11">Rede Interna</text>
+<text x="400" y="246" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Atenção:</tspan> A VPN muda quem vê seu tráfego — o provedor local deixa de ver, mas o servidor VPN passa a enxergar seus destinos.</text>
+</svg>
 </div>
 
 </section>

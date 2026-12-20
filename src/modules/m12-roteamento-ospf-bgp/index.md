@@ -101,57 +101,47 @@ Na Internet moderna, o protocolo externo padrão é o **BGP (Border Gateway Prot
 ### OSPF vs. BGP em um Único Diagrama
 
 <div class="diagram-container">
-  <h3>OSPF dentro dos Sistemas Autônomos e BGP entre eles</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m12-title svg-m12-desc">
-    <title id="svg-m12-title">Comparação entre roteamento interno OSPF e roteamento externo BGP</title>
-    <desc id="svg-m12-desc">Diagrama mostrando dois Sistemas Autônomos: à esquerda o AS 65001 (Universidade) com roteadores internos ligados por OSPF (IGP); à direita o AS 65002 (Provedor) também usando OSPF internamente. Entre os dois roteadores de borda há uma ligação destacada rotulada BGP (EGP) para troca de rotas entre organizações.</desc>
-    <defs>
-      <marker id="arrowhead-m12" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- AS 65001 -->
-    <rect x="20" y="30" width="310" height="190" rx="10" fill="#eef4fa" stroke="#003366" stroke-width="2"/>
-    <text x="175" y="55" text-anchor="middle" fill="#003366" font-weight="bold" font-size="14">AS 65001 — Universidade (IGP)</text>
-
-    <rect x="45" y="95" width="90" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="90" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Roteador A</text>
-    <text x="90" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Interno</text>
-
-    <rect x="215" y="95" width="95" height="55" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="262" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Borda 1</text>
-    <text x="262" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Saída AS</text>
-
-    <line x1="135" y1="122" x2="215" y2="122" stroke="#0066cc" stroke-width="3"/>
-    <text x="175" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">OSPF</text>
-    <text x="175" y="185" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor custo interno</text>
-
-    <!-- AS 65002 -->
-    <rect x="470" y="30" width="310" height="190" rx="10" fill="#eef4fa" stroke="#003366" stroke-width="2"/>
-    <text x="625" y="55" text-anchor="middle" fill="#003366" font-weight="bold" font-size="14">AS 65002 — Provedor (IGP)</text>
-
-    <rect x="490" y="95" width="95" height="55" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="537" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Borda 2</text>
-    <text x="537" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Entrada AS</text>
-
-    <rect x="665" y="95" width="90" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="710" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Roteador B</text>
-    <text x="710" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Interno</text>
-
-    <line x1="585" y1="122" x2="665" y2="122" stroke="#0066cc" stroke-width="3"/>
-    <text x="625" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">OSPF</text>
-    <text x="625" y="185" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor custo interno</text>
-
-    <!-- BGP Link -->
-    <line x1="310" y1="122" x2="482" y2="122" stroke="#1a1a1a" stroke-width="3.5" stroke-dasharray="8 4" marker-end="url(#arrowhead-m12)"/>
-    <rect x="348" y="88" width="104" height="24" rx="4" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="400" y="104" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">BGP (EGP)</text>
-    <text x="400" y="148" text-anchor="middle" fill="#1a1a1a" font-size="11">Políticas entre AS</text>
-
-    <!-- Legenda -->
-    <text x="400" y="255" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Resumo:</tspan> OSPF (linha sólida) roteia dentro de cada rede; BGP (linha tracejada) conecta redes independentes.</text>
-  </svg>
+<h3>OSPF dentro dos Sistemas Autônomos e BGP entre eles</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m12-title svg-m12-desc">
+<title id="svg-m12-title">Comparação entre roteamento interno OSPF e roteamento externo BGP</title>
+<desc id="svg-m12-desc">Diagrama mostrando dois Sistemas Autônomos: à esquerda o AS 65001 (Universidade) com roteadores internos ligados por OSPF (IGP); à direita o AS 65002 (Provedor) também usando OSPF internamente. Entre os dois roteadores de borda há uma ligação destacada rotulada BGP (EGP) para troca de rotas entre organizações.</desc>
+<defs>
+<marker id="arrowhead-m12" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- AS 65001 -->
+<rect x="20" y="30" width="310" height="190" rx="10" fill="#eef4fa" stroke="#003366" stroke-width="2"/>
+<text x="175" y="55" text-anchor="middle" fill="#003366" font-weight="bold" font-size="14">AS 65001 — Universidade (IGP)</text>
+<rect x="45" y="95" width="90" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="90" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Roteador A</text>
+<text x="90" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Interno</text>
+<rect x="215" y="95" width="95" height="55" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="262" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Borda 1</text>
+<text x="262" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Saída AS</text>
+<line x1="135" y1="122" x2="215" y2="122" stroke="#0066cc" stroke-width="3"/>
+<text x="175" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">OSPF</text>
+<text x="175" y="185" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor custo interno</text>
+<!-- AS 65002 -->
+<rect x="470" y="30" width="310" height="190" rx="10" fill="#eef4fa" stroke="#003366" stroke-width="2"/>
+<text x="625" y="55" text-anchor="middle" fill="#003366" font-weight="bold" font-size="14">AS 65002 — Provedor (IGP)</text>
+<rect x="490" y="95" width="95" height="55" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="537" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Borda 2</text>
+<text x="537" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Entrada AS</text>
+<rect x="665" y="95" width="90" height="55" rx="6" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="710" y="120" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Roteador B</text>
+<text x="710" y="138" text-anchor="middle" fill="#ffffff" font-size="11">Interno</text>
+<line x1="585" y1="122" x2="665" y2="122" stroke="#0066cc" stroke-width="3"/>
+<text x="625" y="112" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">OSPF</text>
+<text x="625" y="185" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor custo interno</text>
+<!-- BGP Link -->
+<line x1="310" y1="122" x2="482" y2="122" stroke="#1a1a1a" stroke-width="3.5" stroke-dasharray="8 4" marker-end="url(#arrowhead-m12)"/>
+<rect x="348" y="88" width="104" height="24" rx="4" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="400" y="104" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">BGP (EGP)</text>
+<text x="400" y="148" text-anchor="middle" fill="#1a1a1a" font-size="11">Políticas entre AS</text>
+<!-- Legenda -->
+<text x="400" y="255" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Resumo:</tspan> OSPF (linha sólida) roteia dentro de cada rede; BGP (linha tracejada) conecta redes independentes.</text>
+</svg>
 </div>
 
 ### Por que o BGP é Diferente do OSPF?

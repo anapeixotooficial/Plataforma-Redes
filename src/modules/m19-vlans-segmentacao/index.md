@@ -86,68 +86,56 @@ Em um switch gerenciável, as portas são configuradas em dois modos principais:
 - Mantém a etiqueta **IEEE 802.1Q** em cada quadro para que o switch do outro lado saiba exatamente se aquele pacote é da VLAN 10, 20 ou 30.
 
 <div class="diagram-container">
-  <h3>Segmentação com VLANs: Portas Access e Cabo Trunk (IEEE 802.1Q)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m19-title svg-m19-desc">
-    <title id="svg-m19-title">Diagrama de VLANs mostrando portas Access separadas e enlace Trunk 802.1Q entre dois switches</title>
-    <desc id="svg-m19-desc">À esquerda, três equipamentos ligados ao Switch A em portas Access: Visitante (VLAN 10), Financeiro (VLAN 20) e Servidor (VLAN 30). No centro, um único cabo Trunk com etiquetas IEEE 802.1Q liga o Switch A ao Switch B. À direita, o Switch B entrega cada VLAN em sua porta Access correspondente: Wi-Fi Visitantes (VLAN 10), PC Contábil (VLAN 20) e Backup (VLAN 30).</desc>
-
-    <!-- Dispositivos Esquerda -->
-    <rect x="15" y="20" width="135" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="82" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Visitante</text>
-    <text x="82" y="60" text-anchor="middle" fill="#1a1a1a" font-size="11">VLAN 10 (Access)</text>
-
-    <rect x="15" y="95" width="135" height="52" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="82" y="117" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Financeiro</text>
-    <text x="82" y="135" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 20 (Access)</text>
-
-    <rect x="15" y="170" width="135" height="52" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="82" y="192" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Servidor</text>
-    <text x="82" y="210" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 30 (Access)</text>
-
-    <!-- Linhas Access Esquerda -->
-    <line x1="150" y1="46" x2="215" y2="85" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="150" y1="121" x2="215" y2="121" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="150" y1="196" x2="215" y2="155" stroke="#1a1a1a" stroke-width="2"/>
-
-    <!-- Switch A -->
-    <rect x="215" y="55" width="115" height="130" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="272" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Switch A</text>
-    <text x="272" y="127" text-anchor="middle" fill="#ffffff" font-size="11">Adiciona tag</text>
-    <text x="272" y="145" text-anchor="middle" fill="#ffffff" font-size="11">802.1Q no Trunk</text>
-
-    <!-- Cabo Trunk -->
-    <line x1="330" y1="120" x2="470" y2="120" stroke="#0066cc" stroke-width="6"/>
-    <rect x="342" y="72" width="116" height="36" fill="#e6f2ff" stroke="#0066cc" stroke-width="2" rx="4"/>
-    <text x="400" y="88" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">PORTA TRUNK</text>
-    <text x="400" y="102" text-anchor="middle" fill="#1a1a1a" font-size="10">VLAN 10 + 20 + 30</text>
-    <text x="400" y="142" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">Etiquetas IEEE 802.1Q</text>
-
-    <!-- Switch B -->
-    <rect x="470" y="55" width="115" height="130" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="527" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Switch B</text>
-    <text x="527" y="127" text-anchor="middle" fill="#ffffff" font-size="11">Lê tag e entrega</text>
-    <text x="527" y="145" text-anchor="middle" fill="#ffffff" font-size="11">na VLAN certa</text>
-
-    <!-- Linhas Access Direita -->
-    <line x1="585" y1="85" x2="650" y2="46" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="585" y1="121" x2="650" y2="121" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="585" y1="155" x2="650" y2="196" stroke="#1a1a1a" stroke-width="2"/>
-
-    <!-- Dispositivos Direita -->
-    <rect x="650" y="20" width="135" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="717" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Wi-Fi Convidado</text>
-    <text x="717" y="60" text-anchor="middle" fill="#1a1a1a" font-size="11">VLAN 10 (Access)</text>
-
-    <rect x="650" y="95" width="135" height="52" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="717" y="117" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">PC Contábil</text>
-    <text x="717" y="135" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 20 (Access)</text>
-
-    <rect x="650" y="170" width="135" height="52" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="717" y="192" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Servidor Backup</text>
-    <text x="717" y="210" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 30 (Access)</text>
-
-    <text x="15" y="255" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Legenda:</tspan> Portas Access atendem 1 VLAN cada; o cabo Trunk carrega múltiplas VLANs marcadas com etiquetas 802.1Q.</text>
-  </svg>
+<h3>Segmentação com VLANs: Portas Access e Cabo Trunk (IEEE 802.1Q)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m19-title svg-m19-desc">
+<title id="svg-m19-title">Diagrama de VLANs mostrando portas Access separadas e enlace Trunk 802.1Q entre dois switches</title>
+<desc id="svg-m19-desc">À esquerda, três equipamentos ligados ao Switch A em portas Access: Visitante (VLAN 10), Financeiro (VLAN 20) e Servidor (VLAN 30). No centro, um único cabo Trunk com etiquetas IEEE 802.1Q liga o Switch A ao Switch B. À direita, o Switch B entrega cada VLAN em sua porta Access correspondente: Wi-Fi Visitantes (VLAN 10), PC Contábil (VLAN 20) e Backup (VLAN 30).</desc>
+<!-- Dispositivos Esquerda -->
+<rect x="15" y="20" width="135" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="82" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Visitante</text>
+<text x="82" y="60" text-anchor="middle" fill="#1a1a1a" font-size="11">VLAN 10 (Access)</text>
+<rect x="15" y="95" width="135" height="52" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="82" y="117" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Financeiro</text>
+<text x="82" y="135" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 20 (Access)</text>
+<rect x="15" y="170" width="135" height="52" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="82" y="192" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Servidor</text>
+<text x="82" y="210" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 30 (Access)</text>
+<!-- Linhas Access Esquerda -->
+<line x1="150" y1="46" x2="215" y2="85" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="150" y1="121" x2="215" y2="121" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="150" y1="196" x2="215" y2="155" stroke="#1a1a1a" stroke-width="2"/>
+<!-- Switch A -->
+<rect x="215" y="55" width="115" height="130" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="272" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Switch A</text>
+<text x="272" y="127" text-anchor="middle" fill="#ffffff" font-size="11">Adiciona tag</text>
+<text x="272" y="145" text-anchor="middle" fill="#ffffff" font-size="11">802.1Q no Trunk</text>
+<!-- Cabo Trunk -->
+<line x1="330" y1="120" x2="470" y2="120" stroke="#0066cc" stroke-width="6"/>
+<rect x="342" y="72" width="116" height="36" fill="#e6f2ff" stroke="#0066cc" stroke-width="2" rx="4"/>
+<text x="400" y="88" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">PORTA TRUNK</text>
+<text x="400" y="102" text-anchor="middle" fill="#1a1a1a" font-size="10">VLAN 10 + 20 + 30</text>
+<text x="400" y="142" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="11">Etiquetas IEEE 802.1Q</text>
+<!-- Switch B -->
+<rect x="470" y="55" width="115" height="130" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="527" y="105" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Switch B</text>
+<text x="527" y="127" text-anchor="middle" fill="#ffffff" font-size="11">Lê tag e entrega</text>
+<text x="527" y="145" text-anchor="middle" fill="#ffffff" font-size="11">na VLAN certa</text>
+<!-- Linhas Access Direita -->
+<line x1="585" y1="85" x2="650" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="585" y1="121" x2="650" y2="121" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="585" y1="155" x2="650" y2="196" stroke="#1a1a1a" stroke-width="2"/>
+<!-- Dispositivos Direita -->
+<rect x="650" y="20" width="135" height="52" fill="#ffcc00" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="717" y="42" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Wi-Fi Convidado</text>
+<text x="717" y="60" text-anchor="middle" fill="#1a1a1a" font-size="11">VLAN 10 (Access)</text>
+<rect x="650" y="95" width="135" height="52" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="717" y="117" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">PC Contábil</text>
+<text x="717" y="135" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 20 (Access)</text>
+<rect x="650" y="170" width="135" height="52" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="717" y="192" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Servidor Backup</text>
+<text x="717" y="210" text-anchor="middle" fill="#ffffff" font-size="11">VLAN 30 (Access)</text>
+<text x="15" y="255" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Legenda:</tspan> Portas Access atendem 1 VLAN cada; o cabo Trunk carrega múltiplas VLANs marcadas com etiquetas 802.1Q.</text>
+</svg>
 </div>
 
 </section>

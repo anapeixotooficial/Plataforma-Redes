@@ -104,54 +104,44 @@ Nenhuma ferramenta de segurança é perfeita sozinha. Se uma empresa confia apen
 A **Defesa em Profundidade** (*Defense in Depth*) resolve isso combinando **várias camadas independentes de proteção**. Se uma camada falhar, a próxima ainda segura ou limita o ataque.
 
 <div class="diagram-container">
-  <h3>Defesa em Profundidade: Proteção em Camadas</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m24-title svg-m24-desc">
-    <title id="svg-m24-title">Diagrama de defesa em profundidade com múltiplas camadas de proteção</title>
-    <desc id="svg-m24-desc">Diagrama horizontal mostrando o tráfego da Internet passando por quatro camadas sucessivas de defesa antes de alcançar os Dados e Servidores: Camada 1 Firewall com política padrão DROP, Camada 2 Proxy ou Filtro de Aplicação, Camada 3 Rede Segmentada e Controle de Acesso (MFA), e Camada 4 Sistema Atualizado com Backup.</desc>
-    <defs>
-      <marker id="arrow-m24" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <rect x="18" y="88" width="110" height="84" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="73" y="122" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Internet</text>
-    <text x="73" y="142" text-anchor="middle" fill="#1a1a1a" font-size="11">Tráfego externo</text>
-
-    <line x1="128" y1="130" x2="162" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
-
-    <rect x="165" y="72" width="130" height="116" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="230" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 1</text>
-    <text x="230" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Firewall</text>
-    <text x="230" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Stateful +</text>
-    <text x="230" y="160" text-anchor="middle" fill="#ffffff" font-size="11">Padrão DROP</text>
-
-    <line x1="295" y1="130" x2="327" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
-
-    <rect x="330" y="72" width="130" height="116" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="395" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 2</text>
-    <text x="395" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Proxy / WAF</text>
-    <text x="395" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Filtra pedidos</text>
-    <text x="395" y="160" text-anchor="middle" fill="#ffffff" font-size="11">e gera logs</text>
-
-    <line x1="460" y1="130" x2="492" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
-
-    <rect x="495" y="72" width="130" height="116" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
-    <text x="560" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Camada 3</text>
-    <text x="560" y="124" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Acesso + MFA</text>
-    <text x="560" y="144" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor privilégio</text>
-    <text x="560" y="160" text-anchor="middle" fill="#1a1a1a" font-size="11">e segmentação</text>
-
-    <line x1="625" y1="130" x2="657" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
-
-    <rect x="660" y="72" width="122" height="116" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="721" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 4</text>
-    <text x="721" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Dados</text>
-    <text x="721" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Criptografia,</text>
-    <text x="721" y="160" text-anchor="middle" fill="#ffffff" font-size="11">updates e backup</text>
-
-    <text x="400" y="246" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Princípio:</tspan> Se uma camada falhar, as próximas reduzem o alcance do ataque e protegem os dados.</text>
-  </svg>
+<h3>Defesa em Profundidade: Proteção em Camadas</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m24-title svg-m24-desc">
+<title id="svg-m24-title">Diagrama de defesa em profundidade com múltiplas camadas de proteção</title>
+<desc id="svg-m24-desc">Diagrama horizontal mostrando o tráfego da Internet passando por quatro camadas sucessivas de defesa antes de alcançar os Dados e Servidores: Camada 1 Firewall com política padrão DROP, Camada 2 Proxy ou Filtro de Aplicação, Camada 3 Rede Segmentada e Controle de Acesso (MFA), e Camada 4 Sistema Atualizado com Backup.</desc>
+<defs>
+<marker id="arrow-m24" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<rect x="18" y="88" width="110" height="84" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="73" y="122" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Internet</text>
+<text x="73" y="142" text-anchor="middle" fill="#1a1a1a" font-size="11">Tráfego externo</text>
+<line x1="128" y1="130" x2="162" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
+<rect x="165" y="72" width="130" height="116" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="230" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 1</text>
+<text x="230" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Firewall</text>
+<text x="230" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Stateful +</text>
+<text x="230" y="160" text-anchor="middle" fill="#ffffff" font-size="11">Padrão DROP</text>
+<line x1="295" y1="130" x2="327" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
+<rect x="330" y="72" width="130" height="116" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="395" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 2</text>
+<text x="395" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Proxy / WAF</text>
+<text x="395" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Filtra pedidos</text>
+<text x="395" y="160" text-anchor="middle" fill="#ffffff" font-size="11">e gera logs</text>
+<line x1="460" y1="130" x2="492" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
+<rect x="495" y="72" width="130" height="116" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
+<text x="560" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Camada 3</text>
+<text x="560" y="124" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Acesso + MFA</text>
+<text x="560" y="144" text-anchor="middle" fill="#1a1a1a" font-size="11">Menor privilégio</text>
+<text x="560" y="160" text-anchor="middle" fill="#1a1a1a" font-size="11">e segmentação</text>
+<line x1="625" y1="130" x2="657" y2="130" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m24)"/>
+<rect x="660" y="72" width="122" height="116" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="721" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">Camada 4</text>
+<text x="721" y="124" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Dados</text>
+<text x="721" y="144" text-anchor="middle" fill="#ffffff" font-size="11">Criptografia,</text>
+<text x="721" y="160" text-anchor="middle" fill="#ffffff" font-size="11">updates e backup</text>
+<text x="400" y="246" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Princípio:</tspan> Se uma camada falhar, as próximas reduzem o alcance do ataque e protegem os dados.</text>
+</svg>
 </div>
 
 ### Analogia do Castelo Medieval

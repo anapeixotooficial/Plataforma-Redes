@@ -42,35 +42,30 @@ Na segurança de redes e da informação, quase toda regra de proteção existe 
   - **Exemplo em rede:** Manter backups atualizados e servidores protegidos contra sobrecarga.
 
 <div class="diagram-container">
-  <h3>Os Três Pilares da Tríade CIA</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m22-title svg-m22-desc">
-    <title id="svg-m22-title">Diagrama da Tríade CIA da Segurança da Informação</title>
-    <desc id="svg-m22-desc">Diagrama com um bloco central chamado Dados e Serviços Seguros conectado a três pilares: Confidencialidade à esquerda (somente autorizados leem), Integridade no topo (dados sem alteração indevida) e Disponibilidade à direita (acesso garantido quando necessário).</desc>
-    <rect x="290" y="165" width="220" height="70" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="400" y="196" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Dados e Serviços</text>
-    <text x="400" y="216" text-anchor="middle" fill="#ffffff" font-size="12">Seguros na Rede</text>
-
-    <rect x="280" y="18" width="240" height="82" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="8"/>
-    <text x="400" y="45" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">I — Integridade</text>
-    <text x="400" y="66" text-anchor="middle" fill="#1a1a1a" font-size="12">Dados corretos e intactos</text>
-    <text x="400" y="84" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: hash, assinatura digital)</text>
-
-    <rect x="25" y="140" width="220" height="95" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="135" y="168" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">C — Confidencialidade</text>
-    <text x="135" y="190" text-anchor="middle" fill="#ffffff" font-size="12">Só autorizados podem ler</text>
-    <text x="135" y="210" text-anchor="middle" fill="#ffffff" font-size="11">(Ex.: criptografia, controle de acesso)</text>
-
-    <rect x="555" y="140" width="220" height="95" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="665" y="168" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">A — Disponibilidade</text>
-    <text x="665" y="190" text-anchor="middle" fill="#1a1a1a" font-size="12">Serviço pronto quando precisa</text>
-    <text x="665" y="210" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: backups, redundância)</text>
-
-    <line x1="400" y1="100" x2="400" y2="165" stroke="#1a1a1a" stroke-width="2.5"/>
-    <line x1="245" y1="195" x2="290" y2="195" stroke="#1a1a1a" stroke-width="2.5"/>
-    <line x1="510" y1="195" x2="555" y2="195" stroke="#1a1a1a" stroke-width="2.5"/>
-
-    <text x="400" y="264" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Equilíbrio:</tspan> Uma rede segura protege os três pilares ao mesmo tempo, sem sacrificar um pelo outro.</text>
-  </svg>
+<h3>Os Três Pilares da Tríade CIA</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m22-title svg-m22-desc">
+<title id="svg-m22-title">Diagrama da Tríade CIA da Segurança da Informação</title>
+<desc id="svg-m22-desc">Diagrama com um bloco central chamado Dados e Serviços Seguros conectado a três pilares: Confidencialidade à esquerda (somente autorizados leem), Integridade no topo (dados sem alteração indevida) e Disponibilidade à direita (acesso garantido quando necessário).</desc>
+<rect x="290" y="165" width="220" height="70" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="400" y="196" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Dados e Serviços</text>
+<text x="400" y="216" text-anchor="middle" fill="#ffffff" font-size="12">Seguros na Rede</text>
+<rect x="280" y="18" width="240" height="82" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="8"/>
+<text x="400" y="45" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">I — Integridade</text>
+<text x="400" y="66" text-anchor="middle" fill="#1a1a1a" font-size="12">Dados corretos e intactos</text>
+<text x="400" y="84" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: hash, assinatura digital)</text>
+<rect x="25" y="140" width="220" height="95" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="135" y="168" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">C — Confidencialidade</text>
+<text x="135" y="190" text-anchor="middle" fill="#ffffff" font-size="12">Só autorizados podem ler</text>
+<text x="135" y="210" text-anchor="middle" fill="#ffffff" font-size="11">(Ex.: criptografia, controle de acesso)</text>
+<rect x="555" y="140" width="220" height="95" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="665" y="168" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">A — Disponibilidade</text>
+<text x="665" y="190" text-anchor="middle" fill="#1a1a1a" font-size="12">Serviço pronto quando precisa</text>
+<text x="665" y="210" text-anchor="middle" fill="#1a1a1a" font-size="11">(Ex.: backups, redundância)</text>
+<line x1="400" y1="100" x2="400" y2="165" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="245" y1="195" x2="290" y2="195" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="510" y1="195" x2="555" y2="195" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="400" y="264" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Equilíbrio:</tspan> Uma rede segura protege os três pilares ao mesmo tempo, sem sacrificar um pelo outro.</text>
+</svg>
 </div>
 
 </section>

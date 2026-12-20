@@ -110,41 +110,41 @@ Cada pacote tem:
 ### Fluxo Visual dos Dados
 
 <div class="diagram-container">
-  <h3>Como um Pacote Viaja de um PC para um Servidor</h3>
-  <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-fluxo-title svg-fluxo-desc">
-    <title id="svg-fluxo-title">Fluxo de dados de um computador até um servidor pela Internet</title>
-    <desc id="svg-fluxo-desc">Diagrama em cinco etapas da esquerda para a direita: Seu PC (192.168.1.5) envia dados HTTPS ao Roteador local, que encaminha pacotes IP através da nuvem da Internet (múltiplos roteadores) até o Roteador de destino e, por fim, ao Servidor (142.251.41.14) via HTTPS.</desc>
-    <rect x="20" y="100" width="100" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
-    <text x="70" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Seu PC</text>
-    <text x="70" y="165" text-anchor="middle" fill="white" font-size="11">192.168.1.5</text>
-    <path d="M 120 150 L 170 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
-    <text x="145" y="140" text-anchor="middle" font-size="12" fill="#0066cc" font-weight="bold">HTTPS</text>
-    <rect x="170" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
-    <text x="220" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Roteador</text>
-    <text x="220" y="170" text-anchor="middle" fill="white" font-size="11">Gateway Local</text>
-    <path d="M 270 150 L 320 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
-    <text x="295" y="140" text-anchor="middle" font-size="12" fill="#006644" font-weight="bold">IP</text>
-    <ellipse cx="420" cy="150" rx="80" ry="80" fill="#ffcc00" stroke="#000" stroke-width="2" opacity="0.85"/>
-    <text x="420" y="140" text-anchor="middle" font-weight="bold" font-size="13" fill="#1a1a1a">Internet</text>
-    <text x="420" y="160" text-anchor="middle" font-size="11" fill="#1a1a1a">(Múltiplos</text>
-    <text x="420" y="175" text-anchor="middle" font-size="11" fill="#1a1a1a">Roteadores)</text>
-    <path d="M 500 150 L 550 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
-    <text x="525" y="140" text-anchor="middle" font-size="12" fill="#006644" font-weight="bold">IP</text>
-    <rect x="550" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
-    <text x="600" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Roteador</text>
-    <text x="600" y="170" text-anchor="middle" fill="white" font-size="11">Gateway Destino</text>
-    <path d="M 650 150 L 700 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
-    <text x="675" y="140" text-anchor="middle" font-size="12" fill="#0066cc" font-weight="bold">HTTPS</text>
-    <rect x="700" y="100" width="80" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
-    <text x="740" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Servidor</text>
-    <text x="740" y="165" text-anchor="middle" fill="white" font-size="11">142.251.41.14</text>
-    <text x="50" y="250" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Legenda:</tspan> Cada seta exibe o rótulo do protocolo (HTTPS ou IP) além da cor, sem depender apenas de cor.</text>
-    <defs>
-      <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#000"/>
-      </marker>
-    </defs>
-  </svg>
+<h3>Como um Pacote Viaja de um PC para um Servidor</h3>
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-fluxo-title svg-fluxo-desc">
+<title id="svg-fluxo-title">Fluxo de dados de um computador até um servidor pela Internet</title>
+<desc id="svg-fluxo-desc">Diagrama em cinco etapas da esquerda para a direita: Seu PC (192.168.1.5) envia dados HTTPS ao Roteador local, que encaminha pacotes IP através da nuvem da Internet (múltiplos roteadores) até o Roteador de destino e, por fim, ao Servidor (142.251.41.14) via HTTPS.</desc>
+<rect x="20" y="100" width="100" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
+<text x="70" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Seu PC</text>
+<text x="70" y="165" text-anchor="middle" fill="white" font-size="11">192.168.1.5</text>
+<path d="M 120 150 L 170 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+<text x="145" y="140" text-anchor="middle" font-size="12" fill="#0066cc" font-weight="bold">HTTPS</text>
+<rect x="170" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
+<text x="220" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Roteador</text>
+<text x="220" y="170" text-anchor="middle" fill="white" font-size="11">Gateway Local</text>
+<path d="M 270 150 L 320 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+<text x="295" y="140" text-anchor="middle" font-size="12" fill="#006644" font-weight="bold">IP</text>
+<ellipse cx="420" cy="150" rx="80" ry="80" fill="#ffcc00" stroke="#000" stroke-width="2" opacity="0.85"/>
+<text x="420" y="140" text-anchor="middle" font-weight="bold" font-size="13" fill="#1a1a1a">Internet</text>
+<text x="420" y="160" text-anchor="middle" font-size="11" fill="#1a1a1a">(Múltiplos</text>
+<text x="420" y="175" text-anchor="middle" font-size="11" fill="#1a1a1a">Roteadores)</text>
+<path d="M 500 150 L 550 150" stroke="#00aa66" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+<text x="525" y="140" text-anchor="middle" font-size="12" fill="#006644" font-weight="bold">IP</text>
+<rect x="550" y="100" width="100" height="100" fill="#0066cc" stroke="#000" stroke-width="2" rx="5"/>
+<text x="600" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Roteador</text>
+<text x="600" y="170" text-anchor="middle" fill="white" font-size="11">Gateway Destino</text>
+<path d="M 650 150 L 700 150" stroke="#0066cc" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+<text x="675" y="140" text-anchor="middle" font-size="12" fill="#0066cc" font-weight="bold">HTTPS</text>
+<rect x="700" y="100" width="80" height="100" fill="#003366" stroke="#000" stroke-width="2" rx="5"/>
+<text x="740" y="145" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Servidor</text>
+<text x="740" y="165" text-anchor="middle" fill="white" font-size="11">142.251.41.14</text>
+<text x="50" y="250" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Legenda:</tspan> Cada seta exibe o rótulo do protocolo (HTTPS ou IP) além da cor, sem depender apenas de cor.</text>
+<defs>
+<marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#000"/>
+</marker>
+</defs>
+</svg>
 </div>
 
 ### Timeline: O que Acontece em Milissegundos

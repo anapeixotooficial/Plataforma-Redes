@@ -79,49 +79,43 @@ Antes de enviar qualquer arquivo, o TCP faz uma apresentação formal chamada **
 ### Diagrama do Three-Way Handshake (TCP)
 
 <div class="diagram-container">
-  <h3>Estabelecimento de Conexão TCP em Três Etapas</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m13-title svg-m13-desc">
-    <title id="svg-m13-title">Fluxo do Three-Way Handshake no protocolo TCP</title>
-    <desc id="svg-m13-desc">Diagrama de sequência com Cliente à esquerda e Servidor à direita. Etapa 1: seta da esquerda para a direita rotulada 1. SYN (Pedido de conexão). Etapa 2: seta da direita para a esquerda rotulada 2. SYN-ACK (Confirmação e aceite). Etapa 3: seta da esquerda para a direita rotulada 3. ACK (Conexão estabelecida).</desc>
-    <defs>
-      <marker id="arrowhead-m13-right" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#003366"/>
-      </marker>
-      <marker id="arrowhead-m13-left" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#0066cc"/>
-      </marker>
-    </defs>
-
-    <!-- Cliente -->
-    <rect x="60" y="20" width="160" height="48" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="140" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Cliente</text>
-    <text x="140" y="59" text-anchor="middle" fill="#ffffff" font-size="11">Porta efêmera: 51420</text>
-    <line x1="140" y1="68" x2="140" y2="235" stroke="#003366" stroke-width="3"/>
-
-    <!-- Servidor -->
-    <rect x="580" y="20" width="160" height="48" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
-    <text x="660" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Servidor</text>
-    <text x="660" y="59" text-anchor="middle" fill="#ffffff" font-size="11">Porta HTTPS: 443</text>
-    <line x1="660" y1="68" x2="660" y2="235" stroke="#003366" stroke-width="3"/>
-
-    <!-- Passo 1: SYN -->
-    <line x1="148" y1="95" x2="648" y2="115" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m13-right)"/>
-    <rect x="275" y="78" width="250" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
-    <text x="400" y="94" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">1. SYN — Quero conectar (Seq=100)</text>
-
-    <!-- Passo 2: SYN-ACK -->
-    <line x1="652" y1="145" x2="152" y2="165" stroke="#0066cc" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arrowhead-m13-left)"/>
-    <rect x="255" y="130" width="290" height="24" rx="4" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1"/>
-    <text x="400" y="146" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">2. SYN-ACK — Aceito (Seq=300, Ack=101)</text>
-
-    <!-- Passo 3: ACK -->
-    <line x1="148" y1="195" x2="648" y2="215" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m13-right)"/>
-    <rect x="265" y="180" width="270" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
-    <text x="400" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. ACK — Conectado! (Ack=301)</text>
-
-    <!-- Rodapé -->
-    <text x="400" y="260" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Resultado:</tspan> Só após o 3º passo (ACK) os dados da página começam a ser enviados com segurança.</text>
-  </svg>
+<h3>Estabelecimento de Conexão TCP em Três Etapas</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m13-title svg-m13-desc">
+<title id="svg-m13-title">Fluxo do Three-Way Handshake no protocolo TCP</title>
+<desc id="svg-m13-desc">Diagrama de sequência com Cliente à esquerda e Servidor à direita. Etapa 1: seta da esquerda para a direita rotulada 1. SYN (Pedido de conexão). Etapa 2: seta da direita para a esquerda rotulada 2. SYN-ACK (Confirmação e aceite). Etapa 3: seta da esquerda para a direita rotulada 3. ACK (Conexão estabelecida).</desc>
+<defs>
+<marker id="arrowhead-m13-right" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#003366"/>
+</marker>
+<marker id="arrowhead-m13-left" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#0066cc"/>
+</marker>
+</defs>
+<!-- Cliente -->
+<rect x="60" y="20" width="160" height="48" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="140" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Cliente</text>
+<text x="140" y="59" text-anchor="middle" fill="#ffffff" font-size="11">Porta efêmera: 51420</text>
+<line x1="140" y1="68" x2="140" y2="235" stroke="#003366" stroke-width="3"/>
+<!-- Servidor -->
+<rect x="580" y="20" width="160" height="48" rx="6" fill="#003366" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="660" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">Servidor</text>
+<text x="660" y="59" text-anchor="middle" fill="#ffffff" font-size="11">Porta HTTPS: 443</text>
+<line x1="660" y1="68" x2="660" y2="235" stroke="#003366" stroke-width="3"/>
+<!-- Passo 1: SYN -->
+<line x1="148" y1="95" x2="648" y2="115" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m13-right)"/>
+<rect x="275" y="78" width="250" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
+<text x="400" y="94" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">1. SYN — Quero conectar (Seq=100)</text>
+<!-- Passo 2: SYN-ACK -->
+<line x1="652" y1="145" x2="152" y2="165" stroke="#0066cc" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arrowhead-m13-left)"/>
+<rect x="255" y="130" width="290" height="24" rx="4" fill="#ffcc00" stroke="#1a1a1a" stroke-width="1"/>
+<text x="400" y="146" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">2. SYN-ACK — Aceito (Seq=300, Ack=101)</text>
+<!-- Passo 3: ACK -->
+<line x1="148" y1="195" x2="648" y2="215" stroke="#003366" stroke-width="3" marker-end="url(#arrowhead-m13-right)"/>
+<rect x="265" y="180" width="270" height="24" rx="4" fill="#eef4fa" stroke="#003366" stroke-width="1"/>
+<text x="400" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">3. ACK — Conectado! (Ack=301)</text>
+<!-- Rodapé -->
+<text x="400" y="260" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Resultado:</tspan> Só após o 3º passo (ACK) os dados da página começam a ser enviados com segurança.</text>
+</svg>
 </div>
 
 </section>

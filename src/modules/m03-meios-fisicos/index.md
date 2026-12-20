@@ -70,51 +70,47 @@ Diferente do cobre, que usa pulsos elétricos, a **fibra óptica** transmite dad
 ### Comparação Visual dos Meios Físicos
 
 <div class="diagram-container">
-  <h3>Comparação: Cobre (Par Trançado), Fibra Óptica e Rádio</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m03-title svg-m03-desc">
-    <title id="svg-m03-title">Comparação entre os três meios físicos de transmissão de rede</title>
-    <desc id="svg-m03-desc">Diagrama em três colunas comparando Cabo Par Trançado de cobre (sinal elétrico, alcance até 100 metros, sensível a interferência elétrica), Fibra Óptica (sinal de luz, alcance de centenas de metros a dezenas de quilômetros, imune a interferência elétrica) e Ondas de Rádio (sinal sem fio pelo ar, alcance variável com obstáculos, sujeito a interferência de paredes e outros aparelhos).</desc>
-
-    <!-- Coluna 1: Cobre -->
-    <rect x="20" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <rect x="20" y="25" width="235" height="44" rx="8" fill="#003366"/>
-    <text x="137" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">1. Cobre (UTP / STP)</text>
-    <!-- Representação simples de onda elétrica -->
-    <path d="M 45 98 L 65 82 L 85 114 L 105 82 L 125 114 L 145 82 L 165 114 L 185 98" stroke="#0066cc" stroke-width="3" fill="none"/>
-    <text x="215" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Elétrico</text>
-    <text x="35" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Pulsos elétricos</text>
-    <text x="35" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Até 100 m (LAN)</text>
-    <text x="35" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Média (UTP)</text>
-    <text x="35" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Casas e escritórios</text>
-
-    <!-- Coluna 2: Fibra Óptica -->
-    <rect x="282" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
-    <rect x="282" y="25" width="235" height="44" rx="8" fill="#0066cc"/>
-    <text x="399" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">2. Fibra Óptica</text>
-    <!-- Representação simples de feixe de luz -->
-    <line x1="305" y1="98" x2="435" y2="98" stroke="#003366" stroke-width="4"/>
-    <circle cx="445" cy="98" r="6" fill="#003366"/>
-    <text x="480" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Luz</text>
-    <text x="297" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Pulsos de luz</text>
-    <text x="297" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Metros a dezenas km</text>
-    <text x="297" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Imune a EMI</text>
-    <text x="297" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Operadoras e prédios</text>
-
-    <!-- Coluna 3: Rádio -->
-    <rect x="545" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <rect x="545" y="25" width="235" height="44" rx="8" fill="#003366"/>
-    <text x="662" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">3. Ondas de Rádio</text>
-    <!-- Representação simples de ondas sem fio -->
-    <path d="M 575 98 Q 595 74 615 98 T 655 98 T 695 98" stroke="#0066cc" stroke-width="3" fill="none" stroke-dasharray="6,3"/>
-    <text x="738" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Sem fio</text>
-    <text x="560" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Ondas eletromagnéticas</text>
-    <text x="560" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Varia com paredes</text>
-    <text x="560" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Alta no ar</text>
-    <text x="560" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Wi-Fi, 4G/5G, satélite</text>
-
-    <!-- Legenda -->
-    <text x="20" y="262" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Legenda:</tspan> EMI = Interferência Eletromagnética. Todos os meios têm rótulos explícitos de sinal, alcance e uso.</text>
-  </svg>
+<h3>Comparação: Cobre (Par Trançado), Fibra Óptica e Rádio</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m03-title svg-m03-desc">
+<title id="svg-m03-title">Comparação entre os três meios físicos de transmissão de rede</title>
+<desc id="svg-m03-desc">Diagrama em três colunas comparando Cabo Par Trançado de cobre (sinal elétrico, alcance até 100 metros, sensível a interferência elétrica), Fibra Óptica (sinal de luz, alcance de centenas de metros a dezenas de quilômetros, imune a interferência elétrica) e Ondas de Rádio (sinal sem fio pelo ar, alcance variável com obstáculos, sujeito a interferência de paredes e outros aparelhos).</desc>
+<!-- Coluna 1: Cobre -->
+<rect x="20" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<rect x="20" y="25" width="235" height="44" rx="8" fill="#003366"/>
+<text x="137" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">1. Cobre (UTP / STP)</text>
+<!-- Representação simples de onda elétrica -->
+<path d="M 45 98 L 65 82 L 85 114 L 105 82 L 125 114 L 145 82 L 165 114 L 185 98" stroke="#0066cc" stroke-width="3" fill="none"/>
+<text x="215" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Elétrico</text>
+<text x="35" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Pulsos elétricos</text>
+<text x="35" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Até 100 m (LAN)</text>
+<text x="35" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Média (UTP)</text>
+<text x="35" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Casas e escritórios</text>
+<!-- Coluna 2: Fibra Óptica -->
+<rect x="282" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#0066cc" stroke-width="2"/>
+<rect x="282" y="25" width="235" height="44" rx="8" fill="#0066cc"/>
+<text x="399" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">2. Fibra Óptica</text>
+<!-- Representação simples de feixe de luz -->
+<line x1="305" y1="98" x2="435" y2="98" stroke="#003366" stroke-width="4"/>
+<circle cx="445" cy="98" r="6" fill="#003366"/>
+<text x="480" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Luz</text>
+<text x="297" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Pulsos de luz</text>
+<text x="297" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Metros a dezenas km</text>
+<text x="297" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Imune a EMI</text>
+<text x="297" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Operadoras e prédios</text>
+<!-- Coluna 3: Rádio -->
+<rect x="545" y="25" width="235" height="210" rx="8" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<rect x="545" y="25" width="235" height="44" rx="8" fill="#003366"/>
+<text x="662" y="52" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">3. Ondas de Rádio</text>
+<!-- Representação simples de ondas sem fio -->
+<path d="M 575 98 Q 595 74 615 98 T 655 98 T 695 98" stroke="#0066cc" stroke-width="3" fill="none" stroke-dasharray="6,3"/>
+<text x="738" y="102" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Sem fio</text>
+<text x="560" y="142" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Sinal:</tspan> Ondas eletromagnéticas</text>
+<text x="560" y="166" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Alcance:</tspan> Varia com paredes</text>
+<text x="560" y="190" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Interferência:</tspan> Alta no ar</text>
+<text x="560" y="214" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Uso:</tspan> Wi-Fi, 4G/5G, satélite</text>
+<!-- Legenda -->
+<text x="20" y="262" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Legenda:</tspan> EMI = Interferência Eletromagnética. Todos os meios têm rótulos explícitos de sinal, alcance e uso.</text>
+</svg>
 </div>
 
 </section>

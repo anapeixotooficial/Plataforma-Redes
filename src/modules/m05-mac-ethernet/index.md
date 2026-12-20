@@ -65,65 +65,54 @@ Na Camada 2, o bloco de dados enviado pelo cabo não se chama "pacote" — ele s
 ### Estrutura Visual do Quadro Ethernet
 
 <div class="diagram-container">
-  <h3>Anatomia de um Quadro Ethernet (IEEE 802.3)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m05-title svg-m05-desc">
-    <title id="svg-m05-title">Campos de um quadro Ethernet padrão IEEE 802.3</title>
-    <desc id="svg-m05-desc">Diagrama horizontal mostrando os seis campos sequenciais de um quadro Ethernet: Preâmbulo (8 bytes), MAC de Destino (6 bytes), MAC de Origem (6 bytes), Tipo ou EtherType (2 bytes), Dados ou Payload (46 a 1500 bytes) e FCS para verificação de erros (4 bytes), seguido de uma barra indicando onde fica o cabeçalho, a carga útil e o rodapé.</desc>
-
-    <!-- Título interno -->
-    <text x="400" y="30" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Estrutura de um Quadro Ethernet (Camada 2 — Enlace)</text>
-
-    <!-- Campos do Quadro -->
-    <!-- Preâmbulo -->
-    <rect x="20" y="65" width="95" height="90" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="67" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Preâmbulo</text>
-    <text x="67" y="124" text-anchor="middle" fill="#1a1a1a" font-size="11">8 bytes</text>
-    <text x="67" y="142" text-anchor="middle" fill="#1a1a1a" font-size="10">Sincronia</text>
-
-    <!-- MAC Destino -->
-    <rect x="115" y="65" width="125" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="177" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">MAC Destino</text>
-    <text x="177" y="124" text-anchor="middle" fill="#ffffff" font-size="11">6 bytes (48 bits)</text>
-    <text x="177" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Para quem vai</text>
-
-    <!-- MAC Origem -->
-    <rect x="240" y="65" width="125" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="302" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">MAC Origem</text>
-    <text x="302" y="124" text-anchor="middle" fill="#ffffff" font-size="11">6 bytes (48 bits)</text>
-    <text x="302" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Quem enviou</text>
-
-    <!-- Tipo -->
-    <rect x="365" y="65" width="85" height="90" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <text x="407" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Tipo</text>
-    <text x="407" y="124" text-anchor="middle" fill="#1a1a1a" font-size="11">2 bytes</text>
-    <text x="407" y="142" text-anchor="middle" fill="#1a1a1a" font-size="10">Ex: IPv4/IPv6</text>
-
-    <!-- Dados / Payload -->
-    <rect x="450" y="65" width="235" height="90" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
-    <text x="567" y="100" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Dados (Payload)</text>
-    <text x="567" y="122" text-anchor="middle" fill="#1a1a1a" font-size="11">46 a 1500 bytes</text>
-    <text x="567" y="142" text-anchor="middle" fill="#1a1a1a" font-size="11">Pacote IP encapsulado</text>
-
-    <!-- FCS -->
-    <rect x="685" y="65" width="95" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="732" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">FCS</text>
-    <text x="732" y="124" text-anchor="middle" fill="#ffffff" font-size="11">4 bytes</text>
-    <text x="732" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Checa erros</text>
-
-    <!-- Chaves explicativas abaixo -->
-    <line x1="115" y1="175" x2="450" y2="175" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="282" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Cabeçalho Ethernet (14 bytes)</text>
-
-    <line x1="455" y1="175" x2="680" y2="175" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="567" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Carga Útil</text>
-
-    <line x1="685" y1="175" x2="780" y2="175" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="732" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Rodapé</text>
-
-    <!-- Exemplo de MAC -->
-    <rect x="20" y="218" width="760" height="44" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
-    <text x="400" y="245" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Exemplo de MAC:</tspan> 00:1A:2B (OUI do fabricante) + 3C:4D:5E (identificador da placa) = 48 bits em hexadecimal.</text>
-  </svg>
+<h3>Anatomia de um Quadro Ethernet (IEEE 802.3)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m05-title svg-m05-desc">
+<title id="svg-m05-title">Campos de um quadro Ethernet padrão IEEE 802.3</title>
+<desc id="svg-m05-desc">Diagrama horizontal mostrando os seis campos sequenciais de um quadro Ethernet: Preâmbulo (8 bytes), MAC de Destino (6 bytes), MAC de Origem (6 bytes), Tipo ou EtherType (2 bytes), Dados ou Payload (46 a 1500 bytes) e FCS para verificação de erros (4 bytes), seguido de uma barra indicando onde fica o cabeçalho, a carga útil e o rodapé.</desc>
+<!-- Título interno -->
+<text x="400" y="30" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="14">Estrutura de um Quadro Ethernet (Camada 2 — Enlace)</text>
+<!-- Campos do Quadro -->
+<!-- Preâmbulo -->
+<rect x="20" y="65" width="95" height="90" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="67" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Preâmbulo</text>
+<text x="67" y="124" text-anchor="middle" fill="#1a1a1a" font-size="11">8 bytes</text>
+<text x="67" y="142" text-anchor="middle" fill="#1a1a1a" font-size="10">Sincronia</text>
+<!-- MAC Destino -->
+<rect x="115" y="65" width="125" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="177" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">MAC Destino</text>
+<text x="177" y="124" text-anchor="middle" fill="#ffffff" font-size="11">6 bytes (48 bits)</text>
+<text x="177" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Para quem vai</text>
+<!-- MAC Origem -->
+<rect x="240" y="65" width="125" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2"/>
+<text x="302" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">MAC Origem</text>
+<text x="302" y="124" text-anchor="middle" fill="#ffffff" font-size="11">6 bytes (48 bits)</text>
+<text x="302" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Quem enviou</text>
+<!-- Tipo -->
+<rect x="365" y="65" width="85" height="90" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<text x="407" y="102" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Tipo</text>
+<text x="407" y="124" text-anchor="middle" fill="#1a1a1a" font-size="11">2 bytes</text>
+<text x="407" y="142" text-anchor="middle" fill="#1a1a1a" font-size="10">Ex: IPv4/IPv6</text>
+<!-- Dados / Payload -->
+<rect x="450" y="65" width="235" height="90" fill="#f4f6f8" stroke="#003366" stroke-width="2"/>
+<text x="567" y="100" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">Dados (Payload)</text>
+<text x="567" y="122" text-anchor="middle" fill="#1a1a1a" font-size="11">46 a 1500 bytes</text>
+<text x="567" y="142" text-anchor="middle" fill="#1a1a1a" font-size="11">Pacote IP encapsulado</text>
+<!-- FCS -->
+<rect x="685" y="65" width="95" height="90" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="732" y="102" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">FCS</text>
+<text x="732" y="124" text-anchor="middle" fill="#ffffff" font-size="11">4 bytes</text>
+<text x="732" y="142" text-anchor="middle" fill="#ffffff" font-size="10">Checa erros</text>
+<!-- Chaves explicativas abaixo -->
+<line x1="115" y1="175" x2="450" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+<text x="282" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Cabeçalho Ethernet (14 bytes)</text>
+<line x1="455" y1="175" x2="680" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+<text x="567" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Carga Útil</text>
+<line x1="685" y1="175" x2="780" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+<text x="732" y="196" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="12">Rodapé</text>
+<!-- Exemplo de MAC -->
+<rect x="20" y="218" width="760" height="44" rx="6" fill="#e6f0fa" stroke="#003366" stroke-width="1.5"/>
+<text x="400" y="245" text-anchor="middle" fill="#1a1a1a" font-size="12"><tspan font-weight="bold">Exemplo de MAC:</tspan> 00:1A:2B (OUI do fabricante) + 3C:4D:5E (identificador da placa) = 48 bits em hexadecimal.</text>
+</svg>
 </div>
 
 </section>

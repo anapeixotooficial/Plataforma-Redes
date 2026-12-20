@@ -45,56 +45,44 @@ Um firewall olha regras de acesso (quem pode entrar por qual porta). Já um **ID
 - **Analogia:** É como um **segurança na catraca**. Se detectar algo proibido, ele barra a entrada imediatamente.
 
 <div class="diagram-container">
-  <h3>Comparação de Posicionamento: IDS (Passivo) vs. IPS (Inline)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m25-title svg-m25-desc">
-    <title id="svg-m25-title">Comparação entre posicionamento passivo do IDS e inline do IPS</title>
-    <desc id="svg-m25-desc">Diagrama dividido em duas faixas horizontais. Na parte superior, o IDS recebe uma cópia do tráfego entre Roteador e Rede Interna e envia alertas ao Analista sem interromper o fluxo. Na parte inferior, o IPS fica inline entre Roteador e Rede Interna, podendo bloquear pacotes maliciosos antes que cheguem à rede.</desc>
-    <defs>
-      <marker id="arrow-m25" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-
-    <!-- Faixa 1: IDS Passivo -->
-    <rect x="15" y="14" width="770" height="114" fill="#f7f9fc" stroke="#003366" stroke-width="1.5" rx="8"/>
-    <text x="30" y="34" fill="#003366" font-weight="bold" font-size="13">Modo IDS (Passivo — apenas monitora e alerta)</text>
-
-    <rect x="35" y="50" width="130" height="46" fill="#003366" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
-    <text x="100" y="78" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Roteador</text>
-
-    <line x1="165" y1="73" x2="365" y2="73" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
-    <text x="265" y="64" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Fluxo direto</text>
-
-    <rect x="370" y="50" width="145" height="46" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
-    <text x="442" y="78" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Rede Interna</text>
-
-    <line x1="250" y1="73" x2="250" y2="106" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="4,3"/>
-    <line x1="250" y1="106" x2="555" y2="106" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-m25)"/>
-    <text x="395" y="121" text-anchor="middle" fill="#1a1a1a" font-size="11">Cópia do tráfego (SPAN/TAP)</text>
-
-    <rect x="560" y="50" width="205" height="68" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
-    <text x="662" y="76" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">IDS (Fora da rota)</text>
-    <text x="662" y="96" text-anchor="middle" fill="#1a1a1a" font-size="11">Gera alerta para equipe</text>
-
-    <!-- Faixa 2: IPS Inline -->
-    <rect x="15" y="144" width="770" height="114" fill="#f7f9fc" stroke="#003366" stroke-width="1.5" rx="8"/>
-    <text x="30" y="164" fill="#003366" font-weight="bold" font-size="13">Modo IPS (Inline / Ativo — inspeciona e bloqueia na hora)</text>
-
-    <rect x="35" y="184" width="130" height="48" fill="#003366" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
-    <text x="100" y="213" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Roteador</text>
-
-    <line x1="165" y1="208" x2="255" y2="208" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
-
-    <rect x="260" y="178" width="215" height="60" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
-    <text x="367" y="203" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">IPS (No meio do caminho)</text>
-    <text x="367" y="222" text-anchor="middle" fill="#1a1a1a" font-size="11">Bloqueia ataque + gera alerta</text>
-
-    <line x1="475" y1="208" x2="575" y2="208" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
-    <text x="525" y="198" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Só tráfego limpo</text>
-
-    <rect x="580" y="184" width="185" height="48" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
-    <text x="672" y="213" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Rede Interna</text>
-  </svg>
+<h3>Comparação de Posicionamento: IDS (Passivo) vs. IPS (Inline)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m25-title svg-m25-desc">
+<title id="svg-m25-title">Comparação entre posicionamento passivo do IDS e inline do IPS</title>
+<desc id="svg-m25-desc">Diagrama dividido em duas faixas horizontais. Na parte superior, o IDS recebe uma cópia do tráfego entre Roteador e Rede Interna e envia alertas ao Analista sem interromper o fluxo. Na parte inferior, o IPS fica inline entre Roteador e Rede Interna, podendo bloquear pacotes maliciosos antes que cheguem à rede.</desc>
+<defs>
+<marker id="arrow-m25" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 9 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+<!-- Faixa 1: IDS Passivo -->
+<rect x="15" y="14" width="770" height="114" fill="#f7f9fc" stroke="#003366" stroke-width="1.5" rx="8"/>
+<text x="30" y="34" fill="#003366" font-weight="bold" font-size="13">Modo IDS (Passivo — apenas monitora e alerta)</text>
+<rect x="35" y="50" width="130" height="46" fill="#003366" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
+<text x="100" y="78" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Roteador</text>
+<line x1="165" y1="73" x2="365" y2="73" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
+<text x="265" y="64" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Fluxo direto</text>
+<rect x="370" y="50" width="145" height="46" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
+<text x="442" y="78" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Rede Interna</text>
+<line x1="250" y1="73" x2="250" y2="106" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="4,3"/>
+<line x1="250" y1="106" x2="555" y2="106" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-m25)"/>
+<text x="395" y="121" text-anchor="middle" fill="#1a1a1a" font-size="11">Cópia do tráfego (SPAN/TAP)</text>
+<rect x="560" y="50" width="205" height="68" fill="#fff4cc" stroke="#1a1a1a" stroke-width="2" rx="6"/>
+<text x="662" y="76" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">IDS (Fora da rota)</text>
+<text x="662" y="96" text-anchor="middle" fill="#1a1a1a" font-size="11">Gera alerta para equipe</text>
+<!-- Faixa 2: IPS Inline -->
+<rect x="15" y="144" width="770" height="114" fill="#f7f9fc" stroke="#003366" stroke-width="1.5" rx="8"/>
+<text x="30" y="164" fill="#003366" font-weight="bold" font-size="13">Modo IPS (Inline / Ativo — inspeciona e bloqueia na hora)</text>
+<rect x="35" y="184" width="130" height="48" fill="#003366" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
+<text x="100" y="213" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Roteador</text>
+<line x1="165" y1="208" x2="255" y2="208" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
+<rect x="260" y="178" width="215" height="60" fill="#e6f0fa" stroke="#003366" stroke-width="2" rx="6"/>
+<text x="367" y="203" text-anchor="middle" fill="#1a1a1a" font-weight="bold" font-size="13">IPS (No meio do caminho)</text>
+<text x="367" y="222" text-anchor="middle" fill="#1a1a1a" font-size="11">Bloqueia ataque + gera alerta</text>
+<line x1="475" y1="208" x2="575" y2="208" stroke="#1a1a1a" stroke-width="2.5" marker-end="url(#arrow-m25)"/>
+<text x="525" y="198" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="bold">Só tráfego limpo</text>
+<rect x="580" y="184" width="185" height="48" fill="#0066cc" stroke="#1a1a1a" stroke-width="1.5" rx="6"/>
+<text x="672" y="213" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">Rede Interna</text>
+</svg>
 </div>
 
 </section>

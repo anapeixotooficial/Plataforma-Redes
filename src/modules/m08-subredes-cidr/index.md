@@ -59,37 +59,31 @@ O número depois da barra diz **quantos dos 32 bits pertencem à rede**. Os bits
 - **`/30` (máscara `255.255.255.252`)**: 30 bits para rede e apenas 2 bits para hosts. Permite só **2 aparelhos** utilizáveis — perfeito para ligar dois roteadores ponto a ponto sem desperdiçar IPs.
 
 <div class="diagram-container">
-  <h3>Divisão Visual: Como um /24 se Transforma em Dois /25</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m08-title svg-m08-desc">
-    <title id="svg-m08-title">Divisão de uma rede /24 em duas sub-redes /25</title>
-    <desc id="svg-m08-desc">Diagrama comparando a rede completa 192.168.10.0/24 na parte superior (do endereço .0 ao .255, com 254 hosts utilizáveis) com sua divisão na parte inferior em duas sub-redes iguais: Sub-rede A 192.168.10.0/25 (.0 a .127, 126 hosts) e Sub-rede B 192.168.10.128/25 (.128 a .255, 126 hosts).</desc>
-
-    <rect x="40" y="25" width="720" height="72" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="400" y="54" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">Rede Original: 192.168.10.0/24 (256 endereços: .0 até .255)</text>
-    <text x="400" y="80" text-anchor="middle" fill="#ffffff" font-size="13">Rede: .0 | Hosts úteis: .1 até .254 (254 aparelhos) | Broadcast: .255</text>
-
-    <line x1="220" y1="97" x2="220" y2="132" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowhead-m08)"/>
-    <line x1="580" y1="97" x2="580" y2="132" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowhead-m08)"/>
-    <text x="400" y="122" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="bold">Adicionando 1 bit à máscara (/24 vira /25): a rede se divide ao meio</text>
-
-    <rect x="40" y="140" width="345" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
-    <text x="212" y="166" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Sub-rede A: 192.168.10.0/25</text>
-    <text x="212" y="190" text-anchor="middle" fill="#ffffff" font-size="13">Rede: .0 | Broadcast: .127</text>
-    <text x="212" y="213" text-anchor="middle" fill="#ffffff" font-size="13">Hosts úteis: .1 até .126 (126 aparelhos)</text>
-
-    <rect x="415" y="140" width="345" height="90" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="8"/>
-    <text x="587" y="166" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold">Sub-rede B: 192.168.10.128/25</text>
-    <text x="587" y="190" text-anchor="middle" fill="#1a1a1a" font-size="13">Rede: .128 | Broadcast: .255</text>
-    <text x="587" y="213" text-anchor="middle" fill="#1a1a1a" font-size="13">Hosts úteis: .129 até .254 (126 aparelhos)</text>
-
-    <text x="400" y="260" text-anchor="middle" fill="#1a1a1a" font-size="13">Regra prática: cada +1 no número após a barra dobra a quantidade de sub-redes e corta o tamanho pela metade.</text>
-
-    <defs>
-      <marker id="arrowhead-m08" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-        <polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
-      </marker>
-    </defs>
-  </svg>
+<h3>Divisão Visual: Como um /24 se Transforma em Dois /25</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m08-title svg-m08-desc">
+<title id="svg-m08-title">Divisão de uma rede /24 em duas sub-redes /25</title>
+<desc id="svg-m08-desc">Diagrama comparando a rede completa 192.168.10.0/24 na parte superior (do endereço .0 ao .255, com 254 hosts utilizáveis) com sua divisão na parte inferior em duas sub-redes iguais: Sub-rede A 192.168.10.0/25 (.0 a .127, 126 hosts) e Sub-rede B 192.168.10.128/25 (.128 a .255, 126 hosts).</desc>
+<rect x="40" y="25" width="720" height="72" fill="#003366" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="400" y="54" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">Rede Original: 192.168.10.0/24 (256 endereços: .0 até .255)</text>
+<text x="400" y="80" text-anchor="middle" fill="#ffffff" font-size="13">Rede: .0 | Hosts úteis: .1 até .254 (254 aparelhos) | Broadcast: .255</text>
+<line x1="220" y1="97" x2="220" y2="132" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowhead-m08)"/>
+<line x1="580" y1="97" x2="580" y2="132" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowhead-m08)"/>
+<text x="400" y="122" text-anchor="middle" fill="#1a1a1a" font-size="13" font-weight="bold">Adicionando 1 bit à máscara (/24 vira /25): a rede se divide ao meio</text>
+<rect x="40" y="140" width="345" height="90" fill="#0066cc" stroke="#1a1a1a" stroke-width="2" rx="8"/>
+<text x="212" y="166" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Sub-rede A: 192.168.10.0/25</text>
+<text x="212" y="190" text-anchor="middle" fill="#ffffff" font-size="13">Rede: .0 | Broadcast: .127</text>
+<text x="212" y="213" text-anchor="middle" fill="#ffffff" font-size="13">Hosts úteis: .1 até .126 (126 aparelhos)</text>
+<rect x="415" y="140" width="345" height="90" fill="#eef4fa" stroke="#003366" stroke-width="2" rx="8"/>
+<text x="587" y="166" text-anchor="middle" fill="#1a1a1a" font-size="15" font-weight="bold">Sub-rede B: 192.168.10.128/25</text>
+<text x="587" y="190" text-anchor="middle" fill="#1a1a1a" font-size="13">Rede: .128 | Broadcast: .255</text>
+<text x="587" y="213" text-anchor="middle" fill="#1a1a1a" font-size="13">Hosts úteis: .129 até .254 (126 aparelhos)</text>
+<text x="400" y="260" text-anchor="middle" fill="#1a1a1a" font-size="13">Regra prática: cada +1 no número após a barra dobra a quantidade de sub-redes e corta o tamanho pela metade.</text>
+<defs>
+<marker id="arrowhead-m08" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 10 3, 0 6" fill="#1a1a1a"/>
+</marker>
+</defs>
+</svg>
 </div>
 
 </section>

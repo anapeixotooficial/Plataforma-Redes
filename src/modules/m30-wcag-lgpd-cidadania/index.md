@@ -41,58 +41,52 @@ A referência internacional usada no mundo todo são as diretrizes **WCAG** (*We
 ### Diagrama dos 4 Pilares WCAG (POUR)
 
 <div class="diagram-container">
-  <h3>Os Quatro Princípios da Acessibilidade Web (WCAG — POUR)</h3>
-  <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m30-title svg-m30-desc">
-    <title id="svg-m30-title">Diagrama dos quatro princípios WCAG: Perceptível, Operável, Compreensível e Robusto</title>
-    <desc id="svg-m30-desc">No topo, uma barra central com o título Web Acessível para Todos (WCAG 2.2 AA). Abaixo dela, quatro colunas conectadas representam os quatro pilares POUR: 1. Perceptível (texto alternativo, legendas e contraste); 2. Operável (uso por teclado e foco visível); 3. Compreensível (linguagem clara e navegação previsível); 4. Robusto (compatível com leitores de tela e tecnologias assistivas).</desc>
-
-    <!-- Cabeçalho superior -->
-    <rect x="60" y="18" width="680" height="52" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
-    <text x="400" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="16">Web Acessível para Todos — WCAG 2.2 (Princípios POUR)</text>
-    <text x="400" y="60" text-anchor="middle" fill="#ffffff" font-size="12">Quatro pilares que removem barreiras digitais</text>
-
-    <!-- Linhas conectoras -->
-    <line x1="115" y1="70" x2="115" y2="100" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="305" y1="70" x2="305" y2="100" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="495" y1="70" x2="495" y2="100" stroke="#1a1a1a" stroke-width="2"/>
-    <line x1="685" y1="70" x2="685" y2="100" stroke="#1a1a1a" stroke-width="2"/>
-
-    <!-- Pilar 1: Perceptível -->
-    <rect x="25" y="100" width="180" height="160" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <rect x="25" y="100" width="180" height="36" rx="6" fill="#0066cc"/>
-    <text x="115" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">P — Perceptível</text>
-    <text x="115" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• Texto alt em imagens</text>
-    <text x="115" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Legendas em vídeos</text>
-    <text x="115" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Alto contraste visual</text>
-    <text x="115" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Não só cor</text>
-
-    <!-- Pilar 2: Operável -->
-    <rect x="215" y="100" width="180" height="160" rx="8" fill="#ffffff" stroke="#003366" stroke-width="2"/>
-    <rect x="215" y="100" width="180" height="36" rx="6" fill="#003366"/>
-    <text x="305" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">O — Operável</text>
-    <text x="305" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• 100% via teclado</text>
-    <text x="305" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Foco sempre visível</text>
-    <text x="305" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Sem armadilhas</text>
-    <text x="305" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Botões clicáveis</text>
-
-    <!-- Pilar 3: Compreensível -->
-    <rect x="405" y="100" width="180" height="160" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
-    <rect x="405" y="100" width="180" height="36" rx="6" fill="#0066cc"/>
-    <text x="495" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">U — Compreensível</text>
-    <text x="495" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• Linguagem simples</text>
-    <text x="495" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Menus consistentes</text>
-    <text x="495" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Erros claros</text>
-    <text x="495" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Títulos em ordem</text>
-
-    <!-- Pilar 4: Robusto -->
-    <rect x="595" y="100" width="180" height="160" rx="8" fill="#ffffff" stroke="#003366" stroke-width="2"/>
-    <rect x="595" y="100" width="180" height="36" rx="6" fill="#003366"/>
-    <text x="685" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">R — Robusto</text>
-    <text x="685" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• HTML semântico</text>
-    <text x="685" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Leitores de tela</text>
-    <text x="685" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Atributos ARIA</text>
-    <text x="685" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Vários navegadores</text>
-  </svg>
+<h3>Os Quatro Princípios da Acessibilidade Web (WCAG — POUR)</h3>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-m30-title svg-m30-desc">
+<title id="svg-m30-title">Diagrama dos quatro princípios WCAG: Perceptível, Operável, Compreensível e Robusto</title>
+<desc id="svg-m30-desc">No topo, uma barra central com o título Web Acessível para Todos (WCAG 2.2 AA). Abaixo dela, quatro colunas conectadas representam os quatro pilares POUR: 1. Perceptível (texto alternativo, legendas e contraste); 2. Operável (uso por teclado e foco visível); 3. Compreensível (linguagem clara e navegação previsível); 4. Robusto (compatível com leitores de tela e tecnologias assistivas).</desc>
+<!-- Cabeçalho superior -->
+<rect x="60" y="18" width="680" height="52" rx="8" fill="#003366" stroke="#1a1a1a" stroke-width="2"/>
+<text x="400" y="42" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="16">Web Acessível para Todos — WCAG 2.2 (Princípios POUR)</text>
+<text x="400" y="60" text-anchor="middle" fill="#ffffff" font-size="12">Quatro pilares que removem barreiras digitais</text>
+<!-- Linhas conectoras -->
+<line x1="115" y1="70" x2="115" y2="100" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="305" y1="70" x2="305" y2="100" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="495" y1="70" x2="495" y2="100" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="685" y1="70" x2="685" y2="100" stroke="#1a1a1a" stroke-width="2"/>
+<!-- Pilar 1: Perceptível -->
+<rect x="25" y="100" width="180" height="160" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<rect x="25" y="100" width="180" height="36" rx="6" fill="#0066cc"/>
+<text x="115" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">P — Perceptível</text>
+<text x="115" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• Texto alt em imagens</text>
+<text x="115" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Legendas em vídeos</text>
+<text x="115" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Alto contraste visual</text>
+<text x="115" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Não só cor</text>
+<!-- Pilar 2: Operável -->
+<rect x="215" y="100" width="180" height="160" rx="8" fill="#ffffff" stroke="#003366" stroke-width="2"/>
+<rect x="215" y="100" width="180" height="36" rx="6" fill="#003366"/>
+<text x="305" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">O — Operável</text>
+<text x="305" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• 100% via teclado</text>
+<text x="305" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Foco sempre visível</text>
+<text x="305" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Sem armadilhas</text>
+<text x="305" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Botões clicáveis</text>
+<!-- Pilar 3: Compreensível -->
+<rect x="405" y="100" width="180" height="160" rx="8" fill="#e6f0fa" stroke="#003366" stroke-width="2"/>
+<rect x="405" y="100" width="180" height="36" rx="6" fill="#0066cc"/>
+<text x="495" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">U — Compreensível</text>
+<text x="495" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• Linguagem simples</text>
+<text x="495" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Menus consistentes</text>
+<text x="495" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Erros claros</text>
+<text x="495" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Títulos em ordem</text>
+<!-- Pilar 4: Robusto -->
+<rect x="595" y="100" width="180" height="160" rx="8" fill="#ffffff" stroke="#003366" stroke-width="2"/>
+<rect x="595" y="100" width="180" height="36" rx="6" fill="#003366"/>
+<text x="685" y="123" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="14">R — Robusto</text>
+<text x="685" y="160" text-anchor="middle" fill="#1a1a1a" font-size="12">• HTML semântico</text>
+<text x="685" y="184" text-anchor="middle" fill="#1a1a1a" font-size="12">• Leitores de tela</text>
+<text x="685" y="208" text-anchor="middle" fill="#1a1a1a" font-size="12">• Atributos ARIA</text>
+<text x="685" y="232" text-anchor="middle" fill="#1a1a1a" font-size="12">• Vários navegadores</text>
+</svg>
 </div>
 
 </section>

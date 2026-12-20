@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo, seguindo [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico (SemVer)](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] - 2026-12-19
+
+### Fixed
+- **Ilustrações SVG nos módulos M02–M30**: removidas linhas em branco e recuos internos nos blocos `<div class="diagram-container">` em Markdown que faziam o `markdown-it` escapar partes dos SVGs como blocos de código, além de definir `width: 100%; max-width: 800px;` em `.diagram-container svg`. Todos os 30 diagramas SVG agora renderizam corretamente.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
