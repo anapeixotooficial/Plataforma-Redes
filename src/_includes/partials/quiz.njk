@@ -1,0 +1,33 @@
+{% if quiz and quiz.length %}
+<section id="quiz" role="region" aria-labelledby="quiz-heading">
+  <h2 id="quiz-heading">Quiz: Teste Seu Conhecimento</h2>
+  <p>Responda as perguntas abaixo usando Tab para navegar, setas para escolher uma opção e Enter para verificar.</p>
+
+  <div class="quiz-container" data-total-questions="{{ quiz.length }}">
+    {% for q in quiz %}
+    {% set qIndex = loop.index %}
+    <div class="quiz-question">
+      <h3>Pergunta {{ qIndex }} de {{ quiz.length }}</h3>
+      <p><strong>{{ q.question }}</strong></p>
+      <fieldset>
+        <legend>Opções da pergunta {{ qIndex }}:</legend>
+        {% for opt in q.options %}
+        <div class="option">
+          <input type="radio" id="q{{ qIndex }}-opt{{ loop.index }}" name="quiz-{{ qIndex }}" value="{{ 'correct' if opt.correct else 'incorrect' }}">
+          <label for="q{{ qIndex }}-opt{{ loop.index }}">{{ opt.label }}</label>
+        </div>
+        {% endfor %}
+      </fieldset>
+      <button type="button" class="btn-submit" data-quiz="quiz-{{ qIndex }}" data-feedback="{{ q.feedback }}">Verificar Resposta</button>
+      <div class="feedback" id="feedback-{{ qIndex }}" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    {% endfor %}
+
+    <div id="quiz-result" class="quiz-result" style="display: none;" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+      <h3>Seu Resultado</h3>
+      <p id="result-text"></p>
+      <button type="button" id="btn-reset-quiz">Fazer Quiz Novamente</button>
+    </div>
+  </div>
+</section>
+{% endif %}

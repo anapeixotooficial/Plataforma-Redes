@@ -8,7 +8,7 @@ on:
 
 jobs:
   wcag-audit:
-    name: Automated WCAG 2.2 AA Audit (axe-core)
+    name: Build Eleventy & WCAG 2.2 AA Audit (axe-core)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +17,10 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci || npm install
-      - name: Run axe-core WCAG 2.2 AA audit
+      - name: Build static site with Eleventy
+        run: npm run build
+      - name: Run axe-core WCAG 2.2 AA audit on _site
         run: npm run test:wcag
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          WCAG_TARGET_DIR: _site

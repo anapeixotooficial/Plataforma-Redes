@@ -79,9 +79,8 @@ function startStaticServer(rootDir) {
 }
 
 async function main() {
-  const targetDir = process.env.WCAG_TARGET_DIR
-    ? path.resolve(ROOT_DIR, process.env.WCAG_TARGET_DIR)
-    : ROOT_DIR;
+  const defaultDir = fs.existsSync(path.join(ROOT_DIR, '_site')) ? '_site' : '.';
+  const targetDir = path.resolve(ROOT_DIR, process.env.WCAG_TARGET_DIR || defaultDir);
   const pages = collectHtmlPages(targetDir);
   if (pages.length === 0) {
     console.error('Nenhuma página HTML encontrada para auditar.');

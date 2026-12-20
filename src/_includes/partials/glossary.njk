@@ -1,0 +1,12 @@
+{% if glossary and glossary.length %}
+<section id="glossary" aria-labelledby="glossary-heading">
+  <h2 id="glossary-heading">Glossário do Módulo</h2>
+  <p>Termos técnicos usados neste módulo, explicados de forma simples:</p>
+  <dl class="glossary-list">
+    {% for item in glossary %}
+    <dt>{{ item.term }}</dt>
+    <dd>{{ item.definition | safe }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+{% endif %}

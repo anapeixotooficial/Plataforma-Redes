@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+extraCss: /assets/css/module.css
+extraJs: /assets/js/quiz.js
+navLabel: Navegação do módulo
+---
+{{ content | safe }}
+
+{% include "partials/glossary.njk" %}
+{% include "partials/quiz.njk" %}
+
+{% if references %}
+<section id="references" aria-labelledby="references-heading">
+  <h2 id="references-heading">Referências e Fontes</h2>
+  <p>Este módulo foi estruturado com base nas seguintes referências técnicas e normativas:</p>
+
+  {% if references.books and references.books.length %}
+  <h3>Livros e Referências Técnicas</h3>
+  <ul>
+    {% for item in references.books %}
+    <li><strong>{{ item.author }}</strong> <em>{{ item.title }}</em>. {{ item.details }}
+      {% if item.note %}<br>{{ item.note }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if references.standards and references.standards.length %}
+  <h3>Normas e Documentos Técnicos</h3>
+  <ul>
+    {% for item in references.standards %}
+    <li><strong>{{ item.author }}</strong>{% if item.title %} <em>{{ item.title }}</em>.{% endif %} {{ item.details }}
+      {% if item.url %}<br><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.urlLabel or item.url }}</a>{% endif %}
+      {% if item.note %}<br>{{ item.note }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if references.online and references.online.length %}
+  <h3>Recursos Online</h3>
+  <ul>
+    {% for item in references.online %}
+    <li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a> — {{ item.note }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<nav class="module-pager" aria-label="Navegação entre módulos">
+  <a href="{{ '/' | url }}" class="pager-link">← Voltar à lista de módulos</a>
+</nav>

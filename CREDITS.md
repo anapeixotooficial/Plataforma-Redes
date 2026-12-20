@@ -11,6 +11,7 @@ Este arquivo registra bibliotecas, ferramentas, fontes tipográficas, ícones e 
 ## Ferramentas de Verificação e Desenvolvimento (DevDependencies)
 | Pacote | Finalidade | Licença |
 | :--- | :--- | :--- |
+| `@11ty/eleventy` | Gerador de site estático (Arquitetura B) | MIT |
 | `axe-core` | Auditoria automatizada de acessibilidade WCAG 2.2 AA | MPL-2.0 |
 | `playwright-core` | Execução headless para testes reais de contraste e DOM | Apache-2.0 |
 

@@ -1,0 +1,156 @@
+{
+  "glossary": [
+    {
+      "term": "ARPANET",
+      "definition": "Rede pioneira criada em 1969 nos Estados Unidos que deu origem à Internet moderna."
+    },
+    {
+      "term": "Host (Dispositivo)",
+      "definition": "Qualquer aparelho conectado a uma rede com endereço IP, como computadores, celulares e servidores."
+    },
+    {
+      "term": "Protocolo",
+      "definition": "Conjunto de regras combinadas entre dispositivos para que consigam trocar dados corretamente."
+    },
+    {
+      "term": "Modelo TCP/IP",
+      "definition": "Organização da Internet em 4 camadas (Aplicação, Transporte, Internet e Enlace/Física)."
+    },
+    {
+      "term": "Encapsulamento",
+      "definition": "Processo em que cada camada adiciona seu próprio cabeçalho aos dados antes do envio."
+    },
+    {
+      "term": "Pacote",
+      "definition": "Pequena parte de um arquivo ou mensagem enviada separadamente pela rede e remontada no destino."
+    },
+    {
+      "term": "DNS (Domain Name System)",
+      "definition": "Sistema que traduz nomes fáceis de lembrar (como <code>google.com</code>) em endereços IP numéricos."
+    },
+    {
+      "term": "Roteador e BGP",
+      "definition": "Equipamento que escolhe o caminho dos pacotes entre redes; o BGP ajuda grandes redes a escolherem rotas na Internet."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qual camada do TCP/IP usa o protocolo HTTP?",
+      "options": [
+        { "label": "Camada Física/Enlace de Dados", "correct": false },
+        { "label": "Camada Internet (IP)", "correct": false },
+        { "label": "Camada Transporte (TCP/UDP)", "correct": false },
+        { "label": "Camada Aplicação", "correct": true }
+      ],
+      "feedback": "HTTP é um protocolo de Camada de Aplicação (Camada 4)."
+    },
+    {
+      "question": "Qual é a principal função de um roteador?",
+      "options": [
+        { "label": "Criar páginas web", "correct": false },
+        { "label": "Direcionar pacotes entre redes usando tabelas de roteamento", "correct": true },
+        { "label": "Armazenar dados na nuvem", "correct": false },
+        { "label": "Traduzir domínios em endereços IP", "correct": false }
+      ],
+      "feedback": "Roteadores usam tabelas de roteamento para decidir para onde enviar cada pacote."
+    },
+    {
+      "question": "O que é DNS?",
+      "options": [
+        { "label": "Um tipo de cabo de rede", "correct": false },
+        { "label": "Sistema que traduz nomes de domínio em endereços IP", "correct": true },
+        { "label": "Um protocolo de segurança", "correct": false },
+        { "label": "Um tipo de servidor web", "correct": false }
+      ],
+      "feedback": "DNS (Domain Name System) traduz nomes como google.com em IPs como 142.251.41.14."
+    },
+    {
+      "question": "Qual protocolo de Camada Transporte é confiável mas mais lento?",
+      "options": [
+        { "label": "TCP", "correct": true },
+        { "label": "UDP", "correct": false },
+        { "label": "HTTP", "correct": false },
+        { "label": "IP", "correct": false }
+      ],
+      "feedback": "TCP garante entrega na ordem correta. UDP é mais rápido mas não garante entrega."
+    },
+    {
+      "question": "Quantas camadas tem o modelo TCP/IP?",
+      "options": [
+        { "label": "2 camadas", "correct": false },
+        { "label": "3 camadas", "correct": false },
+        { "label": "4 camadas", "correct": true },
+        { "label": "7 camadas", "correct": false }
+      ],
+      "feedback": "O modelo TCP/IP tem 4 camadas: Aplicação, Transporte, Internet e Enlace de Dados/Física."
+    }
+  ],
+  "references": {
+    "books": [
+      {
+        "author": "TANENBAUM, A. S.; FEAMSTER, N.",
+        "title": "Redes de Computadores",
+        "details": "6ª edição. Pearson, 2021.",
+        "note": "Referência clássica sobre fundamentos de redes, camadas TCP/IP e protocolos."
+      },
+      {
+        "author": "FOROUZAN, B. A.; FEGAN, S. C.",
+        "title": "Protocolo TCP/IP",
+        "details": "3ª edição. AMGH, 2010.",
+        "note": "Detalhado sobre protocolos de comunicação e camadas de rede."
+      },
+      {
+        "author": "KUROSE, J. F.; ROSS, K. W.",
+        "title": "Redes de Computadores e a Internet",
+        "details": "8ª edição. Pearson, 2020.",
+        "note": "Abordagem top-down sobre funcionamento da Internet e protocolos."
+      }
+    ],
+    "standards": [
+      {
+        "author": "W3C (World Wide Web Consortium).",
+        "title": "WCAG 2.2: Web Content Accessibility Guidelines Level AA",
+        "details": "2023.",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "urlLabel": "w3.org/TR/WCAG22",
+        "note": "Norma internacional de acessibilidade digital adotada pela plataforma."
+      },
+      {
+        "author": "Lei nº 13.146 de 2015 (Lei Brasileira de Inclusão da Pessoa com Deficiência).",
+        "details": "",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+        "urlLabel": "Planalto.gov.br",
+        "note": "Garante direito ao acesso à informação e comunicação digital para pessoas com deficiência."
+      },
+      {
+        "author": "ABNT NBR 17060:2022 — Acessibilidade em sites e aplicações web.",
+        "details": "",
+        "note": "Norma brasileira que define critérios de acessibilidade digital."
+      },
+      {
+        "author": "IBGE.",
+        "title": "Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua)",
+        "details": "2023.",
+        "note": "Dados sobre acesso à Internet nos domicílios brasileiros."
+      },
+      {
+        "author": "BigDataCorp & Movimento Web para Todos (WPT).",
+        "title": "Pesquisa de Acessibilidade de Sites Brasileiros",
+        "details": "",
+        "note": "Levantamento periódico sobre conformidade de acessibilidade em sites ativos no Brasil."
+      }
+    ],
+    "online": [
+      {
+        "label": "RFC Editor",
+        "url": "https://www.rfc-editor.org/",
+        "note": "Especificações técnicas abertas de protocolos da Internet (TCP, IP, HTTP, DNS, BGP)."
+      },
+      {
+        "label": "IANA (Internet Assigned Numbers Authority)",
+        "url": "https://www.iana.org/",
+        "note": "Gestora global de endereços IP, portas e recursos da Internet."
+      }
+    ]
+  }
+}
